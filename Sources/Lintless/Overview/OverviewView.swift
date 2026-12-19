@@ -268,7 +268,7 @@ struct OverviewView: View {
         }
         if let release = model.lintlessUpdate {
             insights.insert(Insight(id: "lintless-update", symbol: "arrow.down.circle", title: String(localized: "Lintless \(release.version) is available"),
-                                    detail: String(localized: "Open the release page on GitHub to download it.")), at: 0)
+                                    detail: String(localized: "Get the latest code from GitHub and build it again with make run.")), at: 0)
         }
         if model.security.highCount > 0 {
             insights.insert(Insight(id: "security", symbol: "exclamationmark.shield", title: String(localized: "\(model.security.highCount) suspicious items found"),

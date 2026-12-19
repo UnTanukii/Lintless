@@ -60,7 +60,7 @@ struct ContentView: View {
             }
         } message: {
             if model.lintlessUpdate != nil {
-                Text("You have version \(AppSettings.appVersion). The release page on GitHub has the new version and what changed.")
+                Text("You have version \(AppSettings.appVersion). To update, get the latest code from GitHub and build it again with make run, as described in the README.")
             } else {
                 Text("You have the latest version, \(AppSettings.appVersion).")
             }

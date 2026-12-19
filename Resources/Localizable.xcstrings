@@ -2210,6 +2210,16 @@
         }
       }
     },
+    "Get the latest code from GitHub and build it again with make run.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupérez le dernier code sur GitHub et recompilez avec make run."
+          }
+        }
+      }
+    },
     "GitHub": {
       "localizations": {
         "fr": {
@@ -3788,6 +3798,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une fois par jour, Lintless demande à GitHub sa dernière version. S’il y en a une, il propose d’ouvrir la page de la version."
+          }
+        }
+      }
+    },
+    "Once a day, Lintless reads the version number on GitHub. When the code there is newer, it offers to open the repository so you can build the new version.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois par jour, Lintless lit le numéro de version sur GitHub. Si le code y est plus récent, il propose d’ouvrir le dépôt pour compiler la nouvelle version."
           }
         }
       }
@@ -5932,6 +5952,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vous avez la version %@. La page de la version sur GitHub contient la nouvelle version et ses changements."
+          }
+        }
+      }
+    },
+    "You have version %@. To update, get the latest code from GitHub and build it again with make run, as described in the README.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez la version %@. Pour mettre à jour, récupérez le dernier code sur GitHub et recompilez avec make run, comme l’explique le README."
           }
         }
       }

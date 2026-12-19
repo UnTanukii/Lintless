@@ -110,11 +110,14 @@ import Testing
 }
 
 @Suite struct SelfUpdateTests {
-    @Test func parsesGitHubRelease() {
-        let json = #"{"tag_name":"v1.2.0","html_url":"https://github.com/UnTanukii/CleanMyMacButBetter/releases/tag/v1.2.0","draft":false,"prerelease":false}"#
-        let release = SelfUpdate.parse(Data(json.utf8))
+    @Test func readsVersionFromInfoPlist() {
+        let plist = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <plist version="1.0"><dict><key>CFBundleShortVersionString</key><string>1.2.0</string></dict></plist>
+        """
+        let release = SelfUpdate.parse(Data(plist.utf8))
         #expect(release?.version == "1.2.0")
         #expect(Version.isNewer(release?.version ?? "", than: "1.0.0"))
-        #expect(SelfUpdate.parse(Data(#"{"tag_name":"v2","html_url":"https://x","draft":false,"prerelease":true}"#.utf8)) == nil)
+        #expect(SelfUpdate.parse(Data("not a plist".utf8)) == nil)
     }
 }

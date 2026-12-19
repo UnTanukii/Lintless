@@ -74,7 +74,7 @@ private struct GeneralSettings: View {
                 Toggle("Check GitHub for new versions of Lintless", isOn: $checkSelfUpdate)
                 Button("Check Now") { model.checkForLintlessUpdate(userInitiated: true) }
             } footer: {
-                Text("Once a day, Lintless asks GitHub for its latest release. When there is one, it offers to open the release page.")
+                Text("Once a day, Lintless reads the version number on GitHub. When the code there is newer, it offers to open the repository so you can build the new version.")
                     .foregroundStyle(.secondary)
             }
             Section {
