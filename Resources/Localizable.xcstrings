@@ -1,0 +1,5615 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "": {},
+    "%@\n%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@\n%2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@\n%2$@"
+          }
+        }
+      }
+    },
+    "%@ available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ disponible"
+          }
+        }
+      }
+    },
+    "%@ available of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ available of %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ disponibles sur %2$@"
+          }
+        }
+      }
+    },
+    "%@ can be freed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ peuvent être libérés"
+          }
+        }
+      }
+    },
+    "%@ found": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ trouvés"
+          }
+        }
+      }
+    },
+    "%@ freed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ libérés"
+          }
+        }
+      }
+    },
+    "%@ freed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ libérés."
+          }
+        }
+      }
+    },
+    "%@ ready in %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ ready in %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ prêts dans %2$@"
+          }
+        }
+      }
+    },
+    "%@ to %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ to %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ vers %2$@"
+          }
+        }
+      }
+    },
+    "%@ used %lld %% of the energy today": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ used %2$lld %% of the energy today"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ a utilisé %2$lld %% de l’énergie aujourd’hui"
+          }
+        }
+      }
+    },
+    "%@ used of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ used of %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ utilisés sur %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@, %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, modified %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@, modified %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, modifié %2$@"
+          }
+        }
+      }
+    },
+    "%@. You can put it back from the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Vous pourrez le récupérer dans la Corbeille."
+          }
+        }
+      }
+    },
+    "%@/s": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/s"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld %%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %%"
+          }
+        }
+      }
+    },
+    "%lld GB can be freed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Go à libérer"
+          }
+        }
+      }
+    },
+    "%lld apps, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld apps, %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld apps, %2$@"
+          }
+        }
+      }
+    },
+    "%lld available": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld available"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld available"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld disponible"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld disponibles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours"
+          }
+        }
+      }
+    },
+    "%lld items": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld élément"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld éléments"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld items could not be removed": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item could not be removed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items could not be removed"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld élément n’a pas pu être supprimé"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld éléments n’ont pas pu être supprimés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld items selected": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items selected"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld élément sélectionné"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld éléments sélectionnés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld items, %@. Lintless quits the app first if it is open. You can put everything back from the Trash.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld items, %2$@. Lintless quits the app first if it is open. You can put everything back from the Trash."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld éléments, %2$@. Lintless quitte d’abord l’app si elle est ouverte. Vous pourrez tout récupérer dans la Corbeille."
+          }
+        }
+      }
+    },
+    "%lld login items point to missing apps": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld login item points to a missing app"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld login items point to missing apps"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld élément d’ouverture vise une app disparue"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld éléments d’ouverture visent des apps disparues"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld minutes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld minutes"
+          }
+        }
+      }
+    },
+    "%lld of about %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld of about %2$lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld sur environ %2$lld"
+          }
+        }
+      }
+    },
+    "%lld processes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld processus"
+          }
+        }
+      }
+    },
+    "%lld start with your Mac": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld starts with your Mac"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld start with your Mac"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld démarre avec votre Mac"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld démarrent avec votre Mac"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld suspicious items found": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld suspicious item found"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld suspicious items found"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld élément suspect trouvé"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld éléments suspects trouvés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld updates available": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld update available"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld updates available"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mise à jour disponible"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mises à jour disponibles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "1 day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 jour"
+          }
+        }
+      }
+    },
+    "2 weeks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 semaines"
+          }
+        }
+      }
+    },
+    "7 Days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 jours"
+          }
+        }
+      }
+    },
+    "A battery that sits at 100 % ages faster. If your Mac is on the charger most of the day, an 80 % limit in Battery settings slows that down.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une batterie qui reste à 100 % vieillit plus vite. Si votre Mac est branché la plupart du temps, une limite à 80 % dans les réglages Batterie ralentit cette usure."
+          }
+        }
+      }
+    },
+    "A fan that spins for no reason or a battery that drains fast can mean something runs in the background. Check each item before acting, and use I Trust It for tools you know.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un ventilateur qui tourne sans raison ou une batterie qui fond peut signaler un programme caché. Vérifiez chaque élément avant d’agir, et choisissez Je lui fais confiance pour les outils que vous connaissez."
+          }
+        }
+      }
+    },
+    "A map of what takes space.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une carte de ce qui prend de la place."
+          }
+        }
+      }
+    },
+    "A notification when caches and build folders grow past the size set in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une notification quand les caches et dossiers de build dépassent la taille choisie dans les Réglages."
+          }
+        }
+      }
+    },
+    "A recap of your Mac and what to improve.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un récapitulatif de votre Mac et de ce qui peut être amélioré."
+          }
+        }
+      }
+    },
+    "A restart once a week keeps memory and swap low. Save your work, then choose Restart from the Apple menu.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un redémarrage par semaine garde la mémoire et le swap bas. Enregistrez votre travail, puis choisissez Redémarrer dans le menu Pomme."
+          }
+        }
+      }
+    },
+    "A restart would help": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un redémarrage aiderait"
+          }
+        }
+      }
+    },
+    "A section you turn off leaves the sidebar and the overview, and runs nothing in the background.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une section désactivée disparaît de la barre latérale et de la vue d’ensemble, et ne fait rien en arrière-plan."
+          }
+        }
+      }
+    },
+    "A small background agent checks your caches and build folders, then sends a notification. Nothing is removed without you. Turn this off to scan only when you open Lintless.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un petit agent en arrière-plan mesure vos caches et dossiers de build, puis envoie une notification. Rien n’est supprimé sans vous. Désactivez cette option pour n’analyser qu’à l’ouverture de Lintless."
+          }
+        }
+      }
+    },
+    "A tiny agent measures every 5 minutes for a fraction of a second, so Energy and Network can show the past days.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un petit agent mesure toutes les 5 minutes, pendant une fraction de seconde, pour qu’Énergie et Réseau montrent les jours passés."
+          }
+        }
+      }
+    },
+    "Activity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activité"
+          }
+        }
+      }
+    },
+    "Add Folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un dossier"
+          }
+        }
+      }
+    },
+    "Advice for This Mac": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conseils pour ce Mac"
+          }
+        }
+      }
+    },
+    "AirDrop and Continuity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop et Continuité"
+          }
+        }
+      }
+    },
+    "All the time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En permanence"
+          }
+        }
+      }
+    },
+    "All users": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les utilisateurs"
+          }
+        }
+      }
+    },
+    "Allow in Login Items…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser dans Ouverture…"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisé"
+          }
+        }
+      }
+    },
+    "Allow…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser…"
+          }
+        }
+      }
+    },
+    "App": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        }
+      }
+    },
+    "App Store": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store"
+          }
+        }
+      }
+    },
+    "App Store updates need the mas command line tool. Apps that update themselves are checked through the update feed they declare, one request per app.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mises à jour App Store passent par l’outil en ligne de commande mas. Les apps qui se mettent à jour seules sont vérifiées via le flux qu’elles déclarent, une requête par app."
+          }
+        }
+      }
+    },
+    "App Store versions come from Apple's public catalog. Apps that update themselves are checked through the update feed they declare. One request per app, nothing about you is sent.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les versions de l’App Store viennent du catalogue public d’Apple. Les apps qui se mettent à jour seules sont vérifiées via le flux qu’elles déclarent. Une requête par app, rien sur vous n’est envoyé."
+          }
+        }
+      }
+    },
+    "App archives you may need to symbolicate crash reports. Nothing is selected for you.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives d’apps parfois utiles pour lire des rapports de plantage. Rien n’est sélectionné d’office."
+          }
+        }
+      }
+    },
+    "App caches": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches des apps"
+          }
+        }
+      }
+    },
+    "App size": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille de l’app"
+          }
+        }
+      }
+    },
+    "Apple": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple"
+          }
+        }
+      }
+    },
+    "Applications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applications"
+          }
+        }
+      }
+    },
+    "Apps": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        }
+      }
+    },
+    "Apps That Update Themselves": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps qui se mettent à jour seules"
+          }
+        }
+      }
+    },
+    "Apps and Activity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps et activité"
+          }
+        }
+      }
+    },
+    "Apps rebuild these files when they need them. Quit apps first for the best result.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps recréent ces fichiers quand elles en ont besoin. Quittez-les avant pour un meilleur résultat."
+          }
+        }
+      }
+    },
+    "Apps slow down when macOS has to compress and swap. Quit the apps that use the most memory.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps ralentissent quand macOS doit compresser et utiliser le swap. Quittez celles qui utilisent le plus de mémoire."
+          }
+        }
+      }
+    },
+    "Apps that use the most battery.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps qui consomment le plus de batterie."
+          }
+        }
+      }
+    },
+    "Apps that use the most data.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps qui consomment le plus de données."
+          }
+        }
+      }
+    },
+    "Asks Apple's catalog and each app's own update feed. Nothing about you is sent.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interroge le catalogue d’Apple et le flux de mise à jour de chaque app. Rien sur vous n’est envoyé."
+          }
+        }
+      }
+    },
+    "At login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À l’ouverture de session"
+          }
+        }
+      }
+    },
+    "Audio": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        }
+      }
+    },
+    "Average Impact": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impact moyen"
+          }
+        }
+      }
+    },
+    "Average energy impact": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impact énergétique moyen"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
+        }
+      }
+    },
+    "Background agent": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent en arrière-plan"
+          }
+        }
+      }
+    },
+    "Background downloads": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargements en arrière-plan"
+          }
+        }
+      }
+    },
+    "Background process": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processus en arrière-plan"
+          }
+        }
+      }
+    },
+    "Battery": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batterie"
+          }
+        }
+      }
+    },
+    "Battery Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages Batterie…"
+          }
+        }
+      }
+    },
+    "Battery charge %lld %%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charge de la batterie %lld %%"
+          }
+        }
+      }
+    },
+    "Big files are often installers, videos or disk images you no longer need. Use Quick Look from the context menu before deciding, or move them to an external drive instead.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les gros fichiers sont souvent des installeurs, des vidéos ou des images disque devenus inutiles. Utilisez Coup d’œil depuis le menu contextuel avant de décider, ou déplacez-les sur un disque externe."
+          }
+        }
+      }
+    },
+    "Bluetooth": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth"
+          }
+        }
+      }
+    },
+    "Broken signature": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signature invalide"
+          }
+        }
+      }
+    },
+    "Browsers downloaded by %@ for tests. Reinstalled on the next install command.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigateurs téléchargés par %@ pour les tests. Réinstallés à la prochaine commande d’installation."
+          }
+        }
+      }
+    },
+    "Build cache. The next build or dev server recreates it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache de build. Le prochain build ou serveur de dev le recrée."
+          }
+        }
+      }
+    },
+    "Build data of %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données de build de %@"
+          }
+        }
+      }
+    },
+    "Build folder. The next build recreates it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier de build. Le prochain build le recrée."
+          }
+        }
+      }
+    },
+    "Build products and indexes. Xcode rebuilds them on the next build.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produits de build et index. Xcode les recrée au prochain build."
+          }
+        }
+      }
+    },
+    "CPU Time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps processeur"
+          }
+        }
+      }
+    },
+    "Caches and logs grow back as apps run. Cleaning them once a month is plenty. Quit big apps like browsers first, they rebuild their cache faster when closed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les caches et journaux se reforment à l’usage. Un nettoyage par mois suffit. Quittez d’abord les grosses apps comme les navigateurs, elles reconstruisent leur cache plus vite une fois fermées."
+          }
+        }
+      }
+    },
+    "Caches, logs and build folders have grown since your last cleanup. Open Lintless to review them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les caches, journaux et dossiers de build ont grossi depuis le dernier nettoyage. Ouvrez Lintless pour les passer en revue."
+          }
+        }
+      }
+    },
+    "Caches, logs, crash reports and old downloads.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches, journaux, rapports de plantage et anciens téléchargements."
+          }
+        }
+      }
+    },
+    "Can Be Removed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peut être retiré"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Certificate checks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification des certificats"
+          }
+        }
+      }
+    },
+    "Charge cycles": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cycles de charge"
+          }
+        }
+      }
+    },
+    "Charge limit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite de charge"
+          }
+        }
+      }
+    },
+    "Charge limit set to %lld %%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite de charge réglée à %lld %%"
+          }
+        }
+      }
+    },
+    "Charging": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En charge"
+          }
+        }
+      }
+    },
+    "Check Again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier à nouveau"
+          }
+        }
+      }
+    },
+    "Check App Store apps": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier les apps de l’App Store"
+          }
+        }
+      }
+    },
+    "Check Now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier maintenant"
+          }
+        }
+      }
+    },
+    "Check apps that update themselves": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier les apps qui se mettent à jour seules"
+          }
+        }
+      }
+    },
+    "Check every": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier tous les"
+          }
+        }
+      }
+    },
+    "Check for Updates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher des mises à jour"
+          }
+        }
+      }
+    },
+    "Check where each copy lives": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regardez où se trouve chaque copie"
+          }
+        }
+      }
+    },
+    "Checked %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifié %@."
+          }
+        }
+      }
+    },
+    "Checking Homebrew…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de Homebrew…"
+          }
+        }
+      }
+    },
+    "Checking apps that update themselves…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification des apps qui se mettent à jour seules…"
+          }
+        }
+      }
+    },
+    "Checking the App Store…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de l’App Store…"
+          }
+        }
+      }
+    },
+    "Checks Homebrew, the App Store and the update feeds of your apps.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie Homebrew, l’App Store et les flux de mise à jour de vos apps."
+          }
+        }
+      }
+    },
+    "Choose Folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un dossier"
+          }
+        }
+      }
+    },
+    "Choose Folder…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un dossier…"
+          }
+        }
+      }
+    },
+    "Choose What You Need": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez ce dont vous avez besoin"
+          }
+        }
+      }
+    },
+    "Choose the sections you need, the reminders you want and run a first scan.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez les sections utiles, les rappels voulus et lancez une première analyse."
+          }
+        }
+      }
+    },
+    "Clean": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettoyer"
+          }
+        }
+      }
+    },
+    "Cleaning": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettoyage"
+          }
+        }
+      }
+    },
+    "Clear History": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer l’historique"
+          }
+        }
+      }
+    },
+    "Clear History…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer l’historique…"
+          }
+        }
+      }
+    },
+    "Clear the energy and network history?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer l’historique d’énergie et de réseau ?"
+          }
+        }
+      }
+    },
+    "Click a block to open it": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur un bloc pour l’ouvrir"
+          }
+        }
+      }
+    },
+    "Close to its rated cycles": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proche de son nombre de cycles prévu"
+          }
+        }
+      }
+    },
+    "CocoaPods dependencies. Run pod install to get them back.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépendances CocoaPods. Lancez pod install pour les récupérer."
+          }
+        }
+      }
+    },
+    "Comes with macOS": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fournie avec macOS"
+          }
+        }
+      }
+    },
+    "Compares files by content to find identical copies in your home folder. The oldest copy of each set is kept.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare le contenu des fichiers pour trouver les copies identiques dans votre dossier de départ. La copie la plus ancienne de chaque groupe est conservée."
+          }
+        }
+      }
+    },
+    "Compressed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compressée"
+          }
+        }
+      }
+    },
+    "Condition": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
+          }
+        }
+      }
+    },
+    "Copies of attachments you opened in Mail. The originals stay in your mail.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies des pièces jointes ouvertes dans Mail. Les originaux restent dans vos e-mails."
+          }
+        }
+      }
+    },
+    "Copy Path": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le chemin"
+          }
+        }
+      }
+    },
+    "Could not move %@ to the Trash: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Could not move %1$@ to the Trash: %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de placer %1$@ dans la Corbeille : %2$@"
+          }
+        }
+      }
+    },
+    "Crash reports": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapports de plantage"
+          }
+        }
+      }
+    },
+    "Data per day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données par jour"
+          }
+        }
+      }
+    },
+    "Data transferred per hour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données transférées par heure"
+          }
+        }
+      }
+    },
+    "Dependencies. Run %@ to get them back.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépendances. Lancez %@ pour les récupérer."
+          }
+        }
+      }
+    },
+    "Details": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détails"
+          }
+        }
+      }
+    },
+    "Developer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développeur"
+          }
+        }
+      }
+    },
+    "Device support files": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers de prise en charge des appareils"
+          }
+        }
+      }
+    },
+    "Diagnostic text files written by apps.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers texte de diagnostic écrits par les apps."
+          }
+        }
+      }
+    },
+    "Disk Map": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte du disque"
+          }
+        }
+      }
+    },
+    "Display (WindowServer)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affichage (WindowServer)"
+          }
+        }
+      }
+    },
+    "Download details Homebrew saved for an install that is already done.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détails de téléchargement gardés par Homebrew pour une installation déjà faite."
+          }
+        }
+      }
+    },
+    "Downloaded from %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargée depuis %@"
+          }
+        }
+      }
+    },
+    "Downloaded packages kept by npm, pnpm, Yarn, pip, Cargo, Gradle and others.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquets téléchargés et gardés par npm, pnpm, Yarn, pip, Cargo, Gradle et d’autres."
+          }
+        }
+      }
+    },
+    "Duplicates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doublons"
+          }
+        }
+      }
+    },
+    "Duplicates bigger than": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doublons de plus de"
+          }
+        }
+      }
+    },
+    "Enabled": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé"
+          }
+        }
+      }
+    },
+    "Energy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Énergie"
+          }
+        }
+      }
+    },
+    "Energy Impact": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impact énergétique"
+          }
+        }
+      }
+    },
+    "Energy history is off": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’historique d’énergie est désactivé"
+          }
+        }
+      }
+    },
+    "Energy per Day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Énergie par jour"
+          }
+        }
+      }
+    },
+    "Energy per day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Énergie par jour"
+          }
+        }
+      }
+    },
+    "Energy used per hour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Énergie utilisée par heure"
+          }
+        }
+      }
+    },
+    "Every cleanup shows what it will remove and waits for your click.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque nettoyage montre ce qu’il va retirer et attend votre clic."
+          }
+        }
+      }
+    },
+    "Every installed app with its size, origin, updates and energy. Uninstall without leftovers.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque app installée avec sa taille, son origine, ses mises à jour et son énergie. Désinstallation sans restes."
+          }
+        }
+      }
+    },
+    "Everything Is Up to Date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est à jour"
+          }
+        }
+      }
+    },
+    "Fewer items, faster login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins d’éléments, une ouverture plus rapide"
+          }
+        }
+      }
+    },
+    "Files and folders Lintless skips everywhere.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers et dossiers que Lintless ignore partout."
+          }
+        }
+      }
+    },
+    "Files go to the Trash, so you can put them back until you empty it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fichiers vont dans la Corbeille, vous pouvez les récupérer tant que vous ne la videz pas."
+          }
+        }
+      }
+    },
+    "Files go to the Trash. Homebrew and simulator items are removed by their own tools and can't be restored from the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fichiers vont dans la Corbeille. Les éléments Homebrew et les simulateurs sont supprimés par leurs propres outils et ne passent pas par la Corbeille."
+          }
+        }
+      }
+    },
+    "Files in Downloads you have not touched for a while. Nothing is selected for you.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers de Téléchargements auxquels vous n’avez pas touché depuis un moment. Rien n’est sélectionné d’office."
+          }
+        }
+      }
+    },
+    "Files in Library whose app is no longer installed. Check each one before removing it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers de Bibliothèque dont l’app n’est plus installée. Vérifiez chacun avant de le supprimer."
+          }
+        }
+      }
+    },
+    "Files in your home folder above the size set in Settings. Nothing is selected for you.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers de votre dossier de départ au-dessus de la taille choisie dans les Réglages. Rien n’est sélectionné d’office."
+          }
+        }
+      }
+    },
+    "Finds caches, logs, crash reports and old downloads in your user folder. Everything you remove goes to the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouve les caches, journaux, rapports de plantage et anciens téléchargements de votre dossier utilisateur. Tout ce que vous supprimez va dans la Corbeille."
+          }
+        }
+      }
+    },
+    "Finds node_modules and build folders of inactive projects, package manager caches, Xcode data and unused Homebrew formulae.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouve les node_modules et dossiers de build des projets inactifs, les caches des gestionnaires de paquets, les données Xcode et les formules Homebrew inutilisées."
+          }
+        }
+      }
+    },
+    "Finish": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminer"
+          }
+        }
+      }
+    },
+    "First Scan": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Première analyse"
+          }
+        }
+      }
+    },
+    "Force Quit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forcer à quitter"
+          }
+        }
+      }
+    },
+    "Formulae installed as dependencies that nothing needs anymore. Runs brew uninstall.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formules installées comme dépendances dont plus rien n’a besoin. Lance brew uninstall."
+          }
+        }
+      }
+    },
+    "Free memory is wasted memory": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mémoire libre est de la mémoire perdue"
+          }
+        }
+      }
+    },
+    "Full Disk Access": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès complet au disque"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Général"
+          }
+        }
+      }
+    },
+    "Get %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer %@"
+          }
+        }
+      }
+    },
+    "Good for a Mac that stays plugged in. Raise it before a long day away from a charger.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idéal pour un Mac souvent branché. Montez-la avant une longue journée loin d’un chargeur."
+          }
+        }
+      }
+    },
+    "Have the battery checked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites vérifier la batterie"
+          }
+        }
+      }
+    },
+    "Headers and tools downloaded by %@. Fetched again on the next build.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En-têtes et outils téléchargés par %@. Récupérés à nouveau au prochain build."
+          }
+        }
+      }
+    },
+    "Health": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santé"
+          }
+        }
+      }
+    },
+    "Health, charging settings and advice.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santé, réglages de charge et conseils."
+          }
+        }
+      }
+    },
+    "Heat ages a battery more than anything else. Keep the vents clear, avoid charging in the sun or on a bed, and quit apps that keep the processor busy.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chaleur use une batterie plus que tout le reste. Laissez les aérations dégagées, évitez de charger au soleil ou sur un lit, et quittez les apps qui occupent le processeur."
+          }
+        }
+      }
+    },
+    "Heat and full charge age a battery": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chaleur et la charge pleine usent la batterie"
+          }
+        }
+      }
+    },
+    "Hide This Tip": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer ce conseil"
+          }
+        }
+      }
+    },
+    "History Is Off": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’historique est désactivé"
+          }
+        }
+      }
+    },
+    "History is off. Turn it on in Settings › Activity.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’historique est désactivé. Activez-le dans Réglages › Activité."
+          }
+        }
+      }
+    },
+    "Holds %lld %% of its original charge": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conserve %lld %% de sa charge d’origine"
+          }
+        }
+      }
+    },
+    "Homebrew": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew"
+          }
+        }
+      }
+    },
+    "Homebrew updates run here. App Store apps open in the App Store, and apps that update themselves open so you can use their own update command.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mises à jour Homebrew se font ici. Les apps de l’App Store s’ouvrent dans l’App Store, et les apps qui se mettent à jour seules s’ouvrent pour que vous utilisiez leur propre commande."
+          }
+        }
+      }
+    },
+    "Homebrew, App Store and self-updating apps.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew, App Store et apps qui se mettent à jour seules."
+          }
+        }
+      }
+    },
+    "Hour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure"
+          }
+        }
+      }
+    },
+    "I Trust It": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je lui fais confiance"
+          }
+        }
+      }
+    },
+    "Identical copies of the same file.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies identiques d’un même fichier."
+          }
+        }
+      }
+    },
+    "Identical files. The oldest copy of each set stays unselected.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers identiques. La copie la plus ancienne de chaque groupe reste non sélectionnée."
+          }
+        }
+      }
+    },
+    "Identified developer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développeur identifié"
+          }
+        }
+      }
+    },
+    "Identified developer (%@)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développeur identifié (%@)"
+          }
+        }
+      }
+    },
+    "If you weren't using it much, check its settings or quit it when you don't need it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous l’avez peu utilisée, regardez ses réglages ou quittez-la quand vous n’en avez pas besoin."
+          }
+        }
+      }
+    },
+    "Impact": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impact"
+          }
+        }
+      }
+    },
+    "Important folders are protected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dossiers importants sont protégés"
+          }
+        }
+      }
+    },
+    "Inactive projects": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projets inactifs"
+          }
+        }
+      }
+    },
+    "Install log.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal d’installation."
+          }
+        }
+      }
+    },
+    "Install mas": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer mas"
+          }
+        }
+      }
+    },
+    "Install mas with Homebrew to see updates for your %lld App Store apps here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installez mas avec Homebrew pour voir ici les mises à jour de vos %lld apps de l’App Store."
+          }
+        }
+      }
+    },
+    "Installed Apps": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps installées"
+          }
+        }
+      }
+    },
+    "Installed as a dependency. No formula you installed needs it now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installée comme dépendance. Aucune formule que vous avez installée n’en a plus besoin."
+          }
+        }
+      }
+    },
+    "Installed for all users. Change it from the app that installed it or in System Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installé pour tous les utilisateurs. Modifiez-le depuis l’app qui l’a installé ou dans Réglages Système."
+          }
+        }
+      }
+    },
+    "Installed from the App Store": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installée depuis l’App Store"
+          }
+        }
+      }
+    },
+    "Installed with Homebrew (%@)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installée avec Homebrew (%@)"
+          }
+        }
+      }
+    },
+    "Installer already used. Homebrew downloads it again if you reinstall.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installeur déjà utilisé. Homebrew le retélécharge si vous réinstallez."
+          }
+        }
+      }
+    },
+    "It has been running for %lld days. A restart frees memory held by long-running processes, installs pending updates and clears temporary files.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tourne depuis %lld jours. Un redémarrage libère la mémoire gardée par les processus de longue durée, installe les mises à jour en attente et vide les fichiers temporaires."
+          }
+        }
+      }
+    },
+    "It is named like the macOS process %@ but runs from somewhere else.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il porte le nom du processus macOS %@ mais tourne depuis un autre endroit."
+          }
+        }
+      }
+    },
+    "It is not signed and uses %lld %% of a processor core.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’est pas signé et utilise %lld %% d’un cœur de processeur."
+          }
+        }
+      }
+    },
+    "It is not signed by an identified developer.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’est pas signé par un développeur identifié."
+          }
+        }
+      }
+    },
+    "It now holds %lld %% of its original charge. Below 80 %%, Apple considers a battery consumed. A replacement brings back full runtime.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle conserve maintenant %lld %% de sa charge d’origine. Sous 80 %%, Apple considère une batterie comme usée. Un remplacement rend toute l’autonomie."
+          }
+        }
+      }
+    },
+    "It runs from a hidden folder in your home.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tourne depuis un dossier caché de votre dossier de départ."
+          }
+        }
+      }
+    },
+    "It runs from a temporary or shared folder, where regular apps don't live.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tourne depuis un dossier temporaire ou partagé, où les apps normales ne s’installent pas."
+          }
+        }
+      }
+    },
+    "It starts a script that downloads or decodes something at login.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il lance un script qui télécharge ou décode quelque chose à l’ouverture de session."
+          }
+        }
+      }
+    },
+    "It stops running at login. You can put it back from the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il ne se lancera plus à l’ouverture de session. Vous pourrez le récupérer dans la Corbeille."
+          }
+        }
+      }
+    },
+    "It works in the background at %lld %% of a processor core.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il travaille en arrière-plan à %lld %% d’un cœur de processeur."
+          }
+        }
+      }
+    },
+    "Items that run all the time use memory and battery. Turn off the ones you don't recognize, nothing is deleted. Items whose app is gone can be moved to the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les éléments actifs en permanence consomment mémoire et batterie. Désactivez ceux que vous ne reconnaissez pas, rien n’est supprimé. Ceux dont l’app a disparu peuvent aller à la Corbeille."
+          }
+        }
+      }
+    },
+    "Its file was deleted while it keeps running.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son fichier a été supprimé alors qu’il tourne encore."
+          }
+        }
+      }
+    },
+    "Its name matches a known crypto miner (%@).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son nom correspond à un mineur de cryptomonnaie connu (%@)."
+          }
+        }
+      }
+    },
+    "Its name starts with com.apple but it does not come from Apple.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son nom commence par com.apple mais il ne vient pas d’Apple."
+          }
+        }
+      }
+    },
+    "Its program is gone. The app was probably uninstalled.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son programme a disparu. L’app a sans doute été désinstallée."
+          }
+        }
+      }
+    },
+    "Keep It Tidy Over Time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder le Mac propre dans le temps"
+          }
+        }
+      }
+    },
+    "Keep energy and network history": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder l’historique d’énergie et de réseau"
+          }
+        }
+      }
+    },
+    "Keep history for": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder l’historique"
+          }
+        }
+      }
+    },
+    "Keep macOS up to date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez macOS à jour"
+          }
+        }
+      }
+    },
+    "Large Files": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gros fichiers"
+          }
+        }
+      }
+    },
+    "Large files": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gros fichiers"
+          }
+        }
+      }
+    },
+    "Last Hour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière heure"
+          }
+        }
+      }
+    },
+    "Last Opened": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière ouverture"
+          }
+        }
+      }
+    },
+    "Last opened": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière ouverture"
+          }
+        }
+      }
+    },
+    "Leave it at about 50 %, turned off, somewhere cool. A battery stored empty or full loses capacity.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissez-le vers 50 %, éteint, dans un endroit frais. Une batterie stockée vide ou pleine perd de la capacité."
+          }
+        }
+      }
+    },
+    "Leftovers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restes"
+          }
+        }
+      }
+    },
+    "Lets Lintless measure Mail attachments and app containers. Optional.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet à Lintless de mesurer les pièces jointes de Mail et les conteneurs d’apps. Facultatif."
+          }
+        }
+      }
+    },
+    "Likely a problem": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probablement un problème"
+          }
+        }
+      }
+    },
+    "Lintless": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless"
+          }
+        }
+      }
+    },
+    "Lintless can free %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless peut libérer %@"
+          }
+        }
+      }
+    },
+    "Lintless found nothing here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless n’a rien trouvé ici."
+          }
+        }
+      }
+    },
+    "Lintless needs mas, a small command line tool, to read updates for your %lld App Store apps. It installs with Homebrew in a few seconds.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless a besoin de mas, un petit outil en ligne de commande, pour lire les mises à jour de vos %lld apps de l’App Store. Il s’installe avec Homebrew en quelques secondes."
+          }
+        }
+      }
+    },
+    "Lintless quits the app first if it is open. You can put everything back from the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless quitte d’abord l’app si elle est ouverte. Vous pourrez tout récupérer dans la Corbeille."
+          }
+        }
+      }
+    },
+    "Lintless shows what takes space, what drains the battery and what needs an update. A few choices now and it fits the way you use your Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless montre ce qui prend de la place, ce qui vide la batterie et ce qui doit être mis à jour. Quelques choix maintenant et l’app s’adapte à votre usage."
+          }
+        }
+      }
+    },
+    "Lintless stops it first, then moves its file to the Trash. System folders stay protected.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless l’arrête d’abord, puis place son fichier dans la Corbeille. Les dossiers système restent protégés."
+          }
+        }
+      }
+    },
+    "Lintless won't move this item: %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless refuse de déplacer cet élément : %@."
+          }
+        }
+      }
+    },
+    "Lintless works without them. They let it see a few more places and tell you when it's time to clean.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless fonctionne sans elles. Elles lui permettent de voir quelques endroits de plus et de vous prévenir quand il est temps de nettoyer."
+          }
+        }
+      }
+    },
+    "Lists the biggest files in your home folder, outside Library. Nothing is selected until you choose.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste les plus gros fichiers de votre dossier de départ, hors Bibliothèque. Rien n’est sélectionné tant que vous ne choisissez pas."
+          }
+        }
+      }
+    },
+    "Loaded": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargé"
+          }
+        }
+      }
+    },
+    "Location": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emplacement"
+          }
+        }
+      }
+    },
+    "Location Services": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service de localisation"
+          }
+        }
+      }
+    },
+    "Login Items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments d’ouverture"
+          }
+        }
+      }
+    },
+    "Login Items Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages Ouverture…"
+          }
+        }
+      }
+    },
+    "Logs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journaux"
+          }
+        }
+      }
+    },
+    "Looking for related files…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des fichiers liés…"
+          }
+        }
+      }
+    },
+    "Looks for signs that something runs behind your back: crypto miners, programs pretending to be part of macOS, unsigned programs that keep the processor busy and login items that run scripts.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherche les signes d’un programme qui tourne dans votre dos : mineurs de cryptomonnaie, programmes qui se font passer pour macOS, programmes non signés qui occupent le processeur et éléments d’ouverture qui lancent des scripts."
+          }
+        }
+      }
+    },
+    "Looks in Library for support files, caches and preferences of apps that are no longer installed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherche dans Bibliothèque les fichiers de support, caches et préférences d’apps qui ne sont plus installées."
+          }
+        }
+      }
+    },
+    "MB": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mo"
+          }
+        }
+      }
+    },
+    "Mail attachments": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pièces jointes de Mail"
+          }
+        }
+      }
+    },
+    "Map of %@ by size": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte de %@ par taille"
+          }
+        }
+      }
+    },
+    "Matched by name only. Check that no other app uses it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouvé seulement par le nom. Vérifiez qu’aucune autre app ne l’utilise."
+          }
+        }
+      }
+    },
+    "Maximum capacity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capacité maximale"
+          }
+        }
+      }
+    },
+    "Maximum capacity %lld %%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capacité maximale %lld %%"
+          }
+        }
+      }
+    },
+    "Measure every": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesurer toutes les"
+          }
+        }
+      }
+    },
+    "Measures every folder in your home folder and draws them by size, so the biggest ones stand out.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure chaque dossier de votre dossier de départ et les dessine selon leur taille pour faire ressortir les plus gros."
+          }
+        }
+      }
+    },
+    "Measuring %@… %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Measuring %1$@… %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure de %1$@… %2$@"
+          }
+        }
+      }
+    },
+    "Memory": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mémoire"
+          }
+        }
+      }
+    },
+    "Memory Right Now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mémoire en ce moment"
+          }
+        }
+      }
+    },
+    "Memory is fine": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mémoire va bien"
+          }
+        }
+      }
+    },
+    "Memory is running low": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mémoire se fait rare"
+          }
+        }
+      }
+    },
+    "Memory is under pressure": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mémoire est sous pression"
+          }
+        }
+      }
+    },
+    "Memory is very tight": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mémoire est saturée"
+          }
+        }
+      }
+    },
+    "Memory used %lld %%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mémoire utilisée %lld %%"
+          }
+        }
+      }
+    },
+    "Models downloaded by %@. They can be very large to download again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèles téléchargés par %@. Ils peuvent être très lourds à retélécharger."
+          }
+        }
+      }
+    },
+    "Month": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mois"
+          }
+        }
+      }
+    },
+    "Most Data Today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus gros consommateurs de données aujourd’hui"
+          }
+        }
+      }
+    },
+    "Most Energy Today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus gros consommateurs d’énergie aujourd’hui"
+          }
+        }
+      }
+    },
+    "Move %@ and %lld related items to the Trash?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Move %1$@ and %2$lld related items to the Trash?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer %1$@ et %2$lld éléments liés dans la Corbeille ?"
+          }
+        }
+      }
+    },
+    "Move %@ to the Trash?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer %@ dans la Corbeille ?"
+          }
+        }
+      }
+    },
+    "Move Selection to Trash…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer la sélection dans la Corbeille…"
+          }
+        }
+      }
+    },
+    "Move this item to the Trash?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer cet élément dans la Corbeille ?"
+          }
+        }
+      }
+    },
+    "Move this login item to the Trash?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer cet élément d’ouverture dans la Corbeille ?"
+          }
+        }
+      }
+    },
+    "Move to Trash": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la Corbeille"
+          }
+        }
+      }
+    },
+    "Move to Trash…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la Corbeille…"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom"
+          }
+        }
+      }
+    },
+    "Network": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réseau"
+          }
+        }
+      }
+    },
+    "Network name lookup": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résolution des noms réseau"
+          }
+        }
+      }
+    },
+    "Never": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jamais"
+          }
+        }
+      }
+    },
+    "Never Scan This Item": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne plus analyser cet élément"
+          }
+        }
+      }
+    },
+    "Never scan": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne jamais analyser"
+          }
+        }
+      }
+    },
+    "No Battery": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de batterie"
+          }
+        }
+      }
+    },
+    "No Data Yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore de données"
+          }
+        }
+      }
+    },
+    "No change for %lld days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun changement depuis %lld jours"
+          }
+        }
+      }
+    },
+    "No data": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de données"
+          }
+        }
+      }
+    },
+    "No measures yet today. The agent records one every few minutes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore de mesure aujourd’hui. L’agent en enregistre une toutes les quelques minutes."
+          }
+        }
+      }
+    },
+    "No running process or login item matched a warning sign. macOS also checks apps itself with XProtect.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun processus actif ni élément d’ouverture ne présente de signe inquiétant. macOS vérifie aussi les apps avec XProtect."
+          }
+        }
+      }
+    },
+    "No swap in use": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun swap utilisé"
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "Not Now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus tard"
+          }
+        }
+      }
+    },
+    "Not allowed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non autorisé"
+          }
+        }
+      }
+    },
+    "Not checked yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore vérifié"
+          }
+        }
+      }
+    },
+    "Not found in the app": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introuvable dans l’app"
+          }
+        }
+      }
+    },
+    "Not scanned yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore analysé"
+          }
+        }
+      }
+    },
+    "Not signed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non signé"
+          }
+        }
+      }
+    },
+    "Nothing Unusual": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien d’inhabituel"
+          }
+        }
+      }
+    },
+    "Nothing found": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien trouvé"
+          }
+        }
+      }
+    },
+    "Nothing is removed without you": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien n’est retiré sans vous"
+          }
+        }
+      }
+    },
+    "Nothing is selected for you": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien n’est sélectionné d’office"
+          }
+        }
+      }
+    },
+    "Nothing to Clean": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à nettoyer"
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "Now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenant"
+          }
+        }
+      }
+    },
+    "Now shows the current draw of each app. Today and 7 Days add up what the background agent measured, so an app that stays busy in the background stands out.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenant montre la consommation actuelle de chaque app. Aujourd’hui et 7 jours additionnent les mesures de l’agent, pour repérer une app qui travaille en arrière-plan."
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé"
+          }
+        }
+      }
+    },
+    "Old Homebrew versions and downloads": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anciennes versions et téléchargements Homebrew"
+          }
+        }
+      }
+    },
+    "Old downloads": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anciens téléchargements"
+          }
+        }
+      }
+    },
+    "Older Node.js version installed with %@. Your newest and default versions are not listed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancienne version de Node.js installée avec %@. Vos versions la plus récente et par défaut ne sont pas listées."
+          }
+        }
+      }
+    },
+    "Older copy of the Ruby that Homebrew runs on.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancienne copie du Ruby utilisé par Homebrew."
+          }
+        }
+      }
+    },
+    "Older version kept after an upgrade. The current version stays installed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancienne version gardée après une mise à jour. La version actuelle reste installée."
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé"
+          }
+        }
+      }
+    },
+    "On battery": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur batterie"
+          }
+        }
+      }
+    },
+    "Only %@ left. macOS needs free space for updates, swap and snapshots.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il ne reste que %@. macOS a besoin d’espace libre pour les mises à jour, la mémoire virtuelle et les instantanés."
+          }
+        }
+      }
+    },
+    "Only folders of projects idle for the period set in Settings › Cleaning are selected. Each line says which command brings the folder back, like npm install or pnpm install.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les dossiers des projets inactifs depuis la durée choisie dans Réglages › Nettoyage sont sélectionnés. Chaque ligne indique la commande qui recrée le dossier, comme npm install ou pnpm install."
+          }
+        }
+      }
+    },
+    "Only when at least": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seulement si au moins"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir"
+          }
+        }
+      }
+    },
+    "Open App": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir l’app"
+          }
+        }
+      }
+    },
+    "Open App Store": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir l’App Store"
+          }
+        }
+      }
+    },
+    "Open Battery in System Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Batterie dans Réglages Système"
+          }
+        }
+      }
+    },
+    "Open Login Items in System Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Ouverture dans Réglages Système"
+          }
+        }
+      }
+    },
+    "Open Privacy Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages de confidentialité…"
+          }
+        }
+      }
+    },
+    "Open Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les Réglages…"
+          }
+        }
+      }
+    },
+    "Open in App Store": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans l’App Store"
+          }
+        }
+      }
+    },
+    "Optimized Battery Charging": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recharge optimisée"
+          }
+        }
+      }
+    },
+    "Optimized Battery Charging and a charge limit both keep the battery below 100 % while plugged in. The advice below is based on this Mac's own readings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La recharge optimisée et la limite de charge gardent toutes deux la batterie sous 100 % quand le Mac est branché. Les conseils ci-dessous se basent sur les mesures de ce Mac."
+          }
+        }
+      }
+    },
+    "Origin": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provenance"
+          }
+        }
+      }
+    },
+    "Overview": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vue d’ensemble"
+          }
+        }
+      }
+    },
+    "Package manager caches": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches des gestionnaires de paquets"
+          }
+        }
+      }
+    },
+    "Packages downloaded by %@. It downloads them again when a project needs them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquets téléchargés par %@. Il les retélécharge quand un projet en a besoin."
+          }
+        }
+      }
+    },
+    "Packages kept by %@. Builds may need the network to fetch them again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquets gardés par %@. Les builds devront peut-être les retélécharger."
+          }
+        }
+      }
+    },
+    "Period": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Période"
+          }
+        }
+      }
+    },
+    "Permissions": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisations"
+          }
+        }
+      }
+    },
+    "Photos analysis": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse de Photos"
+          }
+        }
+      }
+    },
+    "Pick what Lintless looks at now. Scans only read, they never remove anything.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez ce que Lintless analyse maintenant. Les analyses ne font que lire, elles ne retirent jamais rien."
+          }
+        }
+      }
+    },
+    "Plugged in, not charging": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Branché, pas en charge"
+          }
+        }
+      }
+    },
+    "Power": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puissance"
+          }
+        }
+      }
+    },
+    "Probably fine": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans doute normal"
+          }
+        }
+      }
+    },
+    "Project dependencies and builds": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépendances et builds de projets"
+          }
+        }
+      }
+    },
+    "Project folders": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers de projets"
+          }
+        }
+      }
+    },
+    "Projects you touched recently stay unselected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les projets récents restent non sélectionnés"
+          }
+        }
+      }
+    },
+    "Push notifications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications push"
+          }
+        }
+      }
+    },
+    "Python environment. Create it again and reinstall the requirements.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Environnement Python. Recréez-le et réinstallez les dépendances."
+          }
+        }
+      }
+    },
+    "Quick Look": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coup d’œil"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter"
+          }
+        }
+      }
+    },
+    "RAM, swap, the apps that use the most memory and how long since the last restart.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAM, swap, les apps les plus gourmandes en mémoire et le temps écoulé depuis le dernier redémarrage."
+          }
+        }
+      }
+    },
+    "Reads only. Nothing is removed until you choose.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture seule. Rien n’est retiré tant que vous ne choisissez pas."
+          }
+        }
+      }
+    },
+    "Reads your whole home folder, can take a few minutes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit tout votre dossier de départ, peut prendre quelques minutes."
+          }
+        }
+      }
+    },
+    "Received": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reçu"
+          }
+        }
+      }
+    },
+    "Recently restarted. Nothing to do.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarré récemment. Rien à faire."
+          }
+        }
+      }
+    },
+    "Recommendations": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommandations"
+          }
+        }
+      }
+    },
+    "Recommended Items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments recommandés"
+          }
+        }
+      }
+    },
+    "Recorded since %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistré depuis le %@"
+          }
+        }
+      }
+    },
+    "Refresh Homebrew before checking": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser Homebrew avant de vérifier"
+          }
+        }
+      }
+    },
+    "Refreshing Homebrew…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualisation de Homebrew…"
+          }
+        }
+      }
+    },
+    "Reload": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recharger"
+          }
+        }
+      }
+    },
+    "Remind me to clean up": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me rappeler de nettoyer"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Remove %lld items (%@)?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Remove %1$lld items (%2$@)?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer %1$lld éléments (%2$@) ?"
+          }
+        }
+      }
+    },
+    "Remove apps with their support files.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimez des apps avec leurs fichiers de support."
+          }
+        }
+      }
+    },
+    "Removes the app and what it left behind": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retire l’app et ce qu’elle a laissé"
+          }
+        }
+      }
+    },
+    "Reports kept after an app quit unexpectedly.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapports conservés après la fermeture inattendue d’une app."
+          }
+        }
+      }
+    },
+    "Restart your Mac": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrez votre Mac"
+          }
+        }
+      }
+    },
+    "Review": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir"
+          }
+        }
+      }
+    },
+    "Review %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir %@"
+          }
+        }
+      }
+    },
+    "Review the selection and move it to the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez la sélection puis placez-la dans la Corbeille."
+          }
+        }
+      }
+    },
+    "Run a first scan": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancez une première analyse"
+          }
+        }
+      }
+    },
+    "Running": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actif"
+          }
+        }
+      }
+    },
+    "Running for %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allumé depuis %@"
+          }
+        }
+      }
+    },
+    "Running since the last restart": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allumé depuis le dernier redémarrage"
+          }
+        }
+      }
+    },
+    "Runs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancement"
+          }
+        }
+      }
+    },
+    "Runs brew cleanup. This can't be undone, but Homebrew downloads them again if needed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance brew cleanup. L’opération est définitive, mais Homebrew retélécharge ce dont il a besoin."
+          }
+        }
+      }
+    },
+    "Runs brew upgrade for this package.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance brew upgrade pour ce paquet."
+          }
+        }
+      }
+    },
+    "Safe to clean regularly": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans risque à nettoyer régulièrement"
+          }
+        }
+      }
+    },
+    "Saved window states": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "États des fenêtres"
+          }
+        }
+      }
+    },
+    "Scan": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser"
+          }
+        }
+      }
+    },
+    "Scan Again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser à nouveau"
+          }
+        }
+      }
+    },
+    "Scan Junk and Developer Files": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser les fichiers inutiles et de développement"
+          }
+        }
+      }
+    },
+    "Scan My Mac": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser mon Mac"
+          }
+        }
+      }
+    },
+    "Scan My Mac looks for caches, logs and build folders. It only reads.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser mon Mac cherche les caches, journaux et dossiers de build. Il ne fait que lire."
+          }
+        }
+      }
+    },
+    "Scanning…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse en cours…"
+          }
+        }
+      }
+    },
+    "Scope": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portée"
+          }
+        }
+      }
+    },
+    "Search Apps": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher une app"
+          }
+        }
+      }
+    },
+    "Sections": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sections"
+          }
+        }
+      }
+    },
+    "See App Store updates here": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir ici les mises à jour de l’App Store"
+          }
+        }
+      }
+    },
+    "See what takes the most space": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir ce qui prend le plus de place"
+          }
+        }
+      }
+    },
+    "Select": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner"
+          }
+        }
+      }
+    },
+    "Select an app to see its support files, caches and preferences. Items matched only by name stay unselected. Apps installed with Homebrew can also be removed with brew uninstall.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez une app pour voir ses fichiers de support, caches et préférences. Les éléments trouvés seulement par le nom restent non sélectionnés. Les apps installées avec Homebrew peuvent aussi être retirées avec brew uninstall."
+          }
+        }
+      }
+    },
+    "Selected out of %@ found in %lld items": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Selected out of %1$@ found in %2$lld items"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnés sur %1$@ trouvés dans %2$lld éléments"
+          }
+        }
+      }
+    },
+    "Sent": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyé"
+          }
+        }
+      }
+    },
+    "Service recommended": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réparation recommandée"
+          }
+        }
+      }
+    },
+    "Set Up Lintless": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurer Lintless"
+          }
+        }
+      }
+    },
+    "Set Up Lintless…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurer Lintless…"
+          }
+        }
+      }
+    },
+    "Set Up…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurer…"
+          }
+        }
+      }
+    },
+    "Set a charge limit if you stay plugged in": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixez une limite de charge si vous restez branché"
+          }
+        }
+      }
+    },
+    "Set up Lintless in a minute": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurez Lintless en une minute"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher"
+          }
+        }
+      }
+    },
+    "Show Tips Again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réafficher les conseils"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans le Finder"
+          }
+        }
+      }
+    },
+    "Signature broken, the file was changed after signing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signature invalide, le fichier a été modifié après la signature"
+          }
+        }
+      }
+    },
+    "Signature unknown": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signature inconnue"
+          }
+        }
+      }
+    },
+    "Signed by": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signée par"
+          }
+        }
+      }
+    },
+    "Signed by Apple": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signé par Apple"
+          }
+        }
+      }
+    },
+    "Signed by an identified developer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signé par un développeur identifié"
+          }
+        }
+      }
+    },
+    "Signed by an identified developer (%@)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signé par un développeur identifié (%@)"
+          }
+        }
+      }
+    },
+    "Signed locally": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signée localement"
+          }
+        }
+      }
+    },
+    "Signed locally, no identified developer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signé localement, sans développeur identifié"
+          }
+        }
+      }
+    },
+    "Signs of miners and programs hiding as macOS.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signes de mineurs et de programmes déguisés en macOS."
+          }
+        }
+      }
+    },
+    "Simulators for runtimes that are no longer installed. Removed with simctl, not moved to the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulateurs dont le runtime n’est plus installé. Supprimés avec simctl, sans passer par la Corbeille."
+          }
+        }
+      }
+    },
+    "Siri": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        }
+      }
+    },
+    "Size": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille"
+          }
+        }
+      }
+    },
+    "Smaller items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments plus petits"
+          }
+        }
+      }
+    },
+    "Software Update": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise à jour de logiciels"
+          }
+        }
+      }
+    },
+    "Something matches the signs of a miner or a program pretending to be macOS. Review it now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un élément ressemble à un mineur ou à un programme qui se fait passer pour macOS. Vérifiez-le maintenant."
+          }
+        }
+      }
+    },
+    "Spotlight indexing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexation Spotlight"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Step %1$lld of %2$lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étape %1$lld sur %2$lld"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter"
+          }
+        }
+      }
+    },
+    "Storage": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockage"
+          }
+        }
+      }
+    },
+    "Storing your Mac for weeks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous rangez votre Mac plusieurs semaines"
+          }
+        }
+      }
+    },
+    "Suspicious Activity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activité suspecte"
+          }
+        }
+      }
+    },
+    "Swap": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap"
+          }
+        }
+      }
+    },
+    "Swap %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap %@"
+          }
+        }
+      }
+    },
+    "Swift build folder. The next swift build recreates it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier de build Swift. Le prochain swift build le recrée."
+          }
+        }
+      }
+    },
+    "Symbols copied from your devices. The newest version of each platform stays unselected.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symboles copiés depuis vos appareils. La version la plus récente de chaque plateforme reste non sélectionnée."
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Système"
+          }
+        }
+      }
+    },
+    "System Junk": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers système"
+          }
+        }
+      }
+    },
+    "System folders, your documents, photos, keychains, mail and projects with history are never removed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dossiers système, vos documents, photos, trousseaux, e-mails et projets versionnés ne sont jamais retirés."
+          }
+        }
+      }
+    },
+    "System launcher": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanceur du système"
+          }
+        }
+      }
+    },
+    "Temperature": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Température"
+          }
+        }
+      }
+    },
+    "That space comes back only once you empty it in Finder. Check it first, Lintless never empties it for you.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet espace ne revient qu’une fois la Corbeille vidée dans le Finder. Vérifiez-la d’abord, Lintless ne la vide jamais à votre place."
+          }
+        }
+      }
+    },
+    "The Trash comes first": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Corbeille d’abord"
+          }
+        }
+      }
+    },
+    "The Trash holds %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Corbeille contient %@"
+          }
+        }
+      }
+    },
+    "The agent records a measure every few minutes. Come back a little later.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agent enregistre une mesure toutes les quelques minutes. Revenez un peu plus tard."
+          }
+        }
+      }
+    },
+    "The agent runs for a fraction of a second at each measure, then quits. It reads only your own apps and keeps the data on this Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agent tourne une fraction de seconde à chaque mesure, puis se ferme. Il ne lit que vos propres apps et garde les données sur ce Mac."
+          }
+        }
+      }
+    },
+    "The battery has gone through %lld of about %lld cycles. Expect less runtime from now on.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The battery has gone through %1$lld of about %2$lld cycles. Expect less runtime from now on."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La batterie a fait %1$lld cycles sur environ %2$lld. Attendez-vous à moins d’autonomie."
+          }
+        }
+      }
+    },
+    "The battery is warm": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La batterie est chaude"
+          }
+        }
+      }
+    },
+    "The battery is worn": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La batterie est usée"
+          }
+        }
+      }
+    },
+    "The bigger the block, the more space it takes. Right-click an item in the list to show it in Finder or move it to the Trash. Lintless refuses to remove system and personal folders.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus le bloc est grand, plus il prend de place. Faites un clic droit sur un élément de la liste pour l’afficher dans le Finder ou le placer dans la Corbeille. Lintless refuse de retirer les dossiers système et personnels."
+          }
+        }
+      }
+    },
+    "The biggest files in your home folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les plus gros fichiers de votre dossier de départ."
+          }
+        }
+      }
+    },
+    "The installation failed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’installation a échoué."
+          }
+        }
+      }
+    },
+    "The runtime for this simulator is no longer installed, so it can't start.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le runtime de ce simulateur n’est plus installé, il ne peut donc plus démarrer."
+          }
+        }
+      }
+    },
+    "The update failed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mise à jour a échoué."
+          }
+        }
+      }
+    },
+    "These are warning signs, not proof. Lintless is not an antivirus. If you don't recognize a program, look up its name and folder before removing it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce sont des signes d’alerte, pas des preuves. Lintless n’est pas un antivirus. Si vous ne reconnaissez pas un programme, cherchez son nom et son dossier avant de le retirer."
+          }
+        }
+      }
+    },
+    "They try to start programs that are gone. You can move them to the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ils tentent de lancer des programmes disparus. Vous pouvez les placer dans la Corbeille."
+          }
+        }
+      }
+    },
+    "This Mac runs on mains power only.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce Mac fonctionne uniquement sur secteur."
+          }
+        }
+      }
+    },
+    "This app is part of macOS and can't be removed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette app fait partie de macOS et ne peut pas être supprimée."
+          }
+        }
+      }
+    },
+    "This app updates itself. Open it and use its Check for Updates command.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette app se met à jour seule. Ouvrez-la et utilisez sa commande de recherche de mises à jour."
+          }
+        }
+      }
+    },
+    "This can't be undone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette action est définitive."
+          }
+        }
+      }
+    },
+    "Time Machine": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time Machine"
+          }
+        }
+      }
+    },
+    "Tips Are Back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conseils réaffichés"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd’hui"
+          }
+        }
+      }
+    },
+    "Total": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        }
+      }
+    },
+    "Turn it on in Settings › Activity to see which apps drained the battery over the day.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez-le dans Réglages › Activité pour voir quelles apps ont vidé la batterie dans la journée."
+          }
+        }
+      }
+    },
+    "Turn on Optimized Battery Charging": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez la recharge optimisée"
+          }
+        }
+      }
+    },
+    "Turn on history in Settings › Activity to see what used the most over hours and days.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez l’historique dans Réglages › Activité pour voir ce qui a le plus consommé sur des heures et des jours."
+          }
+        }
+      }
+    },
+    "Turned off sections disappear from the sidebar. You can change this later in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les sections désactivées disparaissent de la barre latérale. Vous pourrez changer cela dans les Réglages."
+          }
+        }
+      }
+    },
+    "Two identical files can both be needed, for example in two projects. Recommended Items selects every copy except the oldest one, but nothing is selected until you choose.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux fichiers identiques peuvent être utiles tous les deux, par exemple dans deux projets. Éléments recommandés sélectionne toutes les copies sauf la plus ancienne, mais rien n’est sélectionné tant que vous ne choisissez pas."
+          }
+        }
+      }
+    },
+    "Unavailable simulators": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulateurs indisponibles"
+          }
+        }
+      }
+    },
+    "Uncheck anything you want to keep, like settings you may need if you reinstall.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décochez ce que vous voulez garder, comme les réglages utiles si vous réinstallez l’app."
+          }
+        }
+      }
+    },
+    "Uninstall %@?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désinstaller %@ ?"
+          }
+        }
+      }
+    },
+    "Uninstaller": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désinstallation"
+          }
+        }
+      }
+    },
+    "Uninstall…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désinstaller…"
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inconnu"
+          }
+        }
+      }
+    },
+    "Unknown location": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emplacement inconnu"
+          }
+        }
+      }
+    },
+    "Unknown origin": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provenance inconnue"
+          }
+        }
+      }
+    },
+    "Untouched for %lld days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inutilisés depuis %lld jours"
+          }
+        }
+      }
+    },
+    "Unused Homebrew dependencies": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépendances Homebrew inutilisées"
+          }
+        }
+      }
+    },
+    "Up to date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À jour"
+          }
+        }
+      }
+    },
+    "Update": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour"
+          }
+        }
+      }
+    },
+    "Update one thing at a time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une mise à jour à la fois"
+          }
+        }
+      }
+    },
+    "Updated every 2 seconds": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis à jour toutes les 2 secondes"
+          }
+        }
+      }
+    },
+    "Updated every 3 seconds": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis à jour toutes les 3 secondes"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mises à jour"
+          }
+        }
+      }
+    },
+    "Updates fix security issues. Install them when you have a moment.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mises à jour corrigent des failles de sécurité. Installez-les quand vous avez un moment."
+          }
+        }
+      }
+    },
+    "Updates from the App Store.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se met à jour via l’App Store."
+          }
+        }
+      }
+    },
+    "Updates often improve how macOS charges and manages the battery.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mises à jour améliorent souvent la façon dont macOS charge et gère la batterie."
+          }
+        }
+      }
+    },
+    "Usage": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisation"
+          }
+        }
+      }
+    },
+    "Used only for the cleanup reminder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisées seulement pour le rappel de nettoyage."
+          }
+        }
+      }
+    },
+    "Useful on a hotspot or a metered plan. Sync and backup apps often top the list. Pause them while you are on mobile data.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utile en partage de connexion ou avec un forfait limité. Les apps de synchronisation et de sauvegarde arrivent souvent en tête. Mettez-les en pause sur les données mobiles."
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeur"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "Waiting": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente"
+          }
+        }
+      }
+    },
+    "Waiting for your approval": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de votre accord"
+          }
+        }
+      }
+    },
+    "Warning signs, not a verdict": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des signes d’alerte, pas un verdict"
+          }
+        }
+      }
+    },
+    "Watching running processes and login items…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Observation des processus actifs et des éléments d’ouverture…"
+          }
+        }
+      }
+    },
+    "Web pages (WebKit)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages web (WebKit)"
+          }
+        }
+      }
+    },
+    "Week": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine"
+          }
+        }
+      }
+    },
+    "Welcome to Lintless": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue dans Lintless"
+          }
+        }
+      }
+    },
+    "What Uninstall Removes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que la désinstallation retire"
+          }
+        }
+      }
+    },
+    "What drains the battery": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui vide la batterie"
+          }
+        }
+      }
+    },
+    "What starts with your Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui démarre avec votre Mac."
+          }
+        }
+      }
+    },
+    "When needed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À la demande"
+          }
+        }
+      }
+    },
+    "Where Lintless looks for node_modules, .build and other project folders. Empty means common folders like ~/Development and ~/Projects.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Où Lintless cherche les node_modules, .build et autres dossiers de projets. Vide, il utilise les dossiers habituels comme ~/Development et ~/Projects."
+          }
+        }
+      }
+    },
+    "Who uses your connection": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui utilise votre connexion"
+          }
+        }
+      }
+    },
+    "Wi-Fi": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi-Fi"
+          }
+        }
+      }
+    },
+    "Window positions apps restore at launch.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Positions de fenêtres que les apps restaurent au lancement."
+          }
+        }
+      }
+    },
+    "Without it, Lintless can't read Mail attachments, some app containers and a few caches, and macOS may ask before Lintless reads Desktop, Documents or Downloads. Everything else works.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans cet accès, Lintless ne peut pas lire les pièces jointes de Mail, certains conteneurs d’apps et quelques caches, et macOS peut demander votre accord avant que Lintless lise Bureau, Documents ou Téléchargements. Tout le reste fonctionne."
+          }
+        }
+      }
+    },
+    "Worth a look": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À vérifier"
+          }
+        }
+      }
+    },
+    "Xcode DerivedData": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DerivedData d’Xcode"
+          }
+        }
+      }
+    },
+    "Xcode archives": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives Xcode"
+          }
+        }
+      }
+    },
+    "Xcode build data. The next build recreates it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données de build Xcode. Le prochain build les recrée."
+          }
+        }
+      }
+    },
+    "You": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous"
+          }
+        }
+      }
+    },
+    "You can put them back from the Trash until you empty it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pourrez les récupérer dans la Corbeille tant que vous ne la videz pas."
+          }
+        }
+      }
+    },
+    "Your Mac": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre Mac"
+          }
+        }
+      }
+    },
+    "Your disk is almost full": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre disque est presque plein"
+          }
+        }
+      }
+    },
+    "available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "disponibles"
+          }
+        }
+      }
+    },
+    "iCloud sync": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisation iCloud"
+          }
+        }
+      }
+    },
+    "mWh": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mWh"
+          }
+        }
+      }
+    },
+    "macOS did not record where it came from": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS n’a pas enregistré sa provenance"
+          }
+        }
+      }
+    },
+    "macOS fills RAM on purpose to keep apps fast. Worry only when the gauge turns orange or swap keeps growing. Then quit the apps at the top of the list or restart.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS remplit la RAM exprès pour garder les apps rapides. Inquiétez-vous seulement si la jauge passe à l’orange ou si le swap grossit sans cesse. Quittez alors les apps en haut de la liste ou redémarrez."
+          }
+        }
+      }
+    },
+    "macOS kernel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noyau macOS"
+          }
+        }
+      }
+    },
+    "macOS learns when you unplug and waits past 80 % until shortly before. In Battery settings, click the info button next to Battery Health.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS apprend quand vous débranchez votre Mac et attend ce moment pour dépasser 80 %. Dans les réglages Batterie, cliquez sur le bouton d’information à côté de Santé de la batterie."
+          }
+        }
+      }
+    },
+    "macOS refused to stop this process. It may belong to another user or to the system.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS a refusé d’arrêter ce processus. Il appartient peut-être à un autre utilisateur ou au système."
+          }
+        }
+      }
+    },
+    "macOS reports that the battery needs service. An Apple Store or an authorized provider can replace it and bring back full runtime.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS indique que la batterie doit être réparée. Un Apple Store ou un centre agréé peut la remplacer et vous rendre toute l’autonomie."
+          }
+        }
+      }
+    },
+    "macOS restarts it every time it stops.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS le relance chaque fois qu’il s’arrête."
+          }
+        }
+      }
+    },
+    "node_modules, .build, Pods, target and similar folders. A reinstall or a build brings them back. Projects you used recently stay unselected.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "node_modules, .build, Pods, target et dossiers du même genre. Une réinstallation ou un build les recrée. Les projets utilisés récemment restent non sélectionnés."
+          }
+        }
+      }
+    },
+    "node_modules, build folders, package caches, Xcode and Homebrew leftovers.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "node_modules, dossiers de build, caches de paquets, restes d’Xcode et de Homebrew."
+          }
+        }
+      }
+    },
+    "used": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "utilisée"
+          }
+        }
+      }
+    },
+    "•": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "•"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,227 @@
+import AppKit
+import LintlessCore
+import Observation
+import SwiftUI
+
+nonisolated struct AvailableUpdate: Identifiable, Hashable, Sendable {
+    enum Source: Hashable { case formula, cask, appStore(id: String), sparkle }
+
+    let id: String
+    let name: String
+    let installed: String
+    let latest: String
+    let source: Source
+    let appPath: String?
+    var package: OutdatedPackage?
+}
+
+@Observable
+final class UpdatesModel {
+    private(set) var updates: [AvailableUpdate] = []
+    private(set) var isChecking = false
+    private(set) var status = ""
+    private(set) var checkedAt: Date?
+    private(set) var running: Set<String> = []
+    private(set) var errors: [String: String] = [:]
+
+    var count: Int { updates.count }
+
+    func checkIfNeeded() { if checkedAt == nil && !isChecking { check() } }
+
+    func check() {
+        guard !isChecking else { return }
+        isChecking = true
+        errors = [:]
+        Task {
+            var found: [AvailableUpdate] = []
+            let apps = await AppInventory.installedApps()
+            let byName = Dictionary(apps.map { ($0.name.lowercased(), $0) }, uniquingKeysWith: { a, _ in a })
+
+            if Homebrew.isInstalled {
+                if AppSettings.refreshHomebrew {
+                    status = String(localized: "Refreshing Homebrew…")
+                    _ = await Homebrew.update()
+                }
+                status = String(localized: "Checking Homebrew…")
+                found += await Homebrew.outdated().filter { !$0.pinned }.map { package in
+                    let app = package.isCask ? byName[package.name.replacingOccurrences(of: "-", with: " ")] : nil
+                    return AvailableUpdate(id: package.id, name: app?.name ?? package.name, installed: Self.clean(package.installed), latest: Self.clean(package.latest),
+                                           source: package.isCask ? .cask : .formula, appPath: app?.path, package: package)
+                }
+            }
+
+            if AppSettings.checkAppStore {
+                status = String(localized: "Checking the App Store…")
+                let country = Locale.current.region?.identifier.lowercased() ?? "us"
+                found += await MacAppStore.lookupUpdates(apps, country: country).map { release in
+                    AvailableUpdate(id: "mas:\(release.trackID)", name: release.app.name, installed: release.app.version, latest: release.version,
+                                    source: .appStore(id: String(release.trackID)), appPath: release.app.path)
+                }
+            }
+
+            if AppSettings.checkSparkle {
+                status = String(localized: "Checking apps that update themselves…")
+                let covered = Set(found.compactMap(\.appPath))
+                let candidates = apps.filter { $0.feedURL != nil && !$0.fromAppStore && !covered.contains($0.path) }
+                let results = await candidates.concurrentMap(width: 8) { app in (app, await Sparkle.update(for: app)) }
+                found += results.compactMap { app, release in
+                    release.map {
+                        AvailableUpdate(id: "sparkle:\(app.bundleID)", name: app.name, installed: app.version, latest: $0.displayVersion, source: .sparkle, appPath: app.path)
+                    }
+                }
+            }
+
+            updates = found
+            checkedAt = Date()
+            isChecking = false
+            status = ""
+        }
+    }
+
+    nonisolated static func clean(_ version: String) -> String {
+        String(version.split(separator: ",").first ?? Substring(version))
+    }
+
+    func install(_ update: AvailableUpdate) {
+        switch update.source {
+        case .formula, .cask:
+            guard let package = update.package else { return }
+            run(update) { await Homebrew.upgrade(package) }
+        case .appStore(let id):
+            if MacAppStore.mas != nil {
+                run(update) { await MacAppStore.upgrade(id) }
+            } else {
+                NSWorkspace.shared.open(URL(string: "macappstore://apps.apple.com/app/id\(id)")!)
+            }
+        case .sparkle:
+            if let path = update.appPath { NSWorkspace.shared.open(URL(fileURLWithPath: path)) }
+        }
+    }
+
+    private func run(_ update: AvailableUpdate, _ action: @escaping () async -> ShellResult) {
+        running.insert(update.id)
+        Task {
+            let result = await action()
+            running.remove(update.id)
+            if result.succeeded {
+                updates.removeAll { $0.id == update.id }
+            } else {
+                errors[update.id] = result.error.split(separator: "\n").last.map(String.init) ?? String(localized: "The update failed.")
+            }
+        }
+    }
+}
+
+struct UpdatesView: View {
+    @Bindable var model: UpdatesModel
+
+    var body: some View {
+        Group {
+            if model.isChecking && model.updates.isEmpty {
+                ScanningView(message: model.status)
+            } else if model.checkedAt == nil {
+                ScanPrompt(symbol: SidebarItem.updates.symbol, title: SidebarItem.updates.title,
+                           message: String(localized: "Checks Homebrew, the App Store and the update feeds of your apps."),
+                           buttonTitle: String(localized: "Check for Updates")) { model.check() }
+            } else if model.updates.isEmpty {
+                ContentUnavailableView {
+                    Label("Everything Is Up to Date", systemImage: "checkmark.circle")
+                } description: {
+                    Text("Checked \(Format.relative(model.checkedAt)).")
+                } actions: {
+                    Button("Check Again") { model.check() }
+                }
+            } else {
+                list
+            }
+        }
+        .navigationTitle(SidebarItem.updates.title)
+        .toolbar {
+            ToolbarItem {
+                Button("Check Again", systemImage: "arrow.clockwise") { model.check() }
+                    .disabled(model.isChecking)
+                    .help("Check Again")
+            }
+        }
+        .onAppear { model.checkIfNeeded() }
+    }
+
+    private var list: some View {
+        List {
+            section(String(localized: "Homebrew"), model.updates.filter { $0.source == .formula || $0.source == .cask })
+            section(String(localized: "App Store"), model.updates.filter { if case .appStore = $0.source { true } else { false } })
+            section(String(localized: "Apps That Update Themselves"), model.updates.filter { $0.source == .sparkle })
+        }
+        .listStyle(.inset)
+    }
+
+    @ViewBuilder
+    private func section(_ title: String, _ items: [AvailableUpdate]) -> some View {
+        if !items.isEmpty {
+            Section(title) {
+                ForEach(items) { update in
+                    UpdateRow(update: update, isRunning: model.running.contains(update.id), error: model.errors[update.id]) {
+                        model.install(update)
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct UpdateRow: View {
+    let update: AvailableUpdate
+    let isRunning: Bool
+    let error: String?
+    let action: () -> Void
+
+    private var buttonTitle: String {
+        switch update.source {
+        case .sparkle: String(localized: "Open App")
+        case .appStore: MacAppStore.mas == nil ? String(localized: "Open in App Store") : String(localized: "Update")
+        default: String(localized: "Update")
+        }
+    }
+
+    private var helpText: String {
+        switch update.source {
+        case .sparkle: String(localized: "This app updates itself. Open it and use its Check for Updates command.")
+        case .appStore: String(localized: "Updates from the App Store.")
+        default: String(localized: "Runs brew upgrade for this package.")
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            if let path = update.appPath {
+                FileIcon(path: path, size: 28)
+            } else {
+                Image(systemName: "terminal").frame(width: 28, height: 28).foregroundStyle(.secondary)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Text(update.name)
+                    if let package = update.package, package.name.lowercased() != update.name.lowercased() {
+                        Text(package.name).font(.caption).foregroundStyle(.tertiary)
+                    }
+                }
+                Text("\(update.installed) to \(update.latest)")
+                    .font(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                if let error {
+                    Text(error).font(.caption).foregroundStyle(.red).lineLimit(2)
+                }
+            }
+            Spacer()
+            if isRunning {
+                ProgressView().controlSize(.small)
+            } else {
+                Button(buttonTitle, action: action)
+                    .help(helpText)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+}
+
