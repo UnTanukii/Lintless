@@ -42,6 +42,30 @@ struct LaunchOwner {
 @Observable
 final class LoginItemsModel {
     private(set) var items: [LaunchItem] = []
+    private(set) var openAtLogin: [BackgroundItem] = LoginItemsModel.savedOpenAtLogin()
+    private(set) var isReadingOpenAtLogin = false
+    var hasReadOpenAtLogin: Bool { UserDefaults.standard.data(forKey: Self.openAtLoginKey) != nil }
+
+    private static let openAtLoginKey = "openAtLoginItems"
+
+    private static func savedOpenAtLogin() -> [BackgroundItem] {
+        guard let data = UserDefaults.standard.data(forKey: openAtLoginKey) else { return [] }
+        return (try? JSONDecoder().decode([BackgroundItem].self, from: data)) ?? []
+    }
+
+    func readOpenAtLogin() {
+        guard !isReadingOpenAtLogin else { return }
+        isReadingOpenAtLogin = true
+        Task {
+            let all = await BackgroundItems.list()
+            isReadingOpenAtLogin = false
+            guard !all.isEmpty else { return }
+            openAtLogin = BackgroundItems.openAtLogin(all)
+            if let data = try? JSONEncoder().encode(openAtLogin) {
+                UserDefaults.standard.set(data, forKey: Self.openAtLoginKey)
+            }
+        }
+    }
     private(set) var isLoading = false
     private(set) var error: String?
 
@@ -77,70 +101,70 @@ struct LoginItemsView: View {
     @Bindable var model: LoginItemsModel
     @State private var pendingTrash: LaunchItem?
 
+    private var activeCount: Int {
+        model.openAtLogin.count + model.items.filter { !$0.isDisabled && ($0.runsAtLoad || $0.keepsAlive) }.count
+    }
+
     var body: some View {
         Group {
-            if model.isLoading && model.items.isEmpty {
+            if model.isLoading && model.items.isEmpty && model.openAtLogin.isEmpty {
                 ScanningView()
             } else {
-                Table(model.items) {
-                    TableColumn("Enabled") { item in
-                        Toggle("Enabled", isOn: Binding(get: { !item.isDisabled }, set: { model.setEnabled($0, item) }))
-                            .toggleStyle(.checkbox)
-                            .labelsHidden()
-                            .disabled(!item.isEditable)
-                            .help(item.isEditable ? "" : String(localized: "Installed for all users. Change it from the app that installed it or in System Settings."))
+                Form {
+                    Section {
+                        SectionHeader(value: "\(activeCount)", caption: String(localized: "items start with your Mac"), padded: false)
                     }
-                    .width(56)
-                    TableColumn("App") { item in
-                        let owner = LaunchOwner.resolve(item)
-                        HStack(spacing: 8) {
-                            if let path = owner.appPath {
-                                FileIcon(path: path, size: 24)
-                            } else {
-                                Image(systemName: owner.programMissing ? "questionmark.app.dashed" : "gearshape.2")
-                                    .frame(width: 24, height: 24).foregroundStyle(.secondary)
-                            }
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(owner.name).lineLimit(1)
-                                Text(owner.programMissing ? String(localized: "Its program is gone. The app was probably uninstalled.") : item.label)
-                                    .font(.caption)
-                                    .foregroundStyle(owner.programMissing ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
-                                    .lineLimit(1).truncationMode(.middle)
-                            }
-                        }
-                        .help("\(item.label)\n\(item.program)")
-                        .contextMenu {
-                            ItemMenu(path: item.path, canExclude: false)
-                            if item.isEditable {
-                                Divider()
-                                Button("Move to Trash…", role: .destructive) { pendingTrash = item }
-                            }
-                        }
-                    }
-                    TableColumn("Runs") { item in Text(runs(item)).foregroundStyle(.secondary) }
-                        .width(min: 90, ideal: 130)
-                    TableColumn("Scope") { item in Text(scope(item)).foregroundStyle(.secondary) }
-                        .width(min: 80, ideal: 110)
-                    TableColumn("Status") { item in Text(status(item)).foregroundStyle(.secondary) }
-                        .width(min: 70, ideal: 90)
-                }
-                .safeAreaInset(edge: .top) {
                     if let error = model.error {
-                        Text(error).font(.callout).foregroundStyle(.red).frame(maxWidth: .infinity, alignment: .leading).padding(8)
+                        Section { Text(error).foregroundStyle(.red) }
+                    }
+                    Section {
+                        if !model.hasReadOpenAtLogin {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("macOS keeps this list private. To read it, Lintless asks macOS once, and macOS asks for your password. Lintless only reads the list and remembers it.")
+                                    .font(.callout)
+                                    .foregroundStyle(.secondary)
+                                Button(model.isReadingOpenAtLogin ? String(localized: "Reading…") : String(localized: "Show Apps That Open at Login")) { model.readOpenAtLogin() }
+                                    .disabled(model.isReadingOpenAtLogin)
+                            }
+                            .padding(.vertical, 4)
+                        } else if model.openAtLogin.isEmpty {
+                            Text("No app opens by itself at login.").foregroundStyle(.secondary)
+                        }
+                        ForEach(model.openAtLogin) { item in
+                            OpenAtLoginRow(item: item)
+                        }
+                    } header: {
+                        Text("Open at Login")
+                    } footer: {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text("Only you can change this list, in System Settings.")
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            if model.hasReadOpenAtLogin {
+                                Button("Read Again") { model.readOpenAtLogin() }
+                                    .controlSize(.small)
+                                    .disabled(model.isReadingOpenAtLogin)
+                            }
+                            Button("Open Login Items Settings…") { SMAppService.openSystemSettingsLoginItems() }
+                                .controlSize(.small)
+                        }
+                    }
+                    Section {
+                        ForEach(model.items) { item in
+                            BackgroundRow(item: item, model: model) { pendingTrash = item }
+                        }
+                    } header: {
+                        Text("Allow in the Background")
+                    } footer: {
+                        Text("Turning an item off stops it from running. Nothing is deleted, and you can turn it back on here.")
+                            .foregroundStyle(.secondary)
                     }
                 }
+                .formStyle(.grouped)
             }
         }
         .navigationTitle(SidebarItem.loginItems.title)
-        .toolbar {
-            ToolbarItem {
-                Button("Login Items Settings…", systemImage: "gearshape") { SMAppService.openSystemSettingsLoginItems() }
-                    .help("Open Login Items in System Settings")
-            }
-            ToolbarItem {
-                Button("Reload", systemImage: "arrow.clockwise") { model.load() }.help("Reload")
-            }
-        }
+        .toolbar { RescanButton(isBusy: model.isLoading) { model.load() } }
         .onAppear { model.loadIfNeeded() }
         .confirmationDialog("Move this login item to the Trash?", isPresented: Binding(get: { pendingTrash != nil }, set: { if !$0 { pendingTrash = nil } })) {
             Button("Move to Trash", role: .destructive) { if let item = pendingTrash { model.trash(item) } }
@@ -148,23 +172,88 @@ struct LoginItemsView: View {
             Text("It stops running at login. You can put it back from the Trash.")
         }
     }
+}
 
-    private func runs(_ item: LaunchItem) -> String {
-        if item.keepsAlive { return String(localized: "All the time") }
-        if item.runsAtLoad { return String(localized: "At login") }
-        return String(localized: "When needed")
-    }
+struct OpenAtLoginRow: View {
+    let item: BackgroundItem
 
-    private func scope(_ item: LaunchItem) -> String {
-        switch item.scope {
-        case .user: String(localized: "You")
-        case .allUsers: String(localized: "All users")
-        case .system: String(localized: "System")
+    private var exists: Bool { !item.url.isEmpty && FileScanner.exists(item.url) }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            if exists {
+                FileIcon(path: item.url, size: 28)
+            } else {
+                Image(systemName: "app.dashed").font(.title2).frame(width: 28, height: 28).foregroundStyle(.secondary)
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                Text(item.name)
+                Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
+            Spacer()
+            Text("Application").foregroundStyle(.secondary)
+        }
+        .contextMenu {
+            if exists {
+                Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: item.url)]) }
+            }
+            Button("Open Login Items Settings…") { SMAppService.openSystemSettingsLoginItems() }
         }
     }
 
-    private func status(_ item: LaunchItem) -> String {
-        if item.isDisabled { return String(localized: "Off") }
-        return item.isLoaded ? String(localized: "Loaded") : String(localized: "Waiting")
+    private var subtitle: String {
+        let developer = item.developer.trimmingCharacters(in: .whitespaces)
+        if !developer.isEmpty, developer != "(null)" { return developer }
+        return String(localized: "Unknown developer")
+    }
+}
+
+struct BackgroundRow: View {
+    let item: LaunchItem
+    let model: LoginItemsModel
+    let trash: () -> Void
+
+    var body: some View {
+        let owner = LaunchOwner.resolve(item)
+        HStack(spacing: 10) {
+            if let path = owner.appPath {
+                FileIcon(path: path, size: 28)
+            } else {
+                Image(systemName: owner.programMissing ? "questionmark.app.dashed" : "gearshape.2")
+                    .font(.title2).frame(width: 28, height: 28).foregroundStyle(.secondary)
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                Text(owner.name)
+                Text(caption(owner))
+                    .font(.caption)
+                    .foregroundStyle(owner.programMissing ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+                    .lineLimit(1)
+            }
+            Spacer()
+            if owner.programMissing && item.isEditable {
+                Button("Move to Trash…", action: trash).controlSize(.small)
+            }
+            Toggle("Allow \(owner.name) in the background", isOn: Binding(get: { !item.isDisabled }, set: { model.setEnabled($0, item) }))
+                .toggleStyle(.switch)
+                .labelsHidden()
+                .disabled(!item.isEditable)
+        }
+        .help("\(item.label)\n\(item.program)")
+        .contextMenu {
+            ItemMenu(path: item.path, canExclude: false)
+            if item.isEditable {
+                Divider()
+                Button("Move to Trash…", role: .destructive, action: trash)
+            }
+        }
+    }
+
+    private func caption(_ owner: LaunchOwner) -> String {
+        if owner.programMissing { return String(localized: "Its app was removed. This item can go.") }
+        if !item.isEditable { return String(localized: "Installed for all users. Managed in System Settings.") }
+        if item.isDisabled { return String(localized: "Turned off") }
+        if item.keepsAlive { return String(localized: "Runs all the time") }
+        if item.runsAtLoad { return String(localized: "Runs at login") }
+        return String(localized: "Runs when an app needs it")
     }
 }

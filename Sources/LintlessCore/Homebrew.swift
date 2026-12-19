@@ -1,6 +1,6 @@
 import Foundation
 
-public struct OutdatedPackage: Identifiable, Hashable, Sendable {
+public struct OutdatedPackage: Identifiable, Hashable, Sendable, Codable {
     public var id: String { (isCask ? "cask:" : "formula:") + name }
     public let name: String
     public let installed: String

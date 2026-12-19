@@ -21,9 +21,31 @@ final class CleanModel {
     var report: RemovalReport?
     private var task: Task<Void, Never>?
 
-    init(symbol: String, scanner: @escaping (ScanOptions) async -> [CleanGroup]) {
+    let cacheName: String?
+
+    init(symbol: String, cacheName: String? = nil, scanner: @escaping (ScanOptions) async -> [CleanGroup]) {
         self.symbol = symbol
+        self.cacheName = cacheName
         self.scanner = scanner
+        restore()
+    }
+
+    private func restore() {
+        guard let cacheName else { return }
+        Task {
+            let cache = await Task.detached(priority: .utility) { ScanCache.load(cacheName) }.value
+            guard let cache, phase == .idle else { return }
+            groups = cache.groups
+            selection = autoSelect ? Set(cache.groups.flatMap(\.items).filter(\.recommended).map(\.id)) : []
+            scannedAt = cache.date
+            phase = .ready
+        }
+    }
+
+    private func persist() {
+        guard let cacheName, let scannedAt else { return }
+        let cache = ScanCache(date: scannedAt, groups: groups)
+        Task.detached(priority: .utility) { cache.save(cacheName) }
     }
 
     var totalSize: Int64 { groups.reduce(0) { $0 + $1.size } }
@@ -46,6 +68,7 @@ final class CleanModel {
             scannedAt = Date()
             scanDuration = Date().timeIntervalSince(started)
             phase = .ready
+            persist()
         }
     }
 
@@ -86,6 +109,7 @@ final class CleanModel {
             selection.subtract(removed)
             report = result
             phase = .ready
+            persist()
         }
     }
 
@@ -96,6 +120,7 @@ final class CleanModel {
             return group.items.isEmpty ? nil : group
         }
         selection = selection.filter { $0 != path && !$0.hasPrefix(path + "/") }
+        persist()
     }
 
     func replace(with groups: [CleanGroup], selectRecommended: Bool = true) {

@@ -98,7 +98,8 @@ struct DiskMapView: View {
                 }
             } else {
                 ScanPrompt(symbol: SidebarItem.diskMap.symbol, title: SidebarItem.diskMap.title,
-                           message: String(localized: "Measures every folder in your home folder and draws them by size, so the biggest ones stand out.")) { model.scan() }
+                           message: String(localized: "Measures every folder in your home folder and draws them by size, so the biggest ones stand out."),
+                           accessNote: String(localized: "macOS may ask you to let Lintless read Desktop, Documents and Downloads. Lintless only reads them to measure what they hold.")) { model.scan() }
             }
         }
         .navigationTitle(SidebarItem.diskMap.title)

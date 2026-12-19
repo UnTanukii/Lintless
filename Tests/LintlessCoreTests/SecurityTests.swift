@@ -59,3 +59,62 @@ import Testing
         #expect(!path.isEmpty)
     }
 }
+
+@Suite struct ScanCacheTests {
+    @Test func dropsFilesThatNoLongerExist() throws {
+        let kept = FileManager.default.temporaryDirectory.appendingPathComponent("lintless-kept-\(UUID().uuidString)")
+        try Data("x".utf8).write(to: kept)
+        defer { try? FileManager.default.removeItem(at: kept) }
+        let name = "test-\(UUID().uuidString)"
+        defer { try? FileManager.default.removeItem(at: ScanCache.url(name)) }
+        let group = CleanGroup(kind: .logs, items: [
+            CleanItem(path: kept.path, size: 1),
+            CleanItem(path: "/private/tmp/lintless-gone-\(UUID().uuidString)", size: 2),
+        ])
+        ScanCache(date: Date(), groups: [group]).save(name)
+        let loaded = try #require(ScanCache.load(name))
+        #expect(loaded.groups.flatMap(\.items).map(\.path) == [kept.path])
+    }
+}
+
+@Suite struct BackgroundItemsTests {
+    @Test func parsesOpenAtLoginApps() {
+        let output = """
+         #1:
+                         UUID: A
+                         Name: Swish
+               Developer Name: Christian
+                         Type: app (0x2)
+                  Disposition: [enabled, allowed, notified] (0xb)
+                   Identifier: 2.co.highlyopinionated.swish
+                          URL: /Applications/Swish.app
+            Bundle Identifier: co.highlyopinionated.swish
+         #2:
+                         Name: Code
+                         Type: app (0x2)
+                  Disposition: [disabled, allowed, not notified] (0x2)
+                   Identifier: 2.com.microsoft.VSCode
+         #3:
+                         Name: helper
+                         Type: legacy agent (0x10008)
+                  Disposition: [enabled, allowed, notified] (0xb)
+                   Identifier: 16.com.foo.helper
+        """
+        let items = BackgroundItems.parse(output)
+        #expect(items.count == 3)
+        #expect(items[2].kind == .agent)
+        let apps = BackgroundItems.openAtLogin(items)
+        #expect(apps.map(\.name) == ["Swish"])
+        #expect(apps.first?.url == "/Applications/Swish.app")
+    }
+}
+
+@Suite struct SelfUpdateTests {
+    @Test func parsesGitHubRelease() {
+        let json = #"{"tag_name":"v1.2.0","html_url":"https://github.com/UnTanukii/CleanMyMacButBetter/releases/tag/v1.2.0","draft":false,"prerelease":false}"#
+        let release = SelfUpdate.parse(Data(json.utf8))
+        #expect(release?.version == "1.2.0")
+        #expect(Version.isNewer(release?.version ?? "", than: "1.0.0"))
+        #expect(SelfUpdate.parse(Data(#"{"tag_name":"v2","html_url":"https://x","draft":false,"prerelease":true}"#.utf8)) == nil)
+    }
+}

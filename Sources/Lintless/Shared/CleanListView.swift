@@ -10,12 +10,13 @@ struct CleanModuleView: View {
     let prompt: String
     var expandedByDefault = false
     var showsGroupDetail = true
+    var accessNote: String? = String(localized: "macOS may ask you to let Lintless read some folders. Lintless only reads them to measure what they hold.")
 
     var body: some View {
         Group {
             switch model.phase {
             case .idle:
-                ScanPrompt(symbol: model.symbol, title: title, message: prompt) { model.scan() }
+                ScanPrompt(symbol: model.symbol, title: title, message: prompt, accessNote: accessNote) { model.scan() }
             case .scanning:
                 ScanningView { model.cancel() }
             case .ready, .removing:
@@ -79,6 +80,11 @@ struct SelectionHeader: View {
                 Text("Selected out of \(Format.bytes(model.totalSize)) found in \(model.itemCount) items")
                     .font(.callout)
                     .foregroundStyle(.secondary)
+                if let date = model.scannedAt {
+                    Text("Scanned \(Format.relative(date))")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                }
                 if let report = model.report {
                     ReportLine(report: report)
                 }
@@ -354,6 +360,7 @@ struct ScanPrompt: View {
     let title: String
     let message: String
     var buttonTitle = String(localized: "Scan")
+    var accessNote: String?
     let action: () -> Void
 
     var body: some View {
@@ -362,10 +369,18 @@ struct ScanPrompt: View {
         } description: {
             Text(message)
         } actions: {
-            Button(buttonTitle, action: action)
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .keyboardShortcut(.defaultAction)
+            VStack(spacing: 10) {
+                Button(buttonTitle, action: action)
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .keyboardShortcut(.defaultAction)
+                if let accessNote {
+                    Label(accessNote, systemImage: "lock")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: 380)
+                }
+            }
         }
     }
 }
@@ -391,5 +406,51 @@ struct ScanningView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+struct SectionHeader<Trailing: View>: View {
+    let value: String
+    let caption: String
+    var detail: String?
+    var padded = true
+    @ViewBuilder var trailing: Trailing
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(value)
+                    .font(.system(size: 28, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                Text(caption).font(.callout).foregroundStyle(.secondary)
+                if let detail {
+                    Text(detail).font(.caption).foregroundStyle(.tertiary)
+                }
+            }
+            Spacer()
+            trailing
+        }
+        .padding(.horizontal, padded ? 20 : 0)
+        .padding(.vertical, padded ? 16 : 4)
+    }
+}
+
+extension SectionHeader where Trailing == EmptyView {
+    init(value: String, caption: String, detail: String? = nil, padded: Bool = true) {
+        self.init(value: value, caption: caption, detail: detail, padded: padded) { EmptyView() }
+    }
+}
+
+struct RescanButton: ToolbarContent {
+    let isBusy: Bool
+    let action: () -> Void
+
+    var body: some ToolbarContent {
+        ToolbarItem {
+            Button("Scan Again", systemImage: "arrow.clockwise", action: action)
+                .disabled(isBusy)
+                .help("Scan Again")
+        }
     }
 }

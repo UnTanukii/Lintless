@@ -88,16 +88,20 @@ struct SecurityView: View {
             } else if model.scannedAt == nil {
                 ScanPrompt(symbol: SidebarItem.security.symbol, title: SidebarItem.security.title,
                            message: String(localized: "Looks for signs that something runs behind your back: crypto miners, programs pretending to be part of macOS, unsigned programs that keep the processor busy and login items that run scripts."),
-                           buttonTitle: String(localized: "Check Now")) { model.scan() }
+                           accessNote: String(localized: "Reads the list of running processes and login items. Nothing leaves your Mac.")) { model.scan() }
             } else if model.visible.isEmpty {
                 ContentUnavailableView {
                     Label("Nothing Unusual", systemImage: "checkmark.shield")
                 } description: {
                     Text("No running process or login item matched a warning sign. macOS also checks apps itself with XProtect.")
                 } actions: {
-                    Button("Check Again") { model.scan() }
+                    Button("Scan Again") { model.scan() }
                 }
             } else {
+                VStack(spacing: 0) {
+                SectionHeader(value: "\(model.visible.count)", caption: String(localized: "items worth a look"),
+                              detail: model.scannedAt.map { String(localized: "Scanned \(Format.relative($0))") })
+                Divider()
                 List {
                     if let message = model.message {
                         Text(message).foregroundStyle(.red).font(.callout)
@@ -112,14 +116,12 @@ struct SecurityView: View {
                     }
                 }
                 .listStyle(.inset)
+                }
             }
         }
         .navigationTitle(SidebarItem.security.title)
         .toolbar {
-            ToolbarItem {
-                Button("Check Again", systemImage: "arrow.clockwise") { model.scan() }
-                    .disabled(model.isScanning).help("Check Again")
-            }
+            RescanButton(isBusy: model.isScanning) { model.scan() }
         }
         .confirmationDialog("Move this item to the Trash?", isPresented: Binding(get: { pendingTrash != nil }, set: { if !$0 { pendingTrash = nil } })) {
             Button("Move to Trash", role: .destructive) { if let finding = pendingTrash { model.trash(finding) } }

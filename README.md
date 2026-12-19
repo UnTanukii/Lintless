@@ -2,7 +2,7 @@
 
 Native macOS cleaner and system check in Swift. Clears caches, logs and old downloads, finds the node_modules and build folders of projects you no longer touch, package manager caches, Xcode data and unused Homebrew formulae. Lists every app with its size, origin, updates and energy use, and uninstalls it with its leftovers. Shows what drains the battery, the memory and the network, checks battery health, maps the disk and flags suspicious processes. Built with SwiftUI, AppKit, IOKit and Security.
 
-macOS 26 or later. English and French.
+Free and open source (GPL-3.0). Version 1.0.0. macOS 26 or later. English and French.
 
 ![Lintless overview](docs/overview.webp)
 
@@ -52,6 +52,16 @@ The script signs with your Apple Development identity when one exists, so permis
 
 - **Full Disk Access**: optional. Without it Lintless can't measure Mail attachments and some app containers, and macOS may ask before Lintless reads Desktop, Documents or Downloads.
 - **Notifications**: only for the cleanup reminder.
+
+## Updates
+
+Once a day Lintless asks GitHub for the latest release of this repository. When a newer version exists, it shows a recommendation and offers to open the release page. Turn it off or check by hand in Settings › General, or with Lintless › Check for Lintless Updates….
+
+To publish a version, bump `CFBundleShortVersionString` in `Resources/Info.plist`, build with `make build`, then create a GitHub release tagged `v1.1.0` (for example) with `Lintless.app` zipped as an asset.
+
+## Credits
+
+Made by [tanukii](https://untanukii.tech) and [StevenTed](https://github.com/StevenTedYT).
 
 ## License
 

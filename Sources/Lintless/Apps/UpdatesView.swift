@@ -3,8 +3,8 @@ import LintlessCore
 import Observation
 import SwiftUI
 
-nonisolated struct AvailableUpdate: Identifiable, Hashable, Sendable {
-    enum Source: Hashable { case formula, cask, appStore(id: String), sparkle }
+nonisolated struct AvailableUpdate: Identifiable, Hashable, Sendable, Codable {
+    enum Source: Hashable, Codable { case formula, cask, appStore(id: String), sparkle }
 
     let id: String
     let name: String
@@ -25,6 +25,27 @@ final class UpdatesModel {
     private(set) var errors: [String: String] = [:]
 
     var count: Int { updates.count }
+
+    private struct Saved: Codable { let date: Date; let updates: [AvailableUpdate] }
+
+    private static var cacheURL: URL {
+        URL(fileURLWithPath: FileScanner.home).appendingPathComponent("Library/Application Support/Lintless/Scans/updates.json")
+    }
+
+    init() {
+        if let data = try? Data(contentsOf: Self.cacheURL), let saved = try? JSONDecoder().decode(Saved.self, from: data),
+           Date().timeIntervalSince(saved.date) < 3 * 86_400 {
+            updates = saved.updates
+            checkedAt = saved.date
+        }
+    }
+
+    private func persist() {
+        guard let checkedAt else { return }
+        let saved = Saved(date: checkedAt, updates: updates)
+        try? FileManager.default.createDirectory(at: Self.cacheURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? JSONEncoder().encode(saved).write(to: Self.cacheURL, options: .atomic)
+    }
 
     func checkIfNeeded() { if checkedAt == nil && !isChecking { check() } }
 
@@ -75,6 +96,7 @@ final class UpdatesModel {
             checkedAt = Date()
             isChecking = false
             status = ""
+            persist()
         }
     }
 
@@ -105,6 +127,7 @@ final class UpdatesModel {
             running.remove(update.id)
             if result.succeeded {
                 updates.removeAll { $0.id == update.id }
+                persist()
             } else {
                 errors[update.id] = result.error.split(separator: "\n").last.map(String.init) ?? String(localized: "The update failed.")
             }
@@ -122,14 +145,14 @@ struct UpdatesView: View {
             } else if model.checkedAt == nil {
                 ScanPrompt(symbol: SidebarItem.updates.symbol, title: SidebarItem.updates.title,
                            message: String(localized: "Checks Homebrew, the App Store and the update feeds of your apps."),
-                           buttonTitle: String(localized: "Check for Updates")) { model.check() }
+                           accessNote: String(localized: "Asks Apple's public catalog and the update feed each app declares. Nothing about you is sent.")) { model.check() }
             } else if model.updates.isEmpty {
                 ContentUnavailableView {
                     Label("Everything Is Up to Date", systemImage: "checkmark.circle")
                 } description: {
                     Text("Checked \(Format.relative(model.checkedAt)).")
                 } actions: {
-                    Button("Check Again") { model.check() }
+                    Button("Scan Again") { model.check() }
                 }
             } else {
                 list
@@ -137,22 +160,23 @@ struct UpdatesView: View {
         }
         .navigationTitle(SidebarItem.updates.title)
         .toolbar {
-            ToolbarItem {
-                Button("Check Again", systemImage: "arrow.clockwise") { model.check() }
-                    .disabled(model.isChecking)
-                    .help("Check Again")
-            }
+            RescanButton(isBusy: model.isChecking) { model.check() }
         }
         .onAppear { model.checkIfNeeded() }
     }
 
     private var list: some View {
+        VStack(spacing: 0) {
+            SectionHeader(value: "\(model.updates.count)", caption: String(localized: "updates available"),
+                          detail: model.checkedAt.map { String(localized: "Scanned \(Format.relative($0))") })
+            Divider()
         List {
             section(String(localized: "Homebrew"), model.updates.filter { $0.source == .formula || $0.source == .cask })
             section(String(localized: "App Store"), model.updates.filter { if case .appStore = $0.source { true } else { false } })
             section(String(localized: "Apps That Update Themselves"), model.updates.filter { $0.source == .sparkle })
         }
         .listStyle(.inset)
+        }
     }
 
     @ViewBuilder

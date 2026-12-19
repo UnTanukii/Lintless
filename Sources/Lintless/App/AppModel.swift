@@ -77,6 +77,22 @@ final class AppModel {
 
     var section: SidebarItem? = .overview
     var showingSetup = false
+    var lintlessUpdate: LintlessRelease?
+    var showingUpdateAlert = false
+
+    func checkForLintlessUpdate(userInitiated: Bool = false) {
+        let store = UserDefaults.standard
+        if !userInitiated {
+            guard store.bool(forKey: AppSettings.checkSelfUpdateKey) else { return }
+            if let last = store.object(forKey: AppSettings.lastSelfUpdateCheckKey) as? Date, Date().timeIntervalSince(last) < 86_400 { return }
+        }
+        Task {
+            let release = await SelfUpdate.newer(than: AppSettings.appVersion)
+            store.set(Date(), forKey: AppSettings.lastSelfUpdateCheckKey)
+            lintlessUpdate = release
+            if release != nil || userInitiated { showingUpdateAlert = true }
+        }
+    }
     var disabledSections: Set<SidebarItem> = Set((UserDefaults.standard.stringArray(forKey: AppSettings.disabledSectionsKey) ?? []).compactMap(SidebarItem.init(rawValue:))) {
         didSet {
             UserDefaults.standard.set(disabledSections.map(\.rawValue), forKey: AppSettings.disabledSectionsKey)
@@ -91,13 +107,13 @@ final class AppModel {
     }
     var quickLookURL: URL?
 
-    let junk = CleanModel(symbol: "trash") { await JunkScanner.systemJunk($0) }
-    let developer = CleanModel(symbol: "hammer") { await JunkScanner.developerJunk($0) }
-    let largeFiles = CleanModel(symbol: "doc.text.magnifyingglass") { options in
+    let junk = CleanModel(symbol: "trash", cacheName: "junk") { await JunkScanner.systemJunk($0) }
+    let developer = CleanModel(symbol: "hammer", cacheName: "developer") { await JunkScanner.developerJunk($0) }
+    let largeFiles = CleanModel(symbol: "doc.text.magnifyingglass", cacheName: "large-files") { options in
         let items = await FileFinder.largeFiles(roots: FileFinder.defaultRoots, minimumSize: AppSettings.largeFileMinimum, options: options)
         return items.isEmpty ? [] : [CleanGroup(kind: .largeFiles, items: items)]
     }
-    let duplicates = CleanModel(symbol: "plus.square.on.square") { options in
+    let duplicates = CleanModel(symbol: "plus.square.on.square", cacheName: "duplicates") { options in
         await FileFinder.duplicates(roots: FileFinder.defaultRoots, minimumSize: AppSettings.duplicateMinimum, options: options).map {
             CleanGroup(kind: .duplicates, id: $0.id, title: $0.files.first?.name, items: $0.files, sorted: false)
         }

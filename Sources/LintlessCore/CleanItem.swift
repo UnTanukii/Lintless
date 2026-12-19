@@ -1,7 +1,7 @@
 import Foundation
 
-public struct CleanItem: Identifiable, Hashable, Sendable {
-    public enum Removal: Hashable, Sendable {
+public struct CleanItem: Identifiable, Hashable, Sendable, Codable {
+    public enum Removal: Hashable, Sendable, Codable {
         case trash
         case brewCleanup
         case brewUninstall(formula: String)
@@ -36,7 +36,7 @@ public struct CleanItem: Identifiable, Hashable, Sendable {
     public var isReversible: Bool { removal == .trash }
 }
 
-public struct CleanGroup: Identifiable, Sendable {
+public struct CleanGroup: Identifiable, Sendable, Codable {
     public let kind: CleanKind
     public let id: String
     public let title: String?
@@ -52,11 +52,41 @@ public struct CleanGroup: Identifiable, Sendable {
     }
 }
 
-public enum CleanKind: String, CaseIterable, Sendable {
+public enum CleanKind: String, CaseIterable, Sendable, Codable {
     case userCaches, logs, crashReports, mailDownloads, oldDownloads, savedStates
     case inactiveProjects, packageCaches, xcodeDerivedData, xcodeDeviceSupport, xcodeArchives, simulators
     case homebrewCleanup, homebrewOrphans
     case largeFiles, duplicates, appLeftovers
+}
+
+public struct ScanCache: Codable, Sendable {
+    public let date: Date
+    public let groups: [CleanGroup]
+
+    public init(date: Date, groups: [CleanGroup]) {
+        self.date = date
+        self.groups = groups
+    }
+
+    static func url(_ name: String) -> URL {
+        URL(fileURLWithPath: FileScanner.home).appendingPathComponent("Library/Application Support/Lintless/Scans/\(name).json")
+    }
+
+    public static func load(_ name: String) -> ScanCache? {
+        guard let data = try? Data(contentsOf: url(name)), let cache = try? JSONDecoder().decode(ScanCache.self, from: data) else { return nil }
+        let groups = cache.groups.compactMap { group -> CleanGroup? in
+            var group = group
+            group.items.removeAll { $0.removal == .trash && !FileScanner.exists($0.path) }
+            return group.items.isEmpty ? nil : group
+        }
+        return ScanCache(date: cache.date, groups: groups)
+    }
+
+    public func save(_ name: String) {
+        let url = Self.url(name)
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? JSONEncoder().encode(self).write(to: url, options: .atomic)
+    }
 }
 
 public struct RemovalReport: Sendable {

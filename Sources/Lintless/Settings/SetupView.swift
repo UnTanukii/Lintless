@@ -84,7 +84,13 @@ struct SetupView: View {
                 Promise(symbol: "hand.raised", title: String(localized: "Nothing is removed without you"), detail: String(localized: "Every cleanup shows what it will remove and waits for your click."))
                 Promise(symbol: "trash", title: String(localized: "The Trash comes first"), detail: String(localized: "Files go to the Trash, so you can put them back until you empty it."))
                 Promise(symbol: "lock.shield", title: String(localized: "Important folders are protected"), detail: String(localized: "System folders, your documents, photos, keychains, mail and projects with history are never removed."))
+                Promise(symbol: "heart", title: String(localized: "Free and open source"), detail: String(localized: "No subscription, no account, no ads. The code is public on GitHub under the GPL-3.0 license."))
             }
+            HStack(spacing: 6) {
+                Link("github.com/UnTanukii/Lintless", destination: SelfUpdate.repository)
+                Text("Version \(AppSettings.appVersion)").foregroundStyle(.secondary)
+            }
+            .font(.callout)
         }
     }
 
@@ -132,7 +138,7 @@ struct SetupView: View {
                 Section {
                     Toggle("Keep energy and network history", isOn: $historyEnabled)
                 } footer: {
-                    Text("A tiny agent measures every 5 minutes for a fraction of a second, so Energy and Network can show the past days.").foregroundStyle(.secondary)
+                    Text("A tiny agent measures every 5 minutes for a fraction of a second, so Energy and Network can show the past days. macOS will show a notice that Lintless added a background item.").foregroundStyle(.secondary)
                 }
                 Section {
                     Toggle("Check App Store apps", isOn: $checkAppStore)
@@ -182,6 +188,7 @@ struct SetupView: View {
     private func finish() {
         UserDefaults.standard.set(true, forKey: AppSettings.setupDoneKey)
         AgentService.syncRegistration()
+        if reminderEnabled { Reminder.requestPermissionIfNeeded() }
         for item in scans where model.isEnabled(item) {
             switch item {
             case .junk: model.junk.scan()

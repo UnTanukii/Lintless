@@ -13,8 +13,7 @@ struct SettingsView: View {
             Tab("Updates", systemImage: "arrow.down.app") { UpdateSettings() }
             Tab("Permissions", systemImage: "hand.raised") { PermissionSettings() }
         }
-        .frame(width: 540)
-        .fixedSize(horizontal: false, vertical: true)
+        .frame(width: 560, height: 520)
     }
 }
 
@@ -32,7 +31,7 @@ private struct SectionSettings: View {
                                 Text(item.summary).font(.caption).foregroundStyle(.secondary)
                             }
                         } icon: {
-                            Image(systemName: item.symbol)
+                            Image(systemName: item.symbol).frame(width: 22)
                         }
                     }
                 }
@@ -51,6 +50,7 @@ private struct GeneralSettings: View {
     @AppStorage(SharedSettings.reminderEnabled) private var reminderEnabled = true
     @AppStorage(SharedSettings.reminderIntervalDays) private var interval = 7
     @AppStorage(AppSettings.reminderThresholdKey) private var threshold = 2
+    @AppStorage(AppSettings.checkSelfUpdateKey) private var checkSelfUpdate = true
 
     var body: some View {
         Form {
@@ -67,8 +67,33 @@ private struct GeneralSettings: View {
                 }
                 .disabled(!reminderEnabled)
             } footer: {
-                Text("A small background agent checks your caches and build folders, then sends a notification. Nothing is removed without you. Turn this off to scan only when you open Lintless.")
+                Text("A small background agent checks your caches and build folders, then sends a notification. Nothing is removed without you. Turning this on asks macOS for permission to show notifications. Turn it off to scan only when you open Lintless.")
                     .foregroundStyle(.secondary)
+            }
+            Section {
+                Toggle("Check GitHub for new versions of Lintless", isOn: $checkSelfUpdate)
+                Button("Check Now") { model.checkForLintlessUpdate(userInitiated: true) }
+            } footer: {
+                Text("Once a day, Lintless asks GitHub for its latest release. When there is one, it offers to open the release page.")
+                    .foregroundStyle(.secondary)
+            }
+            Section {
+                LabeledContent("Version") {
+                    Text("\(AppSettings.appVersion) (\(AppSettings.appBuild))").monospacedDigit().textSelection(.enabled)
+                }
+                LabeledContent("Made by") {
+                    HStack(spacing: 4) {
+                        Link("tanukii", destination: URL(string: "https://untanukii.tech")!)
+                        Text("and").foregroundStyle(.secondary)
+                        Link("StevenTed", destination: URL(string: "https://github.com/StevenTedYT")!)
+                    }
+                }
+                LabeledContent("Source code") {
+                    Link("GitHub", destination: SelfUpdate.repository)
+                }
+                LabeledContent("License") {
+                    Text("Free and open source, GPL-3.0").foregroundStyle(.secondary)
+                }
             }
         }
         .formStyle(.grouped)
@@ -88,9 +113,9 @@ private struct GeneralSettings: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 16)
         }
-        .onChange(of: reminderEnabled) {
+        .onChange(of: reminderEnabled) { _, enabled in
             AgentService.syncRegistration()
-            Reminder.requestPermissionIfNeeded()
+            if enabled { Reminder.requestPermissionIfNeeded() }
         }
     }
 }

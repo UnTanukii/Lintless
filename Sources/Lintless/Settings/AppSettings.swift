@@ -14,6 +14,16 @@ enum AppSettings {
     static let checkAppStoreKey = "checkAppStore"
     static let disabledSectionsKey = "disabledSections"
     static let setupDoneKey = "setupDone"
+    static let checkSelfUpdateKey = "checkLintlessUpdates"
+    static let lastSelfUpdateCheckKey = "lastLintlessUpdateCheck"
+
+    static var appVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+    }
+
+    static var appBuild: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+    }
 
     static var defaults: [String: Any] {
         [
@@ -34,6 +44,7 @@ enum AppSettings {
             projectRootsKey: [String](),
             disabledSectionsKey: [String](),
             setupDoneKey: false,
+            checkSelfUpdateKey: true,
         ]
     }
 

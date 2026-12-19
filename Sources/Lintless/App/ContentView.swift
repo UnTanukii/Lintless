@@ -1,3 +1,4 @@
+import LintlessCore
 import QuickLook
 import SwiftUI
 
@@ -30,10 +31,12 @@ struct ContentView: View {
             }
             .navigationSplitViewColumnWidth(min: 200, ideal: 220, max: 280)
         } detail: {
-            VStack(spacing: 0) {
-                ModuleHintBar(item: model.section ?? .overview)
-                detail.frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
+            detail
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .safeAreaBar(edge: .top) {
+                    ModuleHintBar(item: model.section ?? .overview)
+                        .padding(.bottom, 8)
+                }
         }
         .onChange(of: model.showingSetup) { _, show in
             guard show else { return }
@@ -47,6 +50,21 @@ struct ContentView: View {
             }
         }
         .quickLookPreview($model.quickLookURL)
+        .alert(model.lintlessUpdate.map { String(localized: "Lintless \($0.version) is available") } ?? String(localized: "Lintless is up to date"),
+               isPresented: $model.showingUpdateAlert) {
+            if let release = model.lintlessUpdate {
+                Button("Open GitHub") { NSWorkspace.shared.open(release.url) }
+                Button("Later", role: .cancel) {}
+            } else {
+                Button("OK", role: .cancel) {}
+            }
+        } message: {
+            if model.lintlessUpdate != nil {
+                Text("You have version \(AppSettings.appVersion). The release page on GitHub has the new version and what changed.")
+            } else {
+                Text("You have the latest version, \(AppSettings.appVersion).")
+            }
+        }
         .onChange(of: selection) { _, new in
             if let new, new != model.section { model.section = new }
         }

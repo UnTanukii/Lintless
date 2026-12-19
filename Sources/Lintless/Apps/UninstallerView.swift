@@ -27,7 +27,7 @@ final class UninstallerModel {
     var selectedID: String?
     var search = ""
     let detail = CleanModel(symbol: "xmark.bin") { _ in [] }
-    let leftovers = CleanModel(symbol: "folder.badge.questionmark") { _ in
+    let leftovers = CleanModel(symbol: "folder.badge.questionmark", cacheName: "leftovers") { _ in
         let installed = await AppInventory.installedApps()
         let items = await AppInventory.orphanedLeftovers(installed: installed) { id in
             NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) != nil
@@ -143,7 +143,14 @@ struct UninstallerView: View {
     var body: some View {
         Group {
             switch model.mode {
-            case .apps: appsTable
+            case .apps:
+                VStack(spacing: 0) {
+                    SectionHeader(value: "\(model.filteredApps.count)",
+                                  caption: String(localized: "apps installed, \(Format.bytes(model.apps.compactMap(\.size).reduce(0, +)))"),
+                                  detail: appModel.updates.count > 0 ? String(localized: "\(appModel.updates.count) updates available") : nil)
+                    Divider()
+                    appsTable
+                }
             case .leftovers:
                 CleanModuleView(model: model.leftovers, title: SidebarItem.uninstaller.title,
                                 prompt: String(localized: "Looks in Library for support files, caches and preferences of apps that are no longer installed."),
@@ -151,7 +158,7 @@ struct UninstallerView: View {
             }
         }
         .navigationTitle(SidebarItem.uninstaller.title)
-        .navigationSubtitle(model.mode == .apps && !model.apps.isEmpty ? String(localized: "\(model.filteredApps.count) apps, \(Format.bytes(model.apps.compactMap(\.size).reduce(0, +)))") : "")
+
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Picker("Show", selection: $model.mode) {
@@ -162,6 +169,7 @@ struct UninstallerView: View {
                 .fixedSize()
             }
         }
+        .toolbar { RescanButton(isBusy: model.isLoading) { model.load() } }
         .onAppear {
             model.loadIfNeeded()
             if appModel.isEnabled(.updates) { appModel.updates.checkIfNeeded() }

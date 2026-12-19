@@ -218,7 +218,7 @@ struct OverviewView: View {
     private var loginSummary: String {
         let items = model.loginItems.items
         guard !items.isEmpty else { return String(localized: "Not checked yet") }
-        let active = items.filter { !$0.isDisabled && ($0.runsAtLoad || $0.keepsAlive) }.count
+        let active = items.filter { !$0.isDisabled && ($0.runsAtLoad || $0.keepsAlive) }.count + model.loginItems.openAtLogin.count
         return String(localized: "\(active) start with your Mac")
     }
 
@@ -265,6 +265,10 @@ struct OverviewView: View {
         if let stats = model.memory.stats, stats.pressure != .normal {
             insights.insert(Insight(id: "memory", symbol: "memorychip", title: String(localized: "Memory is running low"),
                                     detail: String(localized: "Apps slow down when macOS has to compress and swap. Quit the apps that use the most memory."), target: .memory, isWarning: true), at: 0)
+        }
+        if let release = model.lintlessUpdate {
+            insights.insert(Insight(id: "lintless-update", symbol: "arrow.down.circle", title: String(localized: "Lintless \(release.version) is available"),
+                                    detail: String(localized: "Open the release page on GitHub to download it.")), at: 0)
         }
         if model.security.highCount > 0 {
             insights.insert(Insight(id: "security", symbol: "exclamationmark.shield", title: String(localized: "\(model.security.highCount) suspicious items found"),

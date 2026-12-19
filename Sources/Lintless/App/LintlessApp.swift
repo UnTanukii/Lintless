@@ -1,4 +1,5 @@
 import AppKit
+import LintlessCore
 import SwiftUI
 import UserNotifications
 
@@ -50,8 +51,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             }
             return
         }
-        AgentService.syncRegistration()
-        Reminder.requestPermissionIfNeeded()
+        if UserDefaults.standard.bool(forKey: AppSettings.setupDoneKey) {
+            AgentService.syncRegistration()
+        }
+        AppModel.shared.checkForLintlessUpdate()
         #if DEBUG
         DebugSnapshots.runIfRequested()
         #endif
@@ -77,8 +80,14 @@ struct LintlessCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {}
+        CommandGroup(after: .appInfo) {
+            Button("Check for Lintless Updates…") { model.checkForLintlessUpdate(userInitiated: true) }
+        }
         CommandGroup(after: .appSettings) {
             Button("Set Up Lintless…") { model.showingSetup = true }
+        }
+        CommandGroup(replacing: .help) {
+            Link("Lintless on GitHub", destination: SelfUpdate.repository)
         }
         CommandMenu("Scan") {
             Button("Scan Again") { model.rescanCurrent() }

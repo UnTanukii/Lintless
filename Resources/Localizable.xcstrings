@@ -18,6 +18,22 @@
         }
       }
     },
+    "%@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ (%2$@)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "%@ available": {
       "localizations": {
         "fr": {
@@ -748,12 +764,32 @@
         }
       }
     },
+    "A small background agent checks your caches and build folders, then sends a notification. Nothing is removed without you. Turning this on asks macOS for permission to show notifications. Turn it off to scan only when you open Lintless.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un petit agent en arrière-plan mesure vos caches et dossiers de build, puis envoie une notification. Rien n’est supprimé sans vous. Activer cette option demande à macOS l’autorisation d’afficher des notifications. Désactivez-la pour n’analyser qu’à l’ouverture de Lintless."
+          }
+        }
+      }
+    },
     "A tiny agent measures every 5 minutes for a fraction of a second, so Energy and Network can show the past days.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Un petit agent mesure toutes les 5 minutes, pendant une fraction de seconde, pour qu’Énergie et Réseau montrent les jours passés."
+          }
+        }
+      }
+    },
+    "A tiny agent measures every 5 minutes for a fraction of a second, so Energy and Network can show the past days. macOS will show a notice that Lintless added a background item.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un petit agent mesure toutes les 5 minutes, pendant une fraction de seconde, pour qu’Énergie et Réseau montrent les jours passés. macOS affichera un avis indiquant que Lintless a ajouté un élément en arrière-plan."
           }
         }
       }
@@ -818,12 +854,32 @@
         }
       }
     },
+    "Allow %@ in the background": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser %@ en arrière-plan"
+          }
+        }
+      }
+    },
     "Allow in Login Items…": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Autoriser dans Ouverture…"
+          }
+        }
+      }
+    },
+    "Allow in the Background": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser en arrière-plan"
           }
         }
       }
@@ -928,6 +984,16 @@
         }
       }
     },
+    "Application": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application"
+          }
+        }
+      }
+    },
     "Applications": {
       "localizations": {
         "fr": {
@@ -988,6 +1054,16 @@
         }
       }
     },
+    "Apps that open by themselves when you log in. macOS lets only you change this list, in System Settings › General › Login Items.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps qui s’ouvrent seules à l’ouverture de session. Seul vous pouvez modifier cette liste, dans Réglages Système › Général › Ouverture."
+          }
+        }
+      }
+    },
     "Apps that use the most battery.": {
       "localizations": {
         "fr": {
@@ -1014,6 +1090,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Interroge le catalogue d’Apple et le flux de mise à jour de chaque app. Rien sur vous n’est envoyé."
+          }
+        }
+      }
+    },
+    "Asks Apple's public catalog and the update feed each app declares. Nothing about you is sent.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interroge le catalogue public d’Apple et le flux de mise à jour déclaré par chaque app. Rien sur vous n’est envoyé."
           }
         }
       }
@@ -1064,6 +1150,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retour"
+          }
+        }
+      }
+    },
+    "Background Items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments en arrière-plan"
           }
         }
       }
@@ -1278,6 +1374,16 @@
         }
       }
     },
+    "Change in System Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier dans Réglages Système…"
+          }
+        }
+      }
+    },
     "Charge cycles": {
       "localizations": {
         "fr": {
@@ -1338,6 +1444,16 @@
         }
       }
     },
+    "Check GitHub for new versions of Lintless": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher les nouvelles versions de Lintless sur GitHub"
+          }
+        }
+      }
+    },
     "Check Now": {
       "localizations": {
         "fr": {
@@ -1364,6 +1480,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vérifier tous les"
+          }
+        }
+      }
+    },
+    "Check for Lintless Updates…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher des mises à jour de Lintless…"
           }
         }
       }
@@ -2024,6 +2150,26 @@
         }
       }
     },
+    "Free and open source": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuite et open source"
+          }
+        }
+      }
+    },
+    "Free and open source, GPL-3.0": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuite et open source, GPL-3.0"
+          }
+        }
+      }
+    },
     "Free memory is wasted memory": {
       "localizations": {
         "fr": {
@@ -2060,6 +2206,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installer %@"
+          }
+        }
+      }
+    },
+    "GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub"
           }
         }
       }
@@ -2364,6 +2520,16 @@
         }
       }
     },
+    "Installed for all users. Managed in System Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installé pour tous les utilisateurs. Géré dans Réglages Système."
+          }
+        }
+      }
+    },
     "Installed from the App Store": {
       "localizations": {
         "fr": {
@@ -2504,6 +2670,16 @@
         }
       }
     },
+    "Its app was removed. This item can go.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son app a été supprimée. Cet élément peut partir."
+          }
+        }
+      }
+    },
     "Its file was deleted while it keeps running.": {
       "localizations": {
         "fr": {
@@ -2634,6 +2810,16 @@
         }
       }
     },
+    "Later": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus tard"
+          }
+        }
+      }
+    },
     "Leave it at about 50 %, turned off, somewhere cool. A battery stored empty or full loses capacity.": {
       "localizations": {
         "fr": {
@@ -2664,6 +2850,16 @@
         }
       }
     },
+    "License": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence"
+          }
+        }
+      }
+    },
     "Likely a problem": {
       "localizations": {
         "fr": {
@@ -2680,6 +2876,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lintless"
+          }
+        }
+      }
+    },
+    "Lintless %@ is available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless %@ est disponible"
           }
         }
       }
@@ -2704,12 +2910,32 @@
         }
       }
     },
+    "Lintless is up to date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless est à jour"
+          }
+        }
+      }
+    },
     "Lintless needs mas, a small command line tool, to read updates for your %lld App Store apps. It installs with Homebrew in a few seconds.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lintless a besoin de mas, un petit outil en ligne de commande, pour lire les mises à jour de vos %lld apps de l’App Store. Il s’installe avec Homebrew en quelques secondes."
+          }
+        }
+      }
+    },
+    "Lintless on GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless sur GitHub"
           }
         }
       }
@@ -2870,6 +3096,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mo"
+          }
+        }
+      }
+    },
+    "Made by": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créée par"
           }
         }
       }
@@ -3226,6 +3462,16 @@
         }
       }
     },
+    "No app opens by itself at login.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune app ne s’ouvre seule à la connexion."
+          }
+        }
+      }
+    },
     "No change for %lld days": {
       "localizations": {
         "fr": {
@@ -3262,6 +3508,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun processus actif ni élément d’ouverture ne présente de signe inquiétant. macOS vérifie aussi les apps avec XProtect."
+          }
+        }
+      }
+    },
+    "No subscription, no account, no ads. The code is public on GitHub under the GPL-3.0 license.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d’abonnement, pas de compte, pas de publicité. Le code est public sur GitHub sous licence GPL-3.0."
           }
         }
       }
@@ -3436,6 +3692,16 @@
         }
       }
     },
+    "OK": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
     "Off": {
       "localizations": {
         "fr": {
@@ -3516,6 +3782,16 @@
         }
       }
     },
+    "Once a day, Lintless asks GitHub for its latest release. When there is one, it offers to open the release page.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois par jour, Lintless demande à GitHub sa dernière version. S’il y en a une, il propose d’ouvrir la page de la version."
+          }
+        }
+      }
+    },
     "Only %@ left. macOS needs free space for updates, swap and snapshots.": {
       "localizations": {
         "fr": {
@@ -3542,6 +3818,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seulement si au moins"
+          }
+        }
+      }
+    },
+    "Only you can change this list, in System Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous seul pouvez modifier cette liste, dans Réglages Système."
           }
         }
       }
@@ -3586,6 +3872,26 @@
         }
       }
     },
+    "Open GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir GitHub"
+          }
+        }
+      }
+    },
+    "Open Login Items Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages Ouverture…"
+          }
+        }
+      }
+    },
     "Open Login Items in System Settings": {
       "localizations": {
         "fr": {
@@ -3616,12 +3922,32 @@
         }
       }
     },
+    "Open at Login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouverture à la connexion"
+          }
+        }
+      }
+    },
     "Open in App Store": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir dans l’App Store"
+          }
+        }
+      }
+    },
+    "Open the release page on GitHub to download it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez la page de la version sur GitHub pour la télécharger."
           }
         }
       }
@@ -3846,12 +4172,42 @@
         }
       }
     },
+    "Read Again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relire"
+          }
+        }
+      }
+    },
+    "Reading…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture…"
+          }
+        }
+      }
+    },
     "Reads only. Nothing is removed until you choose.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lecture seule. Rien n’est retiré tant que vous ne choisissez pas."
+          }
+        }
+      }
+    },
+    "Reads the list of running processes and login items. Nothing leaves your Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit la liste des processus actifs et des éléments d’ouverture. Rien ne quitte votre Mac."
           }
         }
       }
@@ -4102,6 +4458,26 @@
         }
       }
     },
+    "Runs all the time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tourne en permanence"
+          }
+        }
+      }
+    },
+    "Runs at login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se lance à l’ouverture de session"
+          }
+        }
+      }
+    },
     "Runs brew cleanup. This can't be undone, but Homebrew downloads them again if needed.": {
       "localizations": {
         "fr": {
@@ -4118,6 +4494,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lance brew upgrade pour ce paquet."
+          }
+        }
+      }
+    },
+    "Runs when an app needs it": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se lance quand une app en a besoin"
           }
         }
       }
@@ -4188,6 +4574,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Analyser mon Mac cherche les caches, journaux et dossiers de build. Il ne fait que lire."
+          }
+        }
+      }
+    },
+    "Scanned %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analysé %@"
           }
         }
       }
@@ -4368,6 +4764,16 @@
         }
       }
     },
+    "Show Apps That Open at Login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les apps ouvertes à la connexion"
+          }
+        }
+      }
+    },
     "Show Tips Again": {
       "localizations": {
         "fr": {
@@ -4538,6 +4944,16 @@
         }
       }
     },
+    "Source code": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code source"
+          }
+        }
+      }
+    },
     "Spotlight indexing": {
       "localizations": {
         "fr": {
@@ -4570,6 +4986,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Étape %1$lld sur %2$lld"
+          }
+        }
+      }
+    },
+    "StevenTed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "StevenTed"
           }
         }
       }
@@ -4970,12 +5396,32 @@
         }
       }
     },
+    "Turned off": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé"
+          }
+        }
+      }
+    },
     "Turned off sections disappear from the sidebar. You can change this later in Settings.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Les sections désactivées disparaissent de la barre latérale. Vous pourrez changer cela dans les Réglages."
+          }
+        }
+      }
+    },
+    "Turning an item off stops it from running. Nothing is deleted, and you can turn it back on here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactiver un élément l’empêche de tourner. Rien n’est supprimé, vous pouvez le réactiver ici."
           }
         }
       }
@@ -5046,6 +5492,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inconnu"
+          }
+        }
+      }
+    },
+    "Unknown developer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développeur inconnu"
           }
         }
       }
@@ -5226,6 +5682,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
           }
         }
       }
@@ -5450,6 +5916,26 @@
         }
       }
     },
+    "You have the latest version, %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez la dernière version, %@."
+          }
+        }
+      }
+    },
+    "You have version %@. The release page on GitHub has the new version and what changed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez la version %@. La page de la version sur GitHub contient la nouvelle version et ses changements."
+          }
+        }
+      }
+    },
     "Your Mac": {
       "localizations": {
         "fr": {
@@ -5470,6 +5956,26 @@
         }
       }
     },
+    "and": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "et"
+          }
+        }
+      }
+    },
+    "apps installed, %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "apps installées, %@"
+          }
+        }
+      }
+    },
     "available": {
       "localizations": {
         "fr": {
@@ -5480,12 +5986,42 @@
         }
       }
     },
+    "github.com/UnTanukii/Lintless": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "github.com/UnTanukii/Lintless"
+          }
+        }
+      }
+    },
     "iCloud sync": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Synchronisation iCloud"
+          }
+        }
+      }
+    },
+    "items start with your Mac": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "éléments démarrent avec votre Mac"
+          }
+        }
+      }
+    },
+    "items worth a look": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "éléments à vérifier"
           }
         }
       }
@@ -5520,6 +6056,16 @@
         }
       }
     },
+    "macOS keeps this list private. To read it, Lintless asks macOS once, and macOS asks for your password. Lintless only reads the list and remembers it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS garde cette liste privée. Pour la lire, Lintless la demande une fois à macOS, qui vous demande votre mot de passe. Lintless se contente de lire la liste et la garde en mémoire."
+          }
+        }
+      }
+    },
     "macOS kernel": {
       "localizations": {
         "fr": {
@@ -5536,6 +6082,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS apprend quand vous débranchez votre Mac et attend ce moment pour dépasser 80 %. Dans les réglages Batterie, cliquez sur le bouton d’information à côté de Santé de la batterie."
+          }
+        }
+      }
+    },
+    "macOS may ask you to let Lintless read Desktop, Documents and Downloads. Lintless only reads them to measure what they hold.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS peut vous demander d’autoriser Lintless à lire Bureau, Documents et Téléchargements. Lintless les lit seulement pour mesurer leur contenu."
+          }
+        }
+      }
+    },
+    "macOS may ask you to let Lintless read some folders. Lintless only reads them to measure what they hold.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS peut vous demander d’autoriser Lintless à lire certains dossiers. Lintless les lit seulement pour mesurer leur contenu."
           }
         }
       }
@@ -5586,6 +6152,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "node_modules, dossiers de build, caches de paquets, restes d’Xcode et de Homebrew."
+          }
+        }
+      }
+    },
+    "tanukii": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tanukii"
+          }
+        }
+      }
+    },
+    "updates available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mises à jour disponibles"
           }
         }
       }
