@@ -166,28 +166,39 @@ struct UpdatesView: View {
     }
 
     private var list: some View {
-        VStack(spacing: 0) {
-            SectionHeader(value: "\(model.updates.count)", caption: String(localized: "updates available"),
-                          detail: model.checkedAt.map { String(localized: "Scanned \(Format.relative($0))") })
-            Divider()
-        List {
-            section(String(localized: "Homebrew"), model.updates.filter { $0.source == .formula || $0.source == .cask })
-            section(String(localized: "App Store"), model.updates.filter { if case .appStore = $0.source { true } else { false } })
-            section(String(localized: "Apps That Update Themselves"), model.updates.filter { $0.source == .sparkle })
+        Form {
+            Section {
+                SectionHeader(value: "\(model.updates.count)", caption: String(localized: "updates available"),
+                              detail: model.checkedAt.map { String(localized: "Scanned \(Format.relative($0))") }, padded: false)
+            }
+            section(String(localized: "Homebrew"),
+                    footer: String(localized: "Update runs brew upgrade for that package only. Apps installed with Homebrew quit while they update."),
+                    model.updates.filter { $0.source == .formula || $0.source == .cask })
+            section(String(localized: "App Store"),
+                    footer: MacAppStore.mas == nil
+                        ? String(localized: "Open in App Store shows the app's page, where you can update it.")
+                        : String(localized: "Update installs it through the App Store, signed in with your Apple Account."),
+                    model.updates.filter { if case .appStore = $0.source { true } else { false } })
+            section(String(localized: "Apps That Update Themselves"),
+                    footer: String(localized: "These apps download their own updates. Open the app, then choose Check for Updates in its menu."),
+                    model.updates.filter { $0.source == .sparkle })
         }
-        .listStyle(.inset)
-        }
+        .formStyle(.grouped)
     }
 
     @ViewBuilder
-    private func section(_ title: String, _ items: [AvailableUpdate]) -> some View {
+    private func section(_ title: String, footer: String, _ items: [AvailableUpdate]) -> some View {
         if !items.isEmpty {
-            Section(title) {
+            Section {
                 ForEach(items) { update in
                     UpdateRow(update: update, isRunning: model.running.contains(update.id), error: model.errors[update.id]) {
                         model.install(update)
                     }
                 }
+            } header: {
+                Text(title)
+            } footer: {
+                Text(footer).foregroundStyle(.secondary)
             }
         }
     }
@@ -229,10 +240,14 @@ struct UpdateRow: View {
                         Text(package.name).font(.caption).foregroundStyle(.tertiary)
                     }
                 }
-                Text("\(update.installed) to \(update.latest)")
-                    .font(.caption)
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 4) {
+                    Text(update.installed).foregroundStyle(.secondary)
+                    Image(systemName: "arrow.right").font(.caption2).foregroundStyle(.tertiary).accessibilityLabel(Text("to"))
+                    Text(update.latest).foregroundStyle(.tint)
+                }
+                .font(.caption)
+                .monospacedDigit()
+                .lineLimit(1)
                 if let error {
                     Text(error).font(.caption).foregroundStyle(.red).lineLimit(2)
                 }

@@ -302,12 +302,70 @@
         }
       }
     },
+    "%lld copies": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld copies"
+          }
+        }
+      }
+    },
+    "%lld copies, %lld to remove": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld copies, %2$lld to remove"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld copies, %2$lld à supprimer"
+          }
+        }
+      }
+    },
     "%lld days": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld jours"
+          }
+        }
+      }
+    },
+    "%lld files, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld files, %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld fichiers, %2$@"
+          }
+        }
+      }
+    },
+    "%lld identical copies of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld identical copies of %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld copies identiques de %2$@"
           }
         }
       }
@@ -834,6 +892,16 @@
         }
       }
     },
+    "All": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout"
+          }
+        }
+      }
+    },
     "All the time": {
       "localizations": {
         "fr": {
@@ -900,6 +968,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autoriser…"
+          }
+        }
+      }
+    },
+    "Any Date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les dates"
           }
         }
       }
@@ -1080,6 +1158,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les apps qui consomment le plus de données."
+          }
+        }
+      }
+    },
+    "Archives & Disk Images": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives et images disque"
           }
         }
       }
@@ -1644,6 +1732,16 @@
         }
       }
     },
+    "Clear Search": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer la recherche"
+          }
+        }
+      }
+    },
     "Clear the energy and network history?": {
       "localizations": {
         "fr": {
@@ -1734,6 +1832,16 @@
         }
       }
     },
+    "Copies": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies"
+          }
+        }
+      }
+    },
     "Copies of attachments you opened in Mail. The originals stay in your mail.": {
       "localizations": {
         "fr": {
@@ -1800,12 +1908,32 @@
         }
       }
     },
+    "Date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
     "Dependencies. Run %@ to get them back.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Dépendances. Lancez %@ pour les récupérer."
+          }
+        }
+      }
+    },
+    "Deselect All": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout désélectionner"
           }
         }
       }
@@ -1866,6 +1994,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Affichage (WindowServer)"
+          }
+        }
+      }
+    },
+    "Documents": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documents"
           }
         }
       }
@@ -2740,6 +2878,16 @@
         }
       }
     },
+    "Keep This One": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder celle-ci"
+          }
+        }
+      }
+    },
     "Keep energy and network history": {
       "localizations": {
         "fr": {
@@ -2766,6 +2914,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gardez macOS à jour"
+          }
+        }
+      }
+    },
+    "Kept, modified %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardée, modifiée %@"
+          }
+        }
+      }
+    },
+    "Kind": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
           }
         }
       }
@@ -2906,6 +3074,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lintless peut libérer %@"
+          }
+        }
+      }
+    },
+    "Lintless compared their content, not just their names.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless a comparé leur contenu, pas seulement leur nom."
           }
         }
       }
@@ -3286,6 +3464,26 @@
         }
       }
     },
+    "Modified": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifié"
+          }
+        }
+      }
+    },
+    "Modified %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifiée %@"
+          }
+        }
+      }
+    },
     "Month": {
       "localizations": {
         "fr": {
@@ -3472,6 +3670,16 @@
         }
       }
     },
+    "No Files Match": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun fichier ne correspond"
+          }
+        }
+      }
+    },
     "No app opens by itself at login.": {
       "localizations": {
         "fr": {
@@ -3558,6 +3766,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Normal"
+          }
+        }
+      }
+    },
+    "Not Changed in 6 Months": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inchangés depuis 6 mois"
+          }
+        }
+      }
+    },
+    "Not Changed in a Year": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inchangés depuis un an"
           }
         }
       }
@@ -3812,6 +4040,16 @@
         }
       }
     },
+    "One copy is always kept. Lintless keeps the oldest unless you pick another. Checked copies go to the Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une copie est toujours gardée. Lintless garde la plus ancienne, sauf si vous en choisissez une autre. Les copies cochées vont à la Corbeille."
+          }
+        }
+      }
+    },
     "Only %@ left. macOS needs free space for updates, swap and snapshots.": {
       "localizations": {
         "fr": {
@@ -3962,6 +4200,16 @@
         }
       }
     },
+    "Open in App Store shows the app's page, where you can update it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans l’App Store affiche la page de l’app, où vous pouvez la mettre à jour."
+          }
+        }
+      }
+    },
     "Open the release page on GitHub to download it.": {
       "localizations": {
         "fr": {
@@ -3998,6 +4246,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Provenance"
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres"
           }
         }
       }
@@ -4078,6 +4336,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez ce que Lintless analyse maintenant. Les analyses ne font que lire, elles ne retirent jamais rien."
+          }
+        }
+      }
+    },
+    "Pictures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images"
           }
         }
       }
@@ -4338,6 +4606,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Remove %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer %@"
           }
         }
       }
@@ -4674,6 +4952,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sélectionner"
+          }
+        }
+      }
+    },
+    "Select %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner %@"
+          }
+        }
+      }
+    },
+    "Select Shown Files": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner les fichiers affichés"
           }
         }
       }
@@ -5286,6 +5584,16 @@
         }
       }
     },
+    "These apps download their own updates. Open the app, then choose Check for Updates in its menu.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces apps téléchargent leurs propres mises à jour. Ouvrez l’app, puis choisissez Rechercher des mises à jour dans son menu."
+          }
+        }
+      }
+    },
     "These are warning signs, not proof. Lintless is not an antivirus. If you don't recognize a program, look up its name and folder before removing it.": {
       "localizations": {
         "fr": {
@@ -5382,6 +5690,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Total"
+          }
+        }
+      }
+    },
+    "Try another kind or date.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayez un autre type ou une autre date."
           }
         }
       }
@@ -5586,12 +5904,32 @@
         }
       }
     },
+    "Update installs it through the App Store, signed in with your Apple Account.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour l’installe via l’App Store, avec votre compte Apple."
+          }
+        }
+      }
+    },
     "Update one thing at a time": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Une mise à jour à la fois"
+          }
+        }
+      }
+    },
+    "Update runs brew upgrade for that package only. Apps installed with Homebrew quit while they update.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour lance brew upgrade pour ce paquet seulement. Les apps installées avec Homebrew se ferment pendant la mise à jour."
           }
         }
       }
@@ -5712,6 +6050,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Videos": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vidéos"
           }
         }
       }
@@ -6192,6 +6540,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "tanukii"
+          }
+        }
+      }
+    },
+    "to": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vers"
           }
         }
       }

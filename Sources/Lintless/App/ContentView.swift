@@ -86,11 +86,11 @@ struct ContentView: View {
         case .largeFiles:
             CleanModuleView(model: model.largeFiles, title: SidebarItem.largeFiles.title,
                             prompt: String(localized: "Lists the biggest files in your home folder, outside Library. Nothing is selected until you choose."),
-                            expandedByDefault: true)
+                            selectMenu: false, content: { AnyView(LargeFilesList(model: $0)) })
         case .duplicates:
             CleanModuleView(model: model.duplicates, title: SidebarItem.duplicates.title,
                             prompt: String(localized: "Compares files by content to find identical copies in your home folder. The oldest copy of each set is kept."),
-                            expandedByDefault: true, showsGroupDetail: false)
+                            content: { AnyView(DuplicatesBrowser(model: $0)) })
         case .uninstaller: UninstallerView(model: model.uninstaller)
         case .updates: UpdatesView(model: model.updates)
         case .loginItems: LoginItemsView(model: model.loginItems)

@@ -141,15 +141,49 @@ struct UninstallerView: View {
     @State private var confirming = false
 
     var body: some View {
-        Group {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Picker("Show", selection: $model.mode) {
+                    Text("Installed Apps").tag(UninstallerModel.Mode.apps)
+                    Text("Leftovers").tag(UninstallerModel.Mode.leftovers)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+                Spacer()
+                if model.mode == .apps {
+                    HStack(spacing: 6) {
+                        Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                        TextField("Search Apps", text: $model.search)
+                            .textFieldStyle(.plain)
+                        if !model.search.isEmpty {
+                            Button("Clear Search", systemImage: "xmark.circle.fill") { model.search = "" }
+                                .labelStyle(.iconOnly)
+                                .buttonStyle(.plain)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 5)
+                    .frame(width: 220)
+                    .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: 8))
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            Divider()
             switch model.mode {
             case .apps:
+                if model.apps.isEmpty {
+                    ScanningView()
+                } else {
                 VStack(spacing: 0) {
                     SectionHeader(value: "\(model.filteredApps.count)",
                                   caption: String(localized: "apps installed, \(Format.bytes(model.apps.compactMap(\.size).reduce(0, +)))"),
                                   detail: appModel.updates.count > 0 ? String(localized: "\(appModel.updates.count) updates available") : nil)
                     Divider()
                     appsTable
+                }
                 }
             case .leftovers:
                 CleanModuleView(model: model.leftovers, title: SidebarItem.uninstaller.title,
@@ -158,18 +192,9 @@ struct UninstallerView: View {
             }
         }
         .navigationTitle(SidebarItem.uninstaller.title)
-
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                Picker("Show", selection: $model.mode) {
-                    Text("Installed Apps").tag(UninstallerModel.Mode.apps)
-                    Text("Leftovers").tag(UninstallerModel.Mode.leftovers)
-                }
-                .pickerStyle(.segmented)
-                .fixedSize()
-            }
+            if model.mode == .apps { RescanButton(isBusy: model.isLoading) { model.load() } }
         }
-        .toolbar { RescanButton(isBusy: model.isLoading) { model.load() } }
         .onAppear {
             model.loadIfNeeded()
             if appModel.isEnabled(.updates) { appModel.updates.checkIfNeeded() }
@@ -214,7 +239,6 @@ struct UninstallerView: View {
             }
             .width(min: 80, ideal: 110)
         }
-        .searchable(text: $model.search, placement: .toolbar, prompt: "Search Apps")
         .overlay { if model.isLoading { ProgressView() } }
         .inspector(isPresented: .constant(model.selectedApp != nil)) {
             if let row = model.apps.first(where: { $0.id == model.selectedID }) {

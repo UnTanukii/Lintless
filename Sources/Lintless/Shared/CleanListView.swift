@@ -11,6 +11,8 @@ struct CleanModuleView: View {
     var expandedByDefault = false
     var showsGroupDetail = true
     var accessNote: String? = String(localized: "macOS may ask you to let Lintless read some folders. Lintless only reads them to measure what they hold.")
+    var selectMenu = true
+    var content: ((CleanModel) -> AnyView)?
 
     var body: some View {
         Group {
@@ -30,21 +32,19 @@ struct CleanModuleView: View {
                     }
                 } else {
                     VStack(spacing: 0) {
-                        SelectionHeader(model: model)
+                        SelectionHeader(model: model, selectMenu: selectMenu)
                         Divider()
-                        CleanList(model: model, expandedByDefault: expandedByDefault, showsGroupDetail: showsGroupDetail)
+                        if let content {
+                            content(model)
+                        } else {
+                            CleanList(model: model, expandedByDefault: expandedByDefault, showsGroupDetail: showsGroupDetail)
+                        }
                     }
                 }
             }
         }
         .navigationTitle(title)
-        .toolbar {
-            ToolbarItem {
-                Button("Scan Again", systemImage: "arrow.clockwise") { model.scan() }
-                    .disabled(model.phase == .scanning || model.phase == .removing)
-                    .help("Scan Again")
-            }
-        }
+        .toolbar { RescanButton(isBusy: model.phase == .scanning || model.phase == .removing) { model.scan() } }
         .confirmationDialog(confirmationTitle, isPresented: $model.confirmingRemoval) {
             Button(model.selectionHasPermanentRemoval ? String(localized: "Remove") : String(localized: "Move to Trash"), role: .destructive) {
                 model.removeSelection()
@@ -68,6 +68,7 @@ struct CleanModuleView: View {
 
 struct SelectionHeader: View {
     @Bindable var model: CleanModel
+    var selectMenu = true
 
     var body: some View {
         HStack(alignment: .center, spacing: 16) {
@@ -90,11 +91,15 @@ struct SelectionHeader: View {
                 }
             }
             Spacer()
-            Menu("Select") {
-                Button("Recommended Items") { model.selectRecommended() }
-                Button("None") { model.selectNone() }
+            if selectMenu {
+                Menu("Select") {
+                    Button("Recommended Items") { model.selectRecommended() }
+                    Button("None") { model.selectNone() }
+                }
+                .fixedSize()
+            } else if !model.selection.isEmpty {
+                Button("Deselect All") { model.selectNone() }
             }
-            .fixedSize()
             Button {
                 model.confirmingRemoval = true
             } label: {
