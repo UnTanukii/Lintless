@@ -284,7 +284,7 @@ struct OverviewView: View {
                 insights.append(Insight(id: "battery-\(tip.id)", symbol: tip.symbol, title: tip.title, detail: tip.detail, target: .battery, isWarning: tip.isWarning))
             }
         }
-        if let top = usage.max(by: { $0.counters.energy < $1.counters.energy }) {
+        if let top = usage.filter({ $0.appPath.map { !$0.hasPrefix("/System/") } ?? false }).max(by: { $0.counters.energy < $1.counters.energy }) {
             let total = usage.reduce(0) { $0 + $1.counters.energy }
             if total > 0, top.counters.energy / total > 0.3, model.isEnabled(.energy) {
                 let share = Int((top.counters.energy / total * 100).rounded())
@@ -515,6 +515,8 @@ enum ProcessNames {
         case "locationd": String(localized: "Location Services")
         case "trustd": String(localized: "Certificate checks")
         case "launchd": String(localized: "System launcher")
+        case "UserEventAgent": String(localized: "System events (UserEventAgent)")
+        case "Lintless History", "LintlessAgent": String(localized: "Lintless history")
         case "siriactionsd", "siriknowledged", "assistantd", "siriinferenced", "SiriNCService": String(localized: "Siri")
         case "spotlightknowledged", "corespotlightd", "spotlightknowledge": String(localized: "Spotlight indexing")
         default: readable(name)

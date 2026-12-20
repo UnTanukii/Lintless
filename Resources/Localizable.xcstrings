@@ -3448,6 +3448,16 @@
         }
       }
     },
+    "Lintless history": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique Lintless"
+          }
+        }
+      }
+    },
     "Lintless is up to date": {
       "localizations": {
         "fr": {
@@ -6034,6 +6044,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Symboles copiés depuis vos appareils. La version la plus récente de chaque plateforme reste non sélectionnée."
+          }
+        }
+      }
+    },
+    "System events (UserEventAgent)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Événements système (UserEventAgent)"
           }
         }
       }

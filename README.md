@@ -2,7 +2,7 @@
 
 A free Mac app that frees up space and shows what slows your Mac down.
 
-![Lintless overview](docs/overview.webp)
+![Lintless overview](docs/screenshots/lintless-en-dark.webp)
 
 | Clean up developer files | Check your battery | Update everything in one place |
 | --- | --- | --- |

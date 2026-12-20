@@ -16,7 +16,7 @@ enum AgentService {
     private static let registeredPathKey = "agentRegisteredAppPath"
 
     private static var buildIdentity: String {
-        let agent = Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/LintlessAgent").path
+        let agent = Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/Lintless History").path
         let modified = (try? FileManager.default.attributesOfItem(atPath: agent)[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0
         return "\(Bundle.main.bundlePath)@\(Int(modified))"
     }

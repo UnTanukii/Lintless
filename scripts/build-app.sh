@@ -15,7 +15,7 @@ BIN_DIR="$(swift build -c "$CONFIG" --show-bin-path)"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Library/LaunchAgents"
 cp "$BIN_DIR/$APP_NAME" "$APP/Contents/MacOS/$APP_NAME"
-cp "$BIN_DIR/LintlessAgent" "$APP/Contents/MacOS/LintlessAgent"
+cp "$BIN_DIR/LintlessAgent" "$APP/Contents/MacOS/Lintless History"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/com.lintless.agent.plist "$APP/Contents/Library/LaunchAgents/"
 for catalog in Resources/*.xcstrings; do
@@ -28,7 +28,7 @@ if [ -d Resources/AppIcon.icon ]; then
 fi
 
 if [ "$CONFIG" = "release" ]; then
-  strip -x "$APP/Contents/MacOS/$APP_NAME" "$APP/Contents/MacOS/LintlessAgent"
+  strip -x "$APP/Contents/MacOS/$APP_NAME" "$APP/Contents/MacOS/Lintless History"
 fi
 
 IDENTITY="${SIGN_IDENTITY:-}"
@@ -38,7 +38,7 @@ if [ -z "$IDENTITY" ]; then
 fi
 SIGN="${IDENTITY:--}"
 
-codesign --force --options runtime --sign "$SIGN" --identifier com.lintless.agent "$APP/Contents/MacOS/LintlessAgent"
+codesign --force --options runtime --sign "$SIGN" --identifier com.lintless.agent "$APP/Contents/MacOS/Lintless History"
 codesign --force --options runtime --sign "$SIGN" "$APP"
 echo "Signed with: ${IDENTITY:-ad-hoc}"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP" >/dev/null 2>&1 || true
