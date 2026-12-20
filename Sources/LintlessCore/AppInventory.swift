@@ -33,7 +33,25 @@ public enum AppInventory {
                 }
             }
         }
+        for path in await spotlightApps() where seen.insert(path).inserted {
+            if let app = read(path) { apps.append(app) }
+        }
         return apps.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    static func spotlightApps(home: String = FileScanner.home) async -> [String] {
+        let result = await Shell.run("/usr/bin/mdfind", ["-onlyin", home, "kMDItemContentType == 'com.apple.application-bundle'"])
+        return filterSpotlightApps(result.output.split(separator: "\n").map(String.init), home: home)
+    }
+
+    static func filterSpotlightApps(_ paths: [String], home: String) -> [String] {
+        let skipped = ["/Library/", "/.Trash/", "/DerivedData/", "/node_modules/", "/.build/", "/Pods/", "/.cache/"]
+        return paths.filter { path in
+            path.hasSuffix(".app") && path.hasPrefix(home + "/")
+                && !path.dropLast(4).contains(".app/")
+                && !skipped.contains { path.contains($0) }
+                && !path.hasPrefix(home + "/Applications/")
+        }
     }
 
     public static func read(_ path: String) -> InstalledApp? {

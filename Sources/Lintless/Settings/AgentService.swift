@@ -13,15 +13,27 @@ enum AgentService {
 
     static var status: SMAppService.Status { service.status }
 
+    private static let registeredPathKey = "agentRegisteredAppPath"
+
     static func syncRegistration() {
-        do {
-            if isNeeded {
-                if service.status != .enabled { try service.register() }
-            } else if service.status != .notRegistered {
-                try service.unregister()
+        let store = UserDefaults.standard
+        let appPath = Bundle.main.bundlePath
+        Task {
+            do {
+                if isNeeded {
+                    let moved = store.string(forKey: registeredPathKey) != appPath
+                    if moved, service.status != .notRegistered { try? await service.unregister() }
+                    if moved || service.status != .enabled {
+                        try service.register()
+                        store.set(appPath, forKey: registeredPathKey)
+                    }
+                } else if service.status != .notRegistered {
+                    try await service.unregister()
+                    store.removeObject(forKey: registeredPathKey)
+                }
+            } catch {
+                NSLog("Lintless: agent registration failed: \(error.localizedDescription)")
             }
-        } catch {
-            NSLog("Lintless: agent registration failed: \(error.localizedDescription)")
         }
     }
 

@@ -186,3 +186,18 @@ import Testing
         #expect(summary.bySource["junk"] == 1_000)
     }
 }
+
+@Suite struct SpotlightAppsTests {
+    @Test func keepsAppsBuiltInHomeOnly() {
+        let home = "/Users/me"
+        let paths = [
+            "/Users/me/Development/TrimShot/build/TrimShot.app",
+            "/Users/me/Library/Application Support/Foo/Helper.app",
+            "/Users/me/Development/X/build/X.app/Contents/Helpers/Inner.app",
+            "/Users/me/.Trash/Old.app",
+            "/Users/me/Library/Developer/Xcode/DerivedData/A/Build/A.app",
+            "/Users/me/Applications/Tool.app",
+        ]
+        #expect(AppInventory.filterSpotlightApps(paths, home: home) == ["/Users/me/Development/TrimShot/build/TrimShot.app"])
+    }
+}

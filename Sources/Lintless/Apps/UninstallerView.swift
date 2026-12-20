@@ -186,6 +186,7 @@ struct UninstallerView: View {
                 if model.apps.isEmpty {
                     ScanningView()
                 } else {
+                HStack(spacing: 0) {
                 VStack(spacing: 0) {
                     SectionHeader(value: "\(model.filteredApps.count)",
                                   caption: String(localized: "apps installed, \(Format.bytes(model.apps.compactMap(\.size).reduce(0, +)))"),
@@ -193,6 +194,14 @@ struct UninstallerView: View {
                     Divider()
                     appsTable
                 }
+                if let row = model.apps.first(where: { $0.id == model.selectedID }) {
+                    Divider()
+                    AppDetail(row: row, update: update(for: row), model: model.detail) { confirming = true }
+                        .frame(width: 360)
+                        .transition(.move(edge: .trailing))
+                }
+                }
+                .animation(.snappy(duration: 0.25), value: model.selectedID)
                 }
             case .leftovers:
                 CleanModuleView(model: model.leftovers, title: SidebarItem.uninstaller.title,
@@ -201,12 +210,6 @@ struct UninstallerView: View {
             }
         }
         .navigationTitle(SidebarItem.uninstaller.title)
-        .inspector(isPresented: Binding(get: { model.mode == .apps && model.selectedApp != nil }, set: { if !$0 { model.select(nil) } })) {
-            if let row = model.apps.first(where: { $0.id == model.selectedID }) {
-                AppDetail(row: row, update: update(for: row), model: model.detail) { confirming = true }
-                    .inspectorColumnWidth(min: 320, ideal: 360, max: 460)
-            }
-        }
         .toolbar {
             if model.mode == .apps { RescanButton(isBusy: model.isLoading) { model.load() } }
         }
