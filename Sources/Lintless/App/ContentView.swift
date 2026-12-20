@@ -87,7 +87,7 @@ struct ContentView: View {
                             prompt: String(localized: "Finds caches, logs, crash reports and old downloads in your user folder. Everything you remove goes to the Trash."))
         case .developer:
             CleanModuleView(model: model.developer, title: SidebarItem.developer.title,
-                            prompt: String(localized: "Finds node_modules and build folders of inactive projects, package manager caches, Xcode data and unused Homebrew formulae."))
+                            prompt: PackageCopy.developerPrompt)
         case .largeFiles:
             CleanModuleView(model: model.largeFiles, title: SidebarItem.largeFiles.title,
                             prompt: String(localized: "Lists the biggest files in your home folder, outside Library. Nothing is selected until you choose."),

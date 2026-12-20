@@ -56,6 +56,9 @@ enum AppSettings {
     static var duplicateMinimum: Int64 { Int64(max(1, store.integer(forKey: duplicateKey))) * 1_000_000 }
     static var reminderThreshold: Int64 { Int64(store.integer(forKey: reminderThresholdKey)) * 1_000_000_000 }
     static var refreshHomebrew: Bool { store.bool(forKey: refreshBrewKey) }
+
+    static func checkKey(_ manager: PackageManager) -> String { "checkUpdates.\(manager.rawValue)" }
+    static func checks(_ manager: PackageManager) -> Bool { store.object(forKey: checkKey(manager)) as? Bool ?? true }
     static var checkSparkle: Bool { store.bool(forKey: checkSparkleKey) }
     static var checkAppStore: Bool { store.bool(forKey: checkAppStoreKey) }
 

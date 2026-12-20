@@ -272,7 +272,18 @@ private struct UpdateSettings: View {
     var body: some View {
         Form {
             Section {
+                ForEach(PackageManager.allCases, id: \.self) { manager in
+                    PackageManagerToggle(manager: manager)
+                }
                 Toggle("Refresh Homebrew before checking", isOn: $refreshBrew)
+                    .disabled(!PackageManager.homebrew.isInstalled)
+            } header: {
+                Text("Package Managers")
+            } footer: {
+                Text("Lintless only uses the tools installed on this Mac. The others stay off until you install them.")
+                    .foregroundStyle(.secondary)
+            }
+            Section {
                 Toggle("Check App Store apps", isOn: $checkAppStore)
                 Toggle("Check apps that update themselves", isOn: $checkSparkle)
             } footer: {
@@ -281,6 +292,25 @@ private struct UpdateSettings: View {
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+private struct PackageManagerToggle: View {
+    let manager: PackageManager
+    @AppStorage private var enabled: Bool
+
+    init(manager: PackageManager) {
+        self.manager = manager
+        _enabled = AppStorage(wrappedValue: true, AppSettings.checkKey(manager))
+    }
+
+    var body: some View {
+        let installed = manager.isInstalled
+        Toggle(isOn: Binding(get: { installed && enabled }, set: { enabled = $0 })) {
+            Text("Check \(manager.name) packages")
+            Text(installed ? String(localized: "Installed") : String(localized: "Not installed on this Mac"))
+        }
+        .disabled(!installed)
     }
 }
 

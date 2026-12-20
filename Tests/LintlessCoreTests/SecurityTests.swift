@@ -223,3 +223,43 @@ import Testing
         #expect(SystemUpdates.parse("Software Update Tool\n\nNo new software available.").isEmpty)
     }
 }
+
+@Suite struct PackageManagerTests {
+    @Test func parsesMacPortsOutdated() {
+        let updates = PackageUpdates.parsePortOutdated("gettext                        0.19.8.1_1 < 0.21_0\npython311   3.11.4_0 < 3.11.6_0 (epoch 0 > 0)\n")
+        #expect(updates.map(\.name) == ["gettext", "python311"])
+        #expect(updates[0].latest == "0.21_0")
+    }
+
+    @Test func parsesMacPortsInactive() {
+        let ports = MacPorts.parseInactive("  gettext @0.19.8.1_1\n  python311 @3.11.4_0+lto+optimizations\n")
+        #expect(ports.map(\.name) == ["gettext", "python311"])
+        #expect(ports[1].version == "3.11.4_0")
+    }
+
+    @Test func parsesNixUpgrades() {
+        let updates = PackageUpdates.parseNixUpgrades("upgrading 'hello-2.10' to 'hello-2.12.1'\nupgrading 'nix-index-0.1.7' to 'nix-index-0.1.8'\n")
+        #expect(updates.map(\.name) == ["hello", "nix-index"])
+        #expect(updates[0].installed == "2.10" && updates[0].latest == "2.12.1")
+        #expect(Nix.parseGenerations("   1   2024-01-01 10:00:00   \n   2   2024-02-01 10:00:00   (current)\n") == 1)
+    }
+
+    @Test func parsesNodeOutdated() {
+        let npm = Data(#"{"npm":{"current":"11.21.3","wanted":"12.2.3","latest":"12.2.3"},"typescript":{"current":"5.9.0","latest":"5.9.0"}}"#.utf8)
+        #expect(PackageUpdates.parseNodeOutdated(npm, manager: .npm).map(\.name) == ["npm"])
+        #expect(PackageUpdates.parseNodeOutdated(Data("".utf8), manager: .pnpm).isEmpty)
+    }
+
+    @Test func parsesPipxAndCargo() {
+        let pipx = Data(#"{"venvs":{"black":{"metadata":{"main_package":{"package":"black","package_version":"24.1.0"}}}}}"#.utf8)
+        #expect(PackageUpdates.parsePipxList(pipx).first?.1 == "24.1.0")
+        let cargo = PackageUpdates.parseCargoList("ripgrep v14.1.0:\n    rg\ntool v0.1.0 (/Users/me/tool):\n    tool\n")
+        #expect(cargo.map(\.0) == ["ripgrep"])
+    }
+
+    @Test func refusesArgumentsWithShellCharacters() async {
+        let result = await Shell.runAsAdministrator("/usr/bin/true", ["name;echo", "hi"])
+        #expect(!result.succeeded)
+        #expect(result.error == "Refused an unexpected argument")
+    }
+}

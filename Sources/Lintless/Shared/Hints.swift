@@ -40,10 +40,10 @@ enum ModuleHint {
                        message: String(localized: "Two identical files can both be needed, for example in two projects. Recommended Items selects every copy except the oldest one, but nothing is selected until you choose."))
         case .uninstaller:
             HintBanner(id: "uninstaller", title: String(localized: "Removes the app and what it left behind"),
-                       message: String(localized: "Select an app to see its support files, caches and preferences. Items matched only by name stay unselected. Apps installed with Homebrew can also be removed with brew uninstall."))
+                       message: PackageCopy.uninstallerHint)
         case .updates:
             HintBanner(id: "updates", title: String(localized: "Update one thing at a time"),
-                       message: String(localized: "Homebrew updates run here. App Store apps open in the App Store, and apps that update themselves open so you can use their own update command."))
+                       message: PackageCopy.updatesHint)
         case .loginItems:
             HintBanner(id: "login", title: String(localized: "Fewer items, faster login"),
                        message: String(localized: "Items that run all the time use memory and battery. Turn off the ones you don't recognize, nothing is deleted. Items whose app is gone can be moved to the Trash."))

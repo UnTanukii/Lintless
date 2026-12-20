@@ -133,6 +133,7 @@ struct SecurityView: View {
 }
 
 struct FindingRow: View {
+    @State private var pendingQuit: Bool?
     let finding: Finding
     let model: SecurityModel
     let trash: () -> Void
@@ -159,8 +160,8 @@ struct FindingRow: View {
                 Text(signingText).font(.caption).foregroundStyle(.secondary)
                 HStack(spacing: 8) {
                     if case .process = finding.kind {
-                        Button("Quit") { model.quit(finding, force: false) }
-                        Button("Force Quit") { model.quit(finding, force: true) }
+                        Button("Quit…") { pendingQuit = false }
+                        Button("Force Quit…") { pendingQuit = true }
                     }
                     if !finding.executable.isEmpty, FileScanner.exists(finding.executable) {
                         Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: finding.executable)]) }
@@ -172,6 +173,15 @@ struct FindingRow: View {
                 .controlSize(.small)
                 .padding(.top, 4)
             }
+        }
+        .confirmationDialog(pendingQuit == true ? String(localized: "Force quit \(finding.name)?") : String(localized: "Quit \(finding.name)?"),
+                            isPresented: Binding(get: { pendingQuit != nil }, set: { if !$0 { pendingQuit = nil } })) {
+            Button(pendingQuit == true ? String(localized: "Force Quit") : String(localized: "Quit"), role: pendingQuit == true ? .destructive : nil) {
+                model.quit(finding, force: pendingQuit == true)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(pendingQuit == true ? "Force quitting stops it right away. Anything it hasn't saved is lost." : "It is asked to stop normally. It may start again if macOS or its app relaunches it.")
         }
         .padding(.vertical, 6)
     }

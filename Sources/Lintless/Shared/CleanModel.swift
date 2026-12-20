@@ -84,7 +84,7 @@ final class CleanModel {
     func isSelected(_ item: CleanItem) -> Bool { selection.contains(item.id) }
 
     func setSelected(_ selected: Bool, _ item: CleanItem) {
-        let linked = item.removal == .brewCleanup ? groups.flatMap(\.items).filter { $0.removal == .brewCleanup }.map(\.id) : [item.id]
+        let linked = item.removal.isBatch ? groups.flatMap(\.items).filter { $0.removal == item.removal }.map(\.id) : [item.id]
         if selected { selection.formUnion(linked) } else { selection.subtract(linked) }
     }
 

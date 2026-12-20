@@ -242,6 +242,7 @@ struct OpenAtLoginRow: View {
 }
 
 struct BackgroundRow: View {
+    @State private var confirmingOff = false
     let item: LaunchItem
     let model: LoginItemsModel
     let trash: () -> Void
@@ -266,12 +267,18 @@ struct BackgroundRow: View {
             if owner.programMissing && item.isEditable {
                 Button("Move to Trash…", action: trash).controlSize(.small)
             }
-            Toggle("Allow \(owner.name) in the background", isOn: Binding(get: { !item.isDisabled }, set: { model.setEnabled($0, item) }))
+            Toggle("Allow \(owner.name) in the background", isOn: Binding(get: { !item.isDisabled }, set: { if $0 { model.setEnabled(true, item) } else { confirmingOff = true } }))
                 .toggleStyle(.switch)
                 .labelsHidden()
                 .disabled(!item.isEditable)
         }
         .help("\(item.label)\n\(item.program)")
+        .confirmationDialog(String(localized: "Turn off \(owner.name)?"), isPresented: $confirmingOff) {
+            Button("Turn Off") { model.setEnabled(false, item) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("It stops running in the background until you turn it back on here. Features that depend on it, like syncing or update checks, may stop working.")
+        }
         .contextMenu {
             ItemMenu(path: item.path, canExclude: false)
             if item.isEditable {

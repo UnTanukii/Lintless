@@ -7,11 +7,11 @@ extension SidebarItem {
         switch self {
         case .overview: String(localized: "A recap of your Mac and what to improve.")
         case .junk: String(localized: "Caches, logs, crash reports and old downloads.")
-        case .developer: String(localized: "node_modules, build folders, package caches, Xcode and Homebrew leftovers.")
+        case .developer: PackageCopy.developerSummary
         case .largeFiles: String(localized: "The biggest files in your home folder.")
         case .duplicates: String(localized: "Identical copies of the same file.")
         case .uninstaller: String(localized: "Every installed app with its size, origin, updates and energy. Uninstall without leftovers.")
-        case .updates: String(localized: "Homebrew, App Store and self-updating apps.")
+        case .updates: PackageCopy.updateSources.prefix(1).uppercased() + PackageCopy.updateSources.dropFirst() + "."
         case .loginItems: String(localized: "What starts with your Mac.")
         case .battery: String(localized: "Health, charging settings and advice.")
         case .energy: String(localized: "Apps that use the most battery.")

@@ -9,7 +9,20 @@ public struct ShellResult: Sendable {
 }
 
 public enum Shell {
-    public static let searchPath = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    public static let searchPath: String = {
+        let home = NSHomeDirectory()
+        return ["/opt/homebrew/bin", "/opt/homebrew/sbin", "/usr/local/bin", "/opt/local/bin", "/opt/local/sbin",
+                "\(home)/.nix-profile/bin", "/nix/var/nix/profiles/default/bin",
+                "\(home)/Library/pnpm", "\(home)/.cargo/bin", "\(home)/.local/bin",
+                "/usr/bin", "/bin", "/usr/sbin", "/sbin"].joined(separator: ":")
+    }()
+
+    public static func runAsAdministrator(_ executable: String, _ arguments: [String]) async -> ShellResult {
+        let safe = ([executable] + arguments).allSatisfy { $0.range(of: #"^[A-Za-z0-9@._+/=-]+$"#, options: .regularExpression) != nil }
+        guard safe else { return ShellResult(status: -1, output: "", error: "Refused an unexpected argument") }
+        let command = ([executable] + arguments).joined(separator: " ")
+        return await run("/usr/bin/osascript", ["-e", "do shell script \"\(command)\" with administrator privileges"])
+    }
 
     public static func find(_ tool: String) -> String? {
         for dir in searchPath.split(separator: ":") {

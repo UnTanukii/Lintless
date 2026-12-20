@@ -670,6 +670,22 @@
         }
       }
     },
+    "%lld store paths and %lld old profile versions. Runs nix-collect-garbage -d, so you can no longer roll back to those versions.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld store paths and %2$lld old profile versions. Runs nix-collect-garbage -d, so you can no longer roll back to those versions."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld chemins du store et %2$lld anciennes versions du profil. Lance nix-collect-garbage -d, vous ne pourrez donc plus revenir à ces versions."
+          }
+        }
+      }
+    },
     "%lld suspicious items found": {
       "localizations": {
         "en": {
@@ -1070,6 +1086,16 @@
         }
       }
     },
+    "App Store apps open in the App Store, and apps that update themselves open so you can use their own update command.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps de l’App Store s’ouvrent dans l’App Store, et les apps qui se mettent à jour seules s’ouvrent pour que vous utilisiez leur propre commande."
+          }
+        }
+      }
+    },
     "App Store versions come from Apple's public catalog. Apps that update themselves are checked through the update feed they declare. One request per app, nothing about you is sent.": {
       "localizations": {
         "fr": {
@@ -1120,6 +1146,16 @@
         }
       }
     },
+    "Apps installed with Homebrew can also be removed with brew uninstall.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps installées avec Homebrew peuvent aussi être retirées avec brew uninstall."
+          }
+        }
+      }
+    },
     "apps installed, %@": {
       "localizations": {
         "fr": {
@@ -1160,6 +1196,16 @@
         }
       }
     },
+    "apps that update themselves": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "apps qui se mettent à jour seules"
+          }
+        }
+      }
+    },
     "Apps That Update Themselves": {
       "localizations": {
         "fr": {
@@ -1196,6 +1242,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archives et images disque"
+          }
+        }
+      }
+    },
+    "Archives MacPorts downloaded to build ports. Fetched again if a port needs them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives téléchargées par MacPorts pour compiler les ports. Retéléchargées si un port en a besoin."
           }
         }
       }
@@ -1620,6 +1676,16 @@
         }
       }
     },
+    "Check %@ packages": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier les paquets %@"
+          }
+        }
+      }
+    },
     "Check App Store apps": {
       "localizations": {
         "fr": {
@@ -1700,6 +1766,16 @@
         }
       }
     },
+    "Checking %@…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de %@…"
+          }
+        }
+      }
+    },
     "Checking apps that update themselves…": {
       "localizations": {
         "fr": {
@@ -1740,12 +1816,12 @@
         }
       }
     },
-    "Checks Homebrew, the App Store and the update feeds of your apps.": {
+    "Checks %@.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vérifie Homebrew, l’App Store et les flux de mise à jour de vos apps."
+            "value": "Vérifie %@."
           }
         }
       }
@@ -2316,12 +2392,12 @@
         }
       }
     },
-    "Files go to the Trash. Homebrew and simulator items are removed by their own tools and can't be restored from the Trash.": {
+    "Files go to the Trash. Old package versions and simulators are removed by their own tools and can't be restored from the Trash.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les fichiers vont dans la Corbeille. Les éléments Homebrew et les simulateurs sont supprimés par leurs propres outils et ne passent pas par la Corbeille."
+            "value": "Les fichiers vont dans la Corbeille. Les anciennes versions de paquets et les simulateurs sont supprimés par leurs propres outils et ne passent pas par la Corbeille."
           }
         }
       }
@@ -2366,12 +2442,22 @@
         }
       }
     },
-    "Finds node_modules and build folders of inactive projects, package manager caches, Xcode data and unused Homebrew formulae.": {
+    "Finds node_modules and build folders of inactive projects, package manager caches and Xcode data.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trouve les node_modules et dossiers de build des projets inactifs, les caches des gestionnaires de paquets, les données Xcode et les formules Homebrew inutilisées."
+            "value": "Trouve les node_modules et dossiers de build des projets inactifs, les caches des gestionnaires de paquets et les données Xcode."
+          }
+        }
+      }
+    },
+    "Finds node_modules and build folders of inactive projects, package manager caches, Xcode data and what %@ no longer needs.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouve les node_modules et dossiers de build des projets inactifs, les caches des gestionnaires de paquets, les données Xcode et ce dont %@ n’a plus besoin."
           }
         }
       }
@@ -2412,6 +2498,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forcer à quitter"
+          }
+        }
+      }
+    },
+    "Force quit %@?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forcer %@ à quitter ?"
+          }
+        }
+      }
+    },
+    "Force Quit…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forcer à quitter…"
+          }
+        }
+      }
+    },
+    "Force quitting stops it right away. Anything it hasn't saved is lost.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forcer à quitter l’arrête immédiatement. Ce qui n’a pas été enregistré est perdu."
           }
         }
       }
@@ -2662,26 +2778,6 @@
         }
       }
     },
-    "Homebrew updates run here. App Store apps open in the App Store, and apps that update themselves open so you can use their own update command.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les mises à jour Homebrew se font ici. Les apps de l’App Store s’ouvrent dans l’App Store, et les apps qui se mettent à jour seules s’ouvrent pour que vous utilisiez leur propre commande."
-          }
-        }
-      }
-    },
-    "Homebrew, App Store and self-updating apps.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Homebrew, App Store et apps qui se mettent à jour seules."
-          }
-        }
-      }
-    },
     "Hour": {
       "localizations": {
         "fr": {
@@ -2762,6 +2858,16 @@
         }
       }
     },
+    "If the app is open, it quits during the update. Save your work in it first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si l’app est ouverte, elle se ferme pendant la mise à jour. Enregistrez votre travail avant."
+          }
+        }
+      }
+    },
     "If you weren't using it much, check its settings or quit it when you don't need it.": {
       "localizations": {
         "fr": {
@@ -2792,6 +2898,16 @@
         }
       }
     },
+    "Inactive port versions and source downloads. Runs port reclaim, and macOS asks for your password because MacPorts installs for all users.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versions de ports inactives et téléchargements de sources. Lance port reclaim, et macOS demande votre mot de passe car MacPorts installe pour tous les utilisateurs."
+          }
+        }
+      }
+    },
     "Inactive projects": {
       "localizations": {
         "fr": {
@@ -2802,12 +2918,32 @@
         }
       }
     },
+    "Inactive version. A newer one is installed and active.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version inactive. Une version plus récente est installée et active."
+          }
+        }
+      }
+    },
     "Install log.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Journal d’installation."
+          }
+        }
+      }
+    },
+    "Installed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installé"
           }
         }
       }
@@ -2868,6 +3004,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installeur déjà utilisé. Homebrew le retélécharge si vous réinstallez."
+          }
+        }
+      }
+    },
+    "It is asked to stop normally. It may start again if macOS or its app relaunches it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il reçoit une demande d’arrêt normale. Il peut redémarrer si macOS ou son app le relance."
           }
         }
       }
@@ -2948,6 +3094,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il ne se lancera plus à l’ouverture de session. Vous pourrez le récupérer dans la Corbeille."
+          }
+        }
+      }
+    },
+    "It stops running in the background until you turn it back on here. Features that depend on it, like syncing or update checks, may stop working.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il ne tournera plus en arrière-plan jusqu’à ce que vous le réactiviez ici. Les fonctions qui en dépendent, comme la synchronisation ou la recherche de mises à jour, peuvent cesser de marcher."
           }
         }
       }
@@ -3332,6 +3488,16 @@
         }
       }
     },
+    "Lintless only uses the tools installed on this Mac. The others stay off until you install them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless n’utilise que les outils installés sur ce Mac. Les autres restent désactivés tant que vous ne les installez pas."
+          }
+        }
+      }
+    },
     "Lintless shows what takes space, what drains the battery and what needs an update. A few choices now and it fits the way you use your Mac.": {
       "localizations": {
         "fr": {
@@ -3568,6 +3734,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS le relance chaque fois qu’il s’arrête."
+          }
+        }
+      }
+    },
+    "MacPorts installs for all users, so macOS asks for your password.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacPorts installe pour tous les utilisateurs, macOS demande donc votre mot de passe."
           }
         }
       }
@@ -4068,12 +4244,22 @@
         }
       }
     },
-    "node_modules, build folders, package caches, Xcode and Homebrew leftovers.": {
+    "node_modules, build folders, package caches and Xcode data.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "node_modules, dossiers de build, caches de paquets, restes d’Xcode et de Homebrew."
+            "value": "node_modules, dossiers de build, caches de paquets et données Xcode."
+          }
+        }
+      }
+    },
+    "node_modules, build folders, package caches, Xcode data and old %@ versions.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "node_modules, dossiers de build, caches de paquets, données Xcode et anciennes versions %@."
           }
         }
       }
@@ -4144,6 +4330,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Introuvable dans l’app"
+          }
+        }
+      }
+    },
+    "Not installed on this Mac": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas installé sur ce Mac"
           }
         }
       }
@@ -4314,6 +4510,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anciennes versions et téléchargements Homebrew"
+          }
+        }
+      }
+    },
+    "Old MacPorts versions and downloads": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anciennes versions et téléchargements MacPorts"
           }
         }
       }
@@ -4648,12 +4854,42 @@
         }
       }
     },
+    "Package Managers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestionnaires de paquets"
+          }
+        }
+      }
+    },
     "Packages downloaded by %@. It downloads them again when a project needs them.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Paquets téléchargés par %@. Il les retélécharge quand un projet en a besoin."
+          }
+        }
+      }
+    },
+    "Packages installed with npm install -g. Update installs the latest version.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquets installés avec npm install -g. Mettre à jour installe la dernière version."
+          }
+        }
+      }
+    },
+    "Packages installed with pnpm add -g. Update installs the latest version.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquets installés avec pnpm add -g. Mettre à jour installe la dernière version."
           }
         }
       }
@@ -4788,6 +5024,16 @@
         }
       }
     },
+    "Python tools installed with pipx. Versions come from PyPI. Update runs pipx upgrade.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outils Python installés avec pipx. Les versions viennent de PyPI. Mettre à jour lance pipx upgrade."
+          }
+        }
+      }
+    },
     "Quick Look": {
       "localizations": {
         "fr": {
@@ -4804,6 +5050,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitter"
+          }
+        }
+      }
+    },
+    "Quit %@?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter %@ ?"
+          }
+        }
+      }
+    },
+    "Quit…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter…"
           }
         }
       }
@@ -5094,6 +5360,22 @@
         }
       }
     },
+    "Runs %@ to install version %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Runs %1$@ to install version %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance %1$@ pour installer la version %2$@."
+          }
+        }
+      }
+    },
     "Runs all the time": {
       "localizations": {
         "fr": {
@@ -5140,6 +5422,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se lance quand une app en a besoin"
+          }
+        }
+      }
+    },
+    "Rust tools installed with cargo install. Versions come from crates.io. Update builds the new version, which can take a few minutes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outils Rust installés avec cargo install. Les versions viennent de crates.io. Mettre à jour compile la nouvelle version, ce qui peut prendre quelques minutes."
           }
         }
       }
@@ -5294,12 +5586,12 @@
         }
       }
     },
-    "Select an app to see its support files, caches and preferences. Items matched only by name stay unselected. Apps installed with Homebrew can also be removed with brew uninstall.": {
+    "Select an app to see its support files, caches and preferences. Items matched only by name stay unselected.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sélectionnez une app pour voir ses fichiers de support, caches et préférences. Les éléments trouvés seulement par le nom restent non sélectionnés. Les apps installées avec Homebrew peuvent aussi être retirées avec brew uninstall."
+            "value": "Sélectionnez une app pour voir ses fichiers de support, caches et préférences. Les éléments trouvés seulement par le nom restent non sélectionnés."
           }
         }
       }
@@ -5620,6 +5912,16 @@
         }
       }
     },
+    "Source downloads": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargements de sources"
+          }
+        }
+      }
+    },
     "Spotlight indexing": {
       "localizations": {
         "fr": {
@@ -5682,6 +5984,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stockage"
+          }
+        }
+      }
+    },
+    "Store paths nothing uses and old profile versions. Runs nix-collect-garbage -d. This can't be undone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemins du store inutilisés et anciennes versions du profil. Lance nix-collect-garbage -d. Cette action est définitive."
           }
         }
       }
@@ -5842,6 +6154,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "L’agent tourne une fraction de seconde à chaque mesure, puis se ferme. Il ne lit que vos propres apps et garde les données sur ce Mac."
+          }
+        }
+      }
+    },
+    "The app is asked to quit normally, so it can offer to save your work first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app reçoit une demande de fermeture normale, elle peut donc proposer d’enregistrer votre travail avant."
           }
         }
       }
@@ -6118,6 +6440,26 @@
         }
       }
     },
+    "Turn Off": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactiver"
+          }
+        }
+      }
+    },
+    "Turn off %@?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactiver %@ ?"
+          }
+        }
+      }
+    },
     "Turn on history in Settings › Activity to see memory over hours and days.": {
       "localizations": {
         "fr": {
@@ -6288,6 +6630,26 @@
         }
       }
     },
+    "Unused Nix packages": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquets Nix inutilisés"
+          }
+        }
+      }
+    },
+    "Unused store paths": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemins du store inutilisés"
+          }
+        }
+      }
+    },
     "Up to date": {
       "localizations": {
         "fr": {
@@ -6304,6 +6666,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mettre à jour"
+          }
+        }
+      }
+    },
+    "Update %@?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour %@ ?"
           }
         }
       }
@@ -6334,6 +6706,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mettre à jour lance brew upgrade pour ce paquet seulement. Les apps installées avec Homebrew se ferment pendant la mise à jour."
+          }
+        }
+      }
+    },
+    "Update runs nix-env -u for that package in your profile.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour lance nix-env -u pour ce paquet dans votre profil."
+          }
+        }
+      }
+    },
+    "Update runs port upgrade for that port. macOS asks for your password because MacPorts installs for all users.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour lance port upgrade pour ce port. macOS demande votre mot de passe car MacPorts installe pour tous les utilisateurs."
           }
         }
       }
@@ -6388,6 +6780,16 @@
         }
       }
     },
+    "Updates from %@ run here, one package at a time.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mises à jour %@ se font ici, un paquet à la fois."
+          }
+        }
+      }
+    },
     "Updates from the App Store.": {
       "localizations": {
         "fr": {
@@ -6404,6 +6806,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les mises à jour améliorent souvent la façon dont macOS charge et gère la batterie."
+          }
+        }
+      }
+    },
+    "Updates this package with %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met à jour ce paquet avec %@."
           }
         }
       }

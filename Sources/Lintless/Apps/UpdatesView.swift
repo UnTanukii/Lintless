@@ -4,7 +4,15 @@ import Observation
 import SwiftUI
 
 nonisolated struct AvailableUpdate: Identifiable, Hashable, Sendable, Codable {
-    enum Source: Hashable, Codable { case system, formula, cask, appStore(id: String), sparkle }
+    var runsCommand: Bool {
+        switch source {
+        case .formula, .cask, .package: true
+        case .appStore: MacAppStore.mas != nil
+        default: false
+        }
+    }
+
+    enum Source: Hashable, Codable { case system, formula, cask, appStore(id: String), sparkle, package(PackageManager) }
 
     let id: String
     let name: String
@@ -13,6 +21,7 @@ nonisolated struct AvailableUpdate: Identifiable, Hashable, Sendable, Codable {
     let source: Source
     let appPath: String?
     var package: OutdatedPackage?
+    var packageUpdate: PackageUpdate?
 }
 
 @Observable
@@ -26,7 +35,7 @@ final class UpdatesModel {
 
     var count: Int { updates.count }
 
-    private struct Saved: Codable { var format = 2; let date: Date; let updates: [AvailableUpdate] }
+    private struct Saved: Codable { var format = 3; let date: Date; let updates: [AvailableUpdate] }
 
     private static var cacheURL: URL {
         URL(fileURLWithPath: FileScanner.home).appendingPathComponent("Library/Application Support/Lintless/Scans/updates.json")
@@ -34,7 +43,7 @@ final class UpdatesModel {
 
     init() {
         if let data = try? Data(contentsOf: Self.cacheURL), let saved = try? JSONDecoder().decode(Saved.self, from: data),
-           saved.format == 2, Date().timeIntervalSince(saved.date) < 3 * 86_400 {
+           saved.format == 3, Date().timeIntervalSince(saved.date) < 3 * 86_400 {
             updates = saved.updates
             checkedAt = saved.date
         }
@@ -66,7 +75,7 @@ final class UpdatesModel {
                                 latest: update.version, source: .system, appPath: nil)
             }
 
-            if Homebrew.isInstalled {
+            if Homebrew.isInstalled && AppSettings.checks(.homebrew) {
                 if AppSettings.refreshHomebrew {
                     status = String(localized: "Refreshing Homebrew…")
                     _ = await Homebrew.update()
@@ -76,6 +85,16 @@ final class UpdatesModel {
                     let app = package.isCask ? byName[package.name.replacingOccurrences(of: "-", with: " ")] : nil
                     return AvailableUpdate(id: package.id, name: app?.name ?? package.name, installed: Self.clean(package.installed), latest: Self.clean(package.latest),
                                            source: package.isCask ? .cask : .formula, appPath: app?.path, package: package)
+                }
+            }
+
+            let others = PackageManager.installed.filter { $0 != .homebrew && AppSettings.checks($0) }
+            if !others.isEmpty {
+                status = String(localized: "Checking \(ListFormatter.localizedString(byJoining: others.map(\.name)))…")
+                let results = await others.concurrentMap(width: 4) { await PackageUpdates.outdated($0) }
+                found += results.flatMap { $0 }.map { update in
+                    AvailableUpdate(id: "\(update.manager.rawValue):\(update.name)", name: update.name, installed: update.installed,
+                                    latest: update.latest, source: .package(update.manager), appPath: nil, packageUpdate: update)
                 }
             }
 
@@ -134,6 +153,9 @@ final class UpdatesModel {
             }
         case .sparkle:
             if let path = update.appPath { NSWorkspace.shared.open(URL(fileURLWithPath: path)) }
+        case .package:
+            guard let package = update.packageUpdate else { return }
+            run(update) { await PackageUpdates.upgrade(package) }
         }
     }
 
@@ -153,6 +175,7 @@ final class UpdatesModel {
 }
 
 struct UpdatesView: View {
+    @State private var pendingUpdate: AvailableUpdate?
     @Bindable var model: UpdatesModel
 
     var body: some View {
@@ -161,7 +184,7 @@ struct UpdatesView: View {
                 ScanningView(message: model.status)
             } else if model.checkedAt == nil {
                 ScanPrompt(symbol: SidebarItem.updates.symbol, title: SidebarItem.updates.title,
-                           message: String(localized: "Checks Homebrew, the App Store and the update feeds of your apps."),
+                           message: PackageCopy.updatesPrompt,
                            accessNote: String(localized: "Asks Apple's public catalog and the update feed each app declares. Nothing about you is sent.")) { model.check() }
             } else if model.updates.isEmpty {
                 ContentUnavailableView {
@@ -194,6 +217,9 @@ struct UpdatesView: View {
             section(String(localized: "Homebrew"),
                     footer: String(localized: "Update runs brew upgrade for that package only. Apps installed with Homebrew quit while they update."),
                     model.updates.filter { $0.source == .formula || $0.source == .cask })
+            ForEach(PackageManager.allCases.filter { $0 != .homebrew }, id: \.self) { manager in
+                section(manager.name, footer: Self.footer(for: manager), model.updates.filter { $0.source == .package(manager) })
+            }
             section(String(localized: "App Store"),
                     footer: MacAppStore.mas == nil
                         ? String(localized: "Open in App Store shows the app's page, where you can update it.")
@@ -204,6 +230,32 @@ struct UpdatesView: View {
                     model.updates.filter { $0.source == .sparkle })
         }
         .formStyle(.grouped)
+        .confirmationDialog(String(localized: "Update \(pendingUpdate?.name ?? "")?"), isPresented: Binding(get: { pendingUpdate != nil }, set: { if !$0 { pendingUpdate = nil } })) {
+            Button("Update") { if let update = pendingUpdate { model.install(update) } }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(pendingUpdate.map(Self.confirmationMessage) ?? "")
+        }
+    }
+
+    static func confirmationMessage(_ update: AvailableUpdate) -> String {
+        switch update.source {
+        case .package(.macports): String(localized: "MacPorts installs for all users, so macOS asks for your password.")
+        case .package(let manager): String(localized: "Runs \(manager.name) to install version \(update.latest).")
+        default: String(localized: "If the app is open, it quits during the update. Save your work in it first.")
+        }
+    }
+
+    static func footer(for manager: PackageManager) -> String {
+        switch manager {
+        case .macports: String(localized: "Update runs port upgrade for that port. macOS asks for your password because MacPorts installs for all users.")
+        case .nix: String(localized: "Update runs nix-env -u for that package in your profile.")
+        case .npm: String(localized: "Packages installed with npm install -g. Update installs the latest version.")
+        case .pnpm: String(localized: "Packages installed with pnpm add -g. Update installs the latest version.")
+        case .pipx: String(localized: "Python tools installed with pipx. Versions come from PyPI. Update runs pipx upgrade.")
+        case .cargo: String(localized: "Rust tools installed with cargo install. Versions come from crates.io. Update builds the new version, which can take a few minutes.")
+        case .homebrew: ""
+        }
     }
 
     @ViewBuilder
@@ -212,7 +264,7 @@ struct UpdatesView: View {
             Section {
                 ForEach(items) { update in
                     UpdateRow(update: update, isRunning: model.running.contains(update.id), error: model.errors[update.id]) {
-                        model.install(update)
+                        if update.runsCommand { pendingUpdate = update } else { model.install(update) }
                     }
                 }
             } header: {
@@ -244,6 +296,7 @@ struct UpdateRow: View {
         case .system: String(localized: "Opens Software Update in System Settings.")
         case .sparkle: String(localized: "This app updates itself. Open it and use its Check for Updates command.")
         case .appStore: String(localized: "Updates from the App Store.")
+        case .package(let manager): String(localized: "Updates this package with \(manager.name).")
         default: String(localized: "Runs brew upgrade for this package.")
         }
     }

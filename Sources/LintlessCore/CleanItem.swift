@@ -6,6 +6,10 @@ public struct CleanItem: Identifiable, Hashable, Sendable, Codable {
         case brewCleanup
         case brewUninstall(formula: String)
         case simulator(udid: String)
+        case macportsReclaim
+        case nixGarbage
+
+        public var isBatch: Bool { self == .brewCleanup || self == .macportsReclaim || self == .nixGarbage }
     }
 
     public var id: String { path }
@@ -55,7 +59,7 @@ public struct CleanGroup: Identifiable, Sendable, Codable {
 public enum CleanKind: String, CaseIterable, Sendable, Codable {
     case userCaches, logs, crashReports, mailDownloads, oldDownloads, savedStates
     case inactiveProjects, packageCaches, xcodeDerivedData, xcodeDeviceSupport, xcodeArchives, simulators
-    case homebrewCleanup, homebrewOrphans
+    case homebrewCleanup, homebrewOrphans, macportsCleanup, nixGarbage
     case largeFiles, duplicates, appLeftovers
 }
 
@@ -111,7 +115,18 @@ public enum Remover {
                 report.failures.append(("brew cleanup", result.error.trimmingCharacters(in: .whitespacesAndNewlines)))
             }
         }
-        for item in items where item.removal != .brewCleanup {
+        for (removal, run) in [(CleanItem.Removal.macportsReclaim, MacPorts.reclaim), (.nixGarbage, Nix.collectGarbage)] {
+            let batch = items.filter { $0.removal == removal }
+            guard !batch.isEmpty else { continue }
+            let result = await run()
+            if result.succeeded {
+                report.freed += batch.reduce(0) { $0 + $1.size }
+                report.removed += batch.map(\.path)
+            } else {
+                report.failures.append((batch[0].name, result.error.trimmingCharacters(in: .whitespacesAndNewlines)))
+            }
+        }
+        for item in items where !item.removal.isBatch {
             switch item.removal {
             case .trash:
                 if case .refused(let reason) = SafetyGuard.check(item.path) {
@@ -129,7 +144,7 @@ public enum Remover {
                         report.failures.append((item.path, error.localizedDescription))
                     }
                 }
-            case .brewCleanup:
+            case .brewCleanup, .macportsReclaim, .nixGarbage:
                 break
             case .brewUninstall:
                 formulas.append(item)

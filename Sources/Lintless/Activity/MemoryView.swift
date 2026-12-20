@@ -120,6 +120,7 @@ enum Uptime {
 struct MemoryView: View {
     @Bindable var model: MemoryModel
     @AppStorage("memoryShowsShare") private var showsShare = false
+    @State private var pendingQuit: MemoryRow?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -217,10 +218,16 @@ struct MemoryView: View {
             .width(min: 70, ideal: 80)
             TableColumn("") { row in
                 if row.appPath != nil && model.period == .now {
-                    Button("Quit") { model.quit(row) }.controlSize(.small)
+                    Button("Quit…") { pendingQuit = row }.controlSize(.small)
                 }
             }
             .width(60)
+        }
+        .confirmationDialog(String(localized: "Quit \(pendingQuit?.name ?? "")?"), isPresented: Binding(get: { pendingQuit != nil }, set: { if !$0 { pendingQuit = nil } })) {
+            Button("Quit") { if let row = pendingQuit { model.quit(row) } }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The app is asked to quit normally, so it can offer to save your work first.")
         }
         .overlay {
             if rows.isEmpty {

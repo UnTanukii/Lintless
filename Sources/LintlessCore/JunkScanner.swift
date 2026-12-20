@@ -124,6 +124,8 @@ public enum JunkScanner {
         async let archives = children(of: "\(xcode)/Archives", options: options) { _ in false }
         async let simulators = unavailableSimulators()
         async let brew = homebrewItems()
+        async let ports = macportsItems()
+        async let nix = nixItems()
 
         return [
             CleanGroup(kind: .inactiveProjects, items: await projects),
@@ -134,6 +136,8 @@ public enum JunkScanner {
             CleanGroup(kind: .xcodeArchives, items: await archives),
             CleanGroup(kind: .homebrewCleanup, items: (await brew).cleanup),
             CleanGroup(kind: .homebrewOrphans, items: (await brew).orphans),
+            CleanGroup(kind: .macportsCleanup, items: await ports),
+            CleanGroup(kind: .nixGarbage, items: await nix),
         ].filter { !$0.items.isEmpty }
     }
 
@@ -250,6 +254,32 @@ public enum JunkScanner {
             return String(localized: "Install log.")
         }
         return String(localized: "Installer already used. Homebrew downloads it again if you reinstall.")
+    }
+
+    static func macportsItems() async -> [CleanItem] {
+        guard PackageManager.macports.isInstalled else { return [] }
+        var items = await MacPorts.inactive().map { port in
+            CleanItem(path: "macports://\(port.name)@\(port.version)", name: "\(port.name) \(port.version)",
+                      size: MacPorts.archiveSize(name: port.name, version: port.version), removal: .macportsReclaim,
+                      recommended: true, note: String(localized: "Inactive version. A newer one is installed and active."))
+        }
+        let distfiles = FileScanner.allocatedSize(ofPath: MacPorts.distfiles)
+        if distfiles > 0 {
+            items.append(CleanItem(path: MacPorts.distfiles, name: String(localized: "Source downloads"), size: distfiles, removal: .macportsReclaim,
+                                   recommended: true, note: String(localized: "Archives MacPorts downloaded to build ports. Fetched again if a port needs them.")))
+        }
+        return items
+    }
+
+    static func nixItems() async -> [CleanItem] {
+        guard PackageManager.nix.isInstalled else { return [] }
+        async let generations = Nix.oldGenerations()
+        let dead = await Nix.deadPaths()
+        let size = await dead.concurrentMap(width: 8) { FileScanner.allocatedSize(ofPath: $0) }.reduce(0, +)
+        let old = await generations
+        guard size > 0 || old > 0 else { return [] }
+        return [CleanItem(path: "nix://garbage", name: String(localized: "Unused store paths"), size: size, removal: .nixGarbage, recommended: true,
+                          note: String(localized: "\(dead.count) store paths and \(old) old profile versions. Runs nix-collect-garbage -d, so you can no longer roll back to those versions."))]
     }
 
     static func homebrewItems() async -> (cleanup: [CleanItem], orphans: [CleanItem]) {

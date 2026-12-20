@@ -52,7 +52,7 @@ struct CleanModuleView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(model.selectionHasPermanentRemoval
-                 ? String(localized: "Files go to the Trash. Homebrew and simulator items are removed by their own tools and can't be restored from the Trash.")
+                 ? String(localized: "Files go to the Trash. Old package versions and simulators are removed by their own tools and can't be restored from the Trash.")
                  : String(localized: "You can put them back from the Trash until you empty it."))
         }
     }
