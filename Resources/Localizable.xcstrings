@@ -804,6 +804,16 @@
         }
       }
     },
+    "A map of your folders by size, to find what fills the disk.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une carte de vos dossiers par taille, pour trouver ce qui remplit le disque."
+          }
+        }
+      }
+    },
     "A notification when caches and build folders grow past the size set in Settings.": {
       "localizations": {
         "fr": {
@@ -922,6 +932,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conseils pour ce Mac"
+          }
+        }
+      }
+    },
+    "Advice in every section": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des conseils dans chaque section"
           }
         }
       }
@@ -1424,6 +1444,16 @@
         }
       }
     },
+    "Battery health, the apps that use the most energy, memory and data, and anything that looks suspicious.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’état de la batterie, les apps qui consomment le plus d’énergie, de mémoire et de données, et tout ce qui semble suspect."
+          }
+        }
+      }
+    },
     "Battery Settings…": {
       "localizations": {
         "fr": {
@@ -1530,6 +1560,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les caches et journaux se reforment à l’usage. Un nettoyage par mois suffit. Quittez d’abord les grosses apps comme les navigateurs, elles reconstruisent leur cache plus vite une fois fermées."
+          }
+        }
+      }
+    },
+    "Caches, build folders, large files and duplicates. Pick what goes, then Move to Trash.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches, dossiers de build, gros fichiers et doublons. Choisissez ce qui part, puis Placer dans la Corbeille."
           }
         }
       }
@@ -1893,6 +1933,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cliquez sur un bloc pour l’ouvrir"
+          }
+        }
+      }
+    },
+    "Click the lightbulb at the top left of a section for tips on using it well. It lights up when there is a tip you haven't read. Recommendations in the Overview point to what matters most right now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur l’ampoule en haut à gauche d’une section pour des conseils sur son usage. Elle s’allume quand un conseil n’a pas encore été lu. Les recommandations de la vue d’ensemble montrent ce qui compte le plus en ce moment."
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
           }
         }
       }
@@ -2276,6 +2336,16 @@
         }
       }
     },
+    "Every app with its size, origin and use, updates, and what starts with your Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque app avec sa taille, son origine et son usage, les mises à jour et ce qui démarre avec votre Mac."
+          }
+        }
+      }
+    },
     "Every cleanup shows what it will remove and waits for your click.": {
       "localizations": {
         "fr": {
@@ -2552,6 +2622,16 @@
         }
       }
     },
+    "Got It": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compris"
+          }
+        }
+      }
+    },
     "Have the battery checked": {
       "localizations": {
         "fr": {
@@ -2613,6 +2693,7 @@
       }
     },
     "Hide This Tip": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -2698,6 +2779,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heure"
+          }
+        }
+      }
+    },
+    "How Lintless Works": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment fonctionne Lintless"
           }
         }
       }
@@ -3677,6 +3768,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carte de %@ par taille"
+          }
+        }
+      }
+    },
+    "Mark All Tips as New": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer tous les conseils comme nouveaux"
           }
         }
       }
@@ -5359,6 +5460,16 @@
         }
       }
     },
+    "Scan My Mac reads your disk, apps and activity, then lists what can be improved. Each section in the sidebar goes deeper. Look for this lightbulb at the top of every section for advice on using it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser mon Mac lit votre disque, vos apps et votre activité, puis liste ce qui peut être amélioré. Chaque section de la barre latérale va plus loin. Cherchez cette ampoule en haut de chaque section pour des conseils."
+          }
+        }
+      }
+    },
     "Scanned %@": {
       "localizations": {
         "fr": {
@@ -5588,6 +5699,7 @@
       }
     },
     "Show Tips Again": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -5763,6 +5875,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indexation Spotlight"
+          }
+        }
+      }
+    },
+    "Start here": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencez ici"
           }
         }
       }
@@ -6052,6 +6174,16 @@
         }
       }
     },
+    "The sidebar groups everything in four places. Start with the Overview: it sums up your Mac and lists what deserves a look.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La barre latérale regroupe tout en quatre endroits. Commencez par la vue d’ensemble : elle résume votre Mac et liste ce qui mérite un coup d’œil."
+          }
+        }
+      }
+    },
     "The Trash comes first": {
       "localizations": {
         "fr": {
@@ -6172,12 +6304,33 @@
         }
       }
     },
+    "Tip": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conseil"
+          }
+        }
+      }
+    },
     "Tips Are Back": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Conseils réaffichés"
+          }
+        }
+      }
+    },
+    "Tips Marked as New": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conseils marqués comme nouveaux"
           }
         }
       }

@@ -16,53 +16,11 @@ enum Hints {
     }
 }
 
-struct HintBanner: View {
-    private func dismiss() {
-        Hints.dismiss(id)
-        withAnimation(.easeOut(duration: 0.2)) { hidden = true }
-    }
-
+struct HintBanner {
     let id: String
     let title: String
     let message: String
     var symbol = "lightbulb"
-    @State private var hidden = false
-
-    var body: some View {
-        if !hidden && !Hints.dismissed.contains(id) {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: symbol)
-                    .font(.title3)
-                    .foregroundStyle(Color.accentColor)
-                    .frame(width: 24)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.callout.weight(.semibold))
-                    Text(message)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 8)
-                Image(systemName: "xmark")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 22, height: 22)
-                    .contentShape(Rectangle())
-                    .onTapGesture { dismiss() }
-                    .accessibilityElement()
-                    .accessibilityLabel(Text("Hide This Tip"))
-                    .accessibilityAddTraits(.isButton)
-                    .accessibilityAction { dismiss() }
-            }
-            .padding(12)
-            .background {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(Color.accentColor.opacity(0.08))
-                    .strokeBorder(Color.accentColor.opacity(0.2), lineWidth: 1)
-            }
-            .transition(.opacity)
-        }
-    }
 }
 
 enum ModuleHint {
@@ -108,17 +66,60 @@ enum ModuleHint {
             HintBanner(id: "memory", title: String(localized: "Free memory is wasted memory"),
                        message: String(localized: "macOS fills RAM on purpose to keep apps fast. Worry only when the gauge turns orange or swap keeps growing. Then quit the apps at the top of the list or restart."), symbol: "memorychip")
         case .overview:
-            nil
+            HintBanner(id: "overview", title: String(localized: "Start here"),
+                       message: String(localized: "Scan My Mac reads your disk, apps and activity, then lists what can be improved. Each section in the sidebar goes deeper. Look for this lightbulb at the top of every section for advice on using it."))
         }
     }
 }
 
-struct ModuleHintBar: View {
+struct TipButton: View {
     let item: SidebarItem
+    @Bindable var model: AppModel
 
     var body: some View {
-        if let hint = ModuleHint.view(for: item) {
-            hint.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 4)
+        if let tip = ModuleHint.view(for: item) {
+            let isNew = !model.seenTips.contains(tip.id)
+            Button {
+                model.showingTip.toggle()
+            } label: {
+                Label("Tip", systemImage: isNew ? "lightbulb.max.fill" : "lightbulb")
+            }
+            .foregroundStyle(isNew ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+            .help(tip.title)
+            .popover(isPresented: $model.showingTip, arrowEdge: .bottom) {
+                TipCard(tip: tip) { model.showingTip = false }
+                    .onDisappear {
+                        Hints.dismiss(tip.id)
+                        model.seenTips = Hints.dismissed
+                    }
+            }
         }
+    }
+}
+
+struct TipCard: View {
+    let tip: HintBanner
+    let close: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Image(systemName: tip.symbol)
+                    .font(.title3)
+                    .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
+                Text(tip.title).font(.headline)
+            }
+            Text(tip.message)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Spacer()
+                Button("Got It", action: close)
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(16)
+        .frame(width: 320)
     }
 }

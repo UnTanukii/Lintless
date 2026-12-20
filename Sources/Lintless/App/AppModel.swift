@@ -77,6 +77,8 @@ final class AppModel {
 
     var section: SidebarItem? = .overview
     var showingSetup = false
+    var showingTip = false
+    var seenTips = Hints.dismissed
     var lintlessUpdate: LintlessRelease?
     var showingUpdateAlert = false
 

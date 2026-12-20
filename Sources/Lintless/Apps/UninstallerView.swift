@@ -196,7 +196,7 @@ struct UninstallerView: View {
                 }
                 if let row = model.apps.first(where: { $0.id == model.selectedID }) {
                     Divider()
-                    AppDetail(row: row, update: update(for: row), model: model.detail) { confirming = true }
+                    AppDetail(row: row, update: update(for: row), model: model.detail, remove: { confirming = true }, close: { model.select(nil) })
                         .frame(width: 360)
                         .transition(.move(edge: .trailing))
                 }
@@ -285,6 +285,7 @@ struct AppDetail: View {
     let update: AvailableUpdate?
     @Bindable var model: CleanModel
     let remove: () -> Void
+    let close: () -> Void
 
     private var app: InstalledApp { row.app }
 
@@ -297,6 +298,13 @@ struct AppDetail: View {
                     Text(app.bundleID).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
                 }
                 Spacer()
+                Button("Close", systemImage: "xmark.circle.fill", action: close)
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.plain)
+                    .font(.title2)
+                    .foregroundStyle(.secondary)
+                    .keyboardShortcut(.cancelAction)
+                    .help("Close")
             }
             .padding(16)
 
@@ -316,7 +324,7 @@ struct AppDetail: View {
                         }
                     }
                     LabeledContent("Origin") { Text(row.source.detail).foregroundStyle(.secondary).multilineTextAlignment(.trailing) }
-                    LabeledContent("Signed by") { Text(signedBy).foregroundStyle(.secondary).multilineTextAlignment(.trailing) }
+                    LabeledContent("Signed by") { Text(signedBy).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle) }
                     LabeledContent("Location") {
                         Button(Format.path((app.path as NSString).deletingLastPathComponent)) {
                             NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: app.path)])

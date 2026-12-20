@@ -35,7 +35,7 @@ struct SetupView: View {
     @State private var scans: Set<SidebarItem> = [.junk, .developer, .updates, .security]
     @State private var fullDiskAccess = Permissions.hasFullDiskAccess
 
-    private let stepCount = 5
+    private let stepCount = 6
 
     var body: some View {
         VStack(spacing: 0) {
@@ -43,9 +43,10 @@ struct SetupView: View {
                 Group {
                     switch step {
                     case 0: welcome
-                    case 1: sections
-                    case 2: habits
-                    case 3: permissions
+                    case 1: guide
+                    case 2: sections
+                    case 3: habits
+                    case 4: permissions
                     default: firstScan
                     }
                 }
@@ -91,6 +92,40 @@ struct SetupView: View {
                 Text("Version \(AppSettings.appVersion)").foregroundStyle(.secondary)
             }
             .font(.callout)
+        }
+    }
+
+    private var guide: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text("How Lintless Works").font(.title.weight(.semibold))
+            Text("The sidebar groups everything in four places. Start with the Overview: it sums up your Mac and lists what deserves a look.")
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 14) {
+                Promise(symbol: "trash", title: SidebarItem.Group.clean.title,
+                        detail: String(localized: "Caches, build folders, large files and duplicates. Pick what goes, then Move to Trash."))
+                Promise(symbol: "square.grid.2x2", title: SidebarItem.Group.apps.title,
+                        detail: String(localized: "Every app with its size, origin and use, updates, and what starts with your Mac."))
+                Promise(symbol: "waveform.path.ecg", title: SidebarItem.Group.activity.title,
+                        detail: String(localized: "Battery health, the apps that use the most energy, memory and data, and anything that looks suspicious."))
+                Promise(symbol: "internaldrive", title: SidebarItem.Group.storage.title,
+                        detail: String(localized: "A map of your folders by size, to find what fills the disk."))
+            }
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "lightbulb.max.fill")
+                    .font(.title2)
+                    .foregroundStyle(.tint)
+                    .frame(width: 28)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Advice in every section").font(.headline)
+                    Text("Click the lightbulb at the top left of a section for tips on using it well. It lights up when there is a tip you haven't read. Recommendations in the Overview point to what matters most right now.")
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(14)
+            .background(.tint.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
     }
 

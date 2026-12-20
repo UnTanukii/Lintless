@@ -103,8 +103,9 @@ private struct GeneralSettings: View {
                     model.showingSetup = true
                     NSApp.activate()
                 }
-                Button(tipsReset ? String(localized: "Tips Are Back") : String(localized: "Show Tips Again")) {
+                Button(tipsReset ? String(localized: "Tips Marked as New") : String(localized: "Mark All Tips as New")) {
                     Hints.resetAll()
+                    model.seenTips = []
                     tipsReset = true
                 }
                 .disabled(tipsReset)

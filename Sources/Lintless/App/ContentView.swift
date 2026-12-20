@@ -31,10 +31,13 @@ struct ContentView: View {
             }
             .navigationSplitViewColumnWidth(min: 200, ideal: 220, max: 280)
         } detail: {
-            VStack(spacing: 0) {
-                ModuleHintBar(item: model.section ?? .overview)
-                detail.frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
+            detail
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .toolbar {
+                    ToolbarItem(placement: .navigation) {
+                        TipButton(item: model.section ?? .overview, model: model)
+                    }
+                }
         }
         .onChange(of: model.showingSetup) { _, show in
             guard show else { return }
@@ -66,6 +69,7 @@ struct ContentView: View {
         .onChange(of: selection) { _, new in
             if let new, new != model.section { model.section = new }
         }
+        .onChange(of: model.section) { model.showingTip = false }
         .onChange(of: model.section) { _, new in
             if new != selection { selection = new }
         }
