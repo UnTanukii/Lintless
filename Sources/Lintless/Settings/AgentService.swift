@@ -21,13 +21,20 @@ enum AgentService {
         return "\(Bundle.main.bundlePath)@\(Int(modified))"
     }
 
+    private static var historyIsStale: Bool {
+        guard UserDefaults.standard.bool(forKey: SharedSettings.historyEnabled),
+              let modified = try? FileManager.default.attributesOfItem(atPath: UsageHistory.fileURL.path)[.modificationDate] as? Date
+        else { return false }
+        return Date().timeIntervalSince(modified) > 20 * 60
+    }
+
     static func syncRegistration() {
         let store = UserDefaults.standard
         let appPath = buildIdentity
         Task {
             do {
                 if isNeeded {
-                    let moved = store.string(forKey: registeredPathKey) != appPath
+                    let moved = store.string(forKey: registeredPathKey) != appPath || historyIsStale
                     if moved, service.status != .notRegistered { try? await service.unregister() }
                     if moved || service.status != .enabled {
                         try service.register()
