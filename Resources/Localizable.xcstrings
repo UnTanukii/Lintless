@@ -916,6 +916,26 @@
         }
       }
     },
+    "Accessibility": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibilité"
+          }
+        }
+      }
+    },
+    "Account security checks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifications de sécurité du compte"
+          }
+        }
+      }
+    },
     "Activity": {
       "localizations": {
         "fr": {
@@ -1066,6 +1086,16 @@
         }
       }
     },
+    "App database": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base de données des apps"
+          }
+        }
+      }
+    },
     "App size": {
       "localizations": {
         "fr": {
@@ -1112,6 +1142,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple"
+          }
+        }
+      }
+    },
+    "Apple Account": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte Apple"
+          }
+        }
+      }
+    },
+    "Apple ads": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publicités Apple"
           }
         }
       }
@@ -1596,6 +1646,16 @@
         }
       }
     },
+    "Calendar and contacts sync": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchro calendriers et contacts"
+          }
+        }
+      }
+    },
     "Can Be Removed": {
       "localizations": {
         "fr": {
@@ -2036,12 +2096,32 @@
         }
       }
     },
+    "Connected devices": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareils connectés"
+          }
+        }
+      }
+    },
     "Continue": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Continuer"
+          }
+        }
+      }
+    },
+    "Control Center": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centre de contrôle"
           }
         }
       }
@@ -2432,6 +2512,16 @@
         }
       }
     },
+    "Find My": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localiser"
+          }
+        }
+      }
+    },
     "Finds caches, logs, crash reports and old downloads in your user folder. Everything you remove goes to the Trash.": {
       "localizations": {
         "fr": {
@@ -2482,12 +2572,32 @@
         }
       }
     },
+    "Focus status sharing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partage du statut de concentration"
+          }
+        }
+      }
+    },
     "Folders and Disks to Skip": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Dossiers et disques à ignorer"
+          }
+        }
+      }
+    },
+    "Fonts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polices"
           }
         }
       }
@@ -2758,6 +2868,16 @@
         }
       }
     },
+    "Home": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maison"
+          }
+        }
+      }
+    },
     "Homebrew": {
       "localizations": {
         "fr": {
@@ -2794,6 +2914,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je lui fais confiance"
+          }
+        }
+      }
+    },
+    "iCloud Photos": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos iCloud"
           }
         }
       }
@@ -3578,6 +3708,16 @@
         }
       }
     },
+    "Login window": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fenêtre de connexion"
+          }
+        }
+      }
+    },
     "Logs": {
       "localizations": {
         "fr": {
@@ -3930,6 +4070,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mémoire utilisée %lld %%"
+          }
+        }
+      }
+    },
+    "Messages": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages"
           }
         }
       }
@@ -4574,6 +4724,16 @@
         }
       }
     },
+    "On-device machine learning": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apprentissage automatique sur l’appareil"
+          }
+        }
+      }
+    },
     "Once a day, Lintless reads the version number on GitHub. When the code there is newer, it offers to open the repository so you can build the new version.": {
       "localizations": {
         "fr": {
@@ -4650,6 +4810,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir"
+          }
+        }
+      }
+    },
+    "Open and Save dialogs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fenêtres Ouvrir et Enregistrer"
           }
         }
       }
@@ -4920,6 +5090,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autorisations"
+          }
+        }
+      }
+    },
+    "Phone and FaceTime calls": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appels téléphone et FaceTime"
           }
         }
       }
@@ -5426,6 +5606,16 @@
         }
       }
     },
+    "Safari sync": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchro Safari"
+          }
+        }
+      }
+    },
     "Safe to clean regularly": {
       "localizations": {
         "fr": {
@@ -5522,6 +5712,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Analyse en cours…"
+          }
+        }
+      }
+    },
+    "Screen Time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps d’écran"
           }
         }
       }
@@ -5812,6 +6012,16 @@
         }
       }
     },
+    "Significant Locations": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lieux importants"
+          }
+        }
+      }
+    },
     "Signs of miners and programs hiding as macOS.": {
       "localizations": {
         "fr": {
@@ -5838,6 +6048,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Siri"
+          }
+        }
+      }
+    },
+    "Siri Suggestions": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions de Siri"
           }
         }
       }
@@ -5912,12 +6132,32 @@
         }
       }
     },
+    "Spelling": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orthographe"
+          }
+        }
+      }
+    },
     "Spotlight indexing": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Indexation Spotlight"
+          }
+        }
+      }
+    },
+    "Stage Manager and windows": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage Manager et fenêtres"
           }
         }
       }
@@ -5974,6 +6214,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stockage"
+          }
+        }
+      }
+    },
+    "Storage cleanup": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettoyage du stockage"
           }
         }
       }
@@ -6088,6 +6338,16 @@
         }
       }
     },
+    "System Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages Système"
+          }
+        }
+      }
+    },
     "System updates install from System Settings › General › Software Update. Save your work first, a macOS update restarts the Mac.": {
       "localizations": {
         "fr": {
@@ -6114,6 +6374,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Température"
+          }
+        }
+      }
+    },
+    "Text cursor": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curseur de texte"
           }
         }
       }
@@ -6910,6 +7180,16 @@
         }
       }
     },
+    "Wallpaper": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fond d’écran"
+          }
+        }
+      }
+    },
     "Warning signs, not a verdict": {
       "localizations": {
         "fr": {
@@ -6926,6 +7206,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Observation des processus actifs et des éléments d’ouverture…"
+          }
+        }
+      }
+    },
+    "Weather": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Météo"
           }
         }
       }
@@ -7016,6 +7306,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi-Fi"
+          }
+        }
+      }
+    },
+    "Widgets": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets"
           }
         }
       }
