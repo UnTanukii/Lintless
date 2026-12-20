@@ -533,7 +533,7 @@ enum ProcessNames {
         case "mlhostd": String(localized: "On-device machine learning")
         case "WiFiAgent": String(localized: "Wi-Fi")
         case "imagent": String(localized: "Messages")
-        case "appstoreagent": String(localized: "App Store")
+        case "appstoreagent", "SetStoreUpdateService": String(localized: "App Store")
         case "duetexpertd", "suggestd": String(localized: "Siri Suggestions")
         case "corespeechd": String(localized: "Siri")
         case "com.apple.appkit.xpc.openAndSavePanelService": String(localized: "Open and Save dialogs")

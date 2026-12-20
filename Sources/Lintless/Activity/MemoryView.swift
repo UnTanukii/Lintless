@@ -83,7 +83,7 @@ final class MemoryModel {
     }
 
     func quit(_ row: MemoryRow) {
-        guard let path = row.appPath else { return }
+        guard let path = row.appPath, !path.hasPrefix("/System/") else { return }
         for app in NSWorkspace.shared.runningApplications where app.bundleURL?.path == path { app.terminate() }
     }
 }
@@ -217,7 +217,7 @@ struct MemoryView: View {
             }
             .width(min: 70, ideal: 80)
             TableColumn("") { row in
-                if row.appPath != nil && model.period == .now {
+                if let path = row.appPath, !path.hasPrefix("/System/"), model.period == .now {
                     Button("Quit") { pendingQuit = row }.controlSize(.small)
                 }
             }
