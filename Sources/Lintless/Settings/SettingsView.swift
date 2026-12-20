@@ -160,7 +160,7 @@ private struct CleaningSettings: View {
     }
 }
 
-private struct PathListSection: View {
+struct PathListSection: View {
     let title: String
     let footer: String
     @Binding var paths: [String]

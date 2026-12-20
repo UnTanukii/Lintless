@@ -24,6 +24,7 @@ struct Insight: Identifiable {
     let detail: String
     var target: SidebarItem?
     var isWarning = false
+    var openTrash = false
 }
 
 struct OverviewView: View {
@@ -32,6 +33,8 @@ struct OverviewView: View {
     @State private var battery: BatteryStatus?
     @State private var usage: [UsageRow] = []
     @State private var trashSize: Int64 = 0
+    @State private var trashCount = 0
+    @State private var trashReadable = true
     @State private var cleaned = CleanHistory.Summary()
 
     private var cleanModules: [(SidebarItem, CleanModel)] {
@@ -220,9 +223,16 @@ struct OverviewView: View {
                 return UsageRow(id: key, name: identity?.name ?? (key as NSString).lastPathComponent, appPath: identity?.appPath, counters: counters)
             }
         }.value
-        let trash = await Task.detached(priority: .utility) { FileScanner.allocatedSize(ofPath: FileScanner.home + "/.Trash") }.value
+        let trash = await Task.detached(priority: .utility) { () -> (Int64, Int, Bool) in
+            let path = FileScanner.home + "/.Trash"
+            guard let names = try? FileManager.default.contentsOfDirectory(atPath: path) else { return (0, 0, false) }
+            let count = names.filter { $0 != ".DS_Store" && $0 != ".localized" }.count
+            return (FileScanner.allocatedSize(ofPath: path), count, true)
+        }.value
         usage = rows
-        trashSize = trash
+        trashSize = trash.0
+        trashCount = trash.1
+        trashReadable = trash.2
         battery = await batteryStatus
     }
 
@@ -298,9 +308,16 @@ struct OverviewView: View {
             insights.insert(Insight(id: "security", symbol: "exclamationmark.shield", title: String(localized: "\(model.security.highCount) suspicious items found"),
                                     detail: String(localized: "Something matches the signs of a miner or a program pretending to be macOS. Review it now."), target: .security, isWarning: true), at: 0)
         }
-        if trashSize > 1_000_000_000 {
-            insights.append(Insight(id: "trash", symbol: "trash.circle", title: String(localized: "The Trash holds \(Format.bytes(trashSize))"),
-                                    detail: String(localized: "That space comes back only once you empty it in Finder. Check it first, Lintless never empties it for you.")))
+        if trashCount > 0 {
+            insights.append(Insight(id: "trash", symbol: "trash.circle",
+                                    title: String(localized: "The Trash holds \(trashCount) items, \(Format.bytes(trashSize))"),
+                                    detail: String(localized: "That space comes back only once you empty it in Finder. Check it first, Lintless never empties it for you."),
+                                    openTrash: true))
+        } else if !trashReadable, cleaned.freed > 0 {
+            insights.append(Insight(id: "trash", symbol: "trash.circle",
+                                    title: String(localized: "Empty the Trash to get \(Format.bytes(cleaned.freed)) back"),
+                                    detail: String(localized: "What Lintless removed waits in the Trash until you empty it in Finder. Without Full Disk Access, Lintless can't see what the Trash holds now."),
+                                    openTrash: true))
         }
         if !UserDefaults.standard.bool(forKey: SharedSettings.historyEnabled), model.isEnabled(.energy) {
             insights.append(Insight(id: "history", symbol: "clock.arrow.circlepath", title: String(localized: "Energy history is off"),
@@ -356,6 +373,10 @@ struct InsightRow: View {
             if let target = insight.target {
                 Button("Review") { model.section = target }
                     .accessibilityLabel(Text("Review \(insight.title)"))
+            } else if insight.openTrash {
+                Button("Open Trash") {
+                    NSWorkspace.shared.open(URL(fileURLWithPath: FileScanner.home + "/.Trash"))
+                }
             }
         }
         .padding(.vertical, 4)

@@ -82,7 +82,7 @@ struct TipButton: View {
             Button {
                 model.showingTip.toggle()
             } label: {
-                Label("Tip", systemImage: isNew ? "lightbulb.max.fill" : "lightbulb")
+                Label("Tip", systemImage: isNew ? "lightbulb.fill" : "lightbulb")
             }
             .foregroundStyle(isNew ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             .help(tip.title)

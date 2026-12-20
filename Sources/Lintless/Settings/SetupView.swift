@@ -35,7 +35,8 @@ struct SetupView: View {
     @State private var scans: Set<SidebarItem> = [.junk, .developer, .updates, .security]
     @State private var fullDiskAccess = Permissions.hasFullDiskAccess
 
-    private let stepCount = 6
+    private let stepCount = 7
+    @State private var excluded = AppSettings.excludedPaths
 
     var body: some View {
         VStack(spacing: 0) {
@@ -46,7 +47,8 @@ struct SetupView: View {
                     case 1: guide
                     case 2: sections
                     case 3: habits
-                    case 4: permissions
+                    case 4: exclusions
+                    case 5: permissions
                     default: firstScan
                     }
                 }
@@ -112,7 +114,7 @@ struct SetupView: View {
                         detail: String(localized: "A map of your folders by size, to find what fills the disk."))
             }
             HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "lightbulb.max.fill")
+                Image(systemName: "lightbulb.fill")
                     .font(.title2)
                     .foregroundStyle(.tint)
                     .frame(width: 28)
@@ -126,6 +128,53 @@ struct SetupView: View {
             }
             .padding(14)
             .background(.tint.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+    }
+
+    private var volumes: [URL] {
+        let keys: [URLResourceKey] = [.volumeNameKey, .volumeIsRootFileSystemKey]
+        return (FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: keys, options: [.skipHiddenVolumes]) ?? [])
+            .filter { (try? $0.resourceValues(forKeys: [.volumeIsRootFileSystemKey]).volumeIsRootFileSystem) != true }
+    }
+
+    private var exclusions: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Folders and Disks to Skip").font(.title.weight(.semibold))
+            Text("Lintless looks in your home folder. Add anything it should never scan or suggest removing, like a folder of archives or a backup disk.")
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Form {
+                PathListSection(
+                    title: String(localized: "Never scan"),
+                    footer: String(localized: "Click + to add a folder, a file or a disk. You can change this later in Settings › Cleaning."),
+                    paths: $excluded, key: AppSettings.excludedPathsKey
+                )
+                if !volumes.isEmpty {
+                    Section {
+                        ForEach(volumes, id: \.path) { volume in
+                            Toggle(isOn: Binding(
+                                get: { excluded.contains(volume.path) },
+                                set: { skip in
+                                    if skip { if !excluded.contains(volume.path) { excluded.append(volume.path) } } else { excluded.removeAll { $0 == volume.path } }
+                                    UserDefaults.standard.set(excluded, forKey: AppSettings.excludedPathsKey)
+                                }
+                            )) {
+                                Label {
+                                    Text((try? volume.resourceValues(forKeys: [.volumeNameKey]).volumeName) ?? volume.lastPathComponent)
+                                } icon: {
+                                    Image(nsImage: NSWorkspace.shared.icon(forFile: volume.path)).resizable().frame(width: 20, height: 20)
+                                }
+                            }
+                        }
+                    } header: {
+                        Text("Skip these disks")
+                    } footer: {
+                        Text("Other disks connected to this Mac. Turn one on to keep Lintless away from it, in the Disk Map too.").foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .formStyle(.grouped)
+            .frame(minHeight: 300)
         }
     }
 

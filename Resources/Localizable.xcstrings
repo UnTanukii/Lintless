@@ -1927,6 +1927,16 @@
         }
       }
     },
+    "Click + to add a folder, a file or a disk. You can change this later in Settings › Cleaning.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur + pour ajouter un dossier, un fichier ou un disque. Vous pourrez changer cela dans Réglages › Nettoyage."
+          }
+        }
+      }
+    },
     "Click a block to open it": {
       "localizations": {
         "fr": {
@@ -2263,6 +2273,16 @@
         }
       }
     },
+    "Empty the Trash to get %@ back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videz la Corbeille pour récupérer %@"
+          }
+        }
+      }
+    },
     "Enabled": {
       "extractionState": "stale",
       "localizations": {
@@ -2482,6 +2502,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Première analyse"
+          }
+        }
+      }
+    },
+    "Folders and Disks to Skip": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers et disques à ignorer"
           }
         }
       }
@@ -3443,6 +3473,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lintless est à jour"
+          }
+        }
+      }
+    },
+    "Lintless looks in your home folder. Add anything it should never scan or suggest removing, like a folder of archives or a backup disk.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lintless regarde dans votre dossier de départ. Ajoutez ce qu’il ne doit jamais analyser ni proposer de supprimer, comme un dossier d’archives ou un disque de sauvegarde."
           }
         }
       }
@@ -4790,6 +4830,16 @@
         }
       }
     },
+    "Open Trash": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la Corbeille"
+          }
+        }
+      }
+    },
     "Optimized Battery Charging": {
       "localizations": {
         "fr": {
@@ -4826,6 +4876,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autres"
+          }
+        }
+      }
+    },
+    "Other disks connected to this Mac. Turn one on to keep Lintless away from it, in the Disk Map too.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les autres disques connectés à ce Mac. Activez-en un pour que Lintless n’y touche pas, carte du disque comprise."
           }
         }
       }
@@ -5829,6 +5889,16 @@
         }
       }
     },
+    "Skip these disks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer ces disques"
+          }
+        }
+      }
+    },
     "Smaller items": {
       "localizations": {
         "fr": {
@@ -6195,11 +6265,28 @@
       }
     },
     "The Trash holds %@": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "La Corbeille contient %@"
+          }
+        }
+      }
+    },
+    "The Trash holds %lld items, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The Trash holds %1$lld items, %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Corbeille contient %1$lld éléments, %2$@"
           }
         }
       }
@@ -6833,6 +6920,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce qui vide la batterie"
+          }
+        }
+      }
+    },
+    "What Lintless removed waits in the Trash until you empty it in Finder. Without Full Disk Access, Lintless can't see what the Trash holds now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que Lintless a supprimé attend dans la Corbeille jusqu’à ce que vous la vidiez dans le Finder. Sans l’accès complet au disque, Lintless ne voit pas ce qu’elle contient."
           }
         }
       }
