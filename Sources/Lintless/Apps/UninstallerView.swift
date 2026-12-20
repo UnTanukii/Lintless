@@ -52,8 +52,9 @@ final class UninstallerModel {
         if mode == .leftovers { leftovers.scan(); return }
         isLoading = true
         Task {
+            async let caskLookup = Homebrew.isInstalled ? Homebrew.installedCaskApps() : [:]
             let installed = await AppInventory.installedApps()
-            let casks = Homebrew.isInstalled ? await Homebrew.installedCaskApps() : [:]
+            let casks: [String: String] = [:]
             apps = await Task.detached(priority: .userInitiated) {
                 let history = UsageHistory.load()
                 let days = max(1, Double(Set(history.hours.keys.compactMap { Int($0).map { $0 / 24 } }).count))
@@ -73,6 +74,10 @@ final class UninstallerModel {
                 }
             }.value
             isLoading = false
+            let resolvedCasks = await caskLookup
+            if !resolvedCasks.isEmpty {
+                apps = apps.map { var row = $0; row.source = UninstallerModel.source(of: row.app, casks: resolvedCasks); return row }
+            }
             let sizes = await installed.concurrentMap(width: 6) { app in (app.id, FileScanner.allocatedSize(ofPath: app.path)) }
             let byID = Dictionary(uniqueKeysWithValues: sizes)
             apps = apps.map { var row = $0; row.size = byID[row.id]; return row }
@@ -189,7 +194,9 @@ struct UninstallerView: View {
                 HStack(spacing: 0) {
                 VStack(spacing: 0) {
                     SectionHeader(value: "\(model.filteredApps.count)",
-                                  caption: String(localized: "apps installed, \(Format.bytes(model.apps.compactMap(\.size).reduce(0, +)))"),
+                                  caption: model.apps.contains { $0.size != nil }
+                                      ? String(localized: "apps installed, \(Format.bytes(model.apps.compactMap(\.size).reduce(0, +)))")
+                                      : String(localized: "apps installed, measuring sizes…"),
                                   detail: appModel.updates.count > 0 ? String(localized: "\(appModel.updates.count) updates available") : nil)
                     Divider()
                     appsTable

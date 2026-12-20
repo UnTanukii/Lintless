@@ -220,9 +220,9 @@ struct SetupView: View {
                     Text("A notification when caches and build folders grow past the size set in Settings.").foregroundStyle(.secondary)
                 }
                 Section {
-                    Toggle("Keep energy and network history", isOn: $historyEnabled)
+                    Toggle("Keep energy, memory and network history", isOn: $historyEnabled)
                 } footer: {
-                    Text("A tiny agent measures every 5 minutes for a fraction of a second, so Energy and Network can show the past days. macOS will show a notice that Lintless added a background item.").foregroundStyle(.secondary)
+                    Text("A small agent takes a measure every 5 minutes, in a fraction of a second, so Energy, Memory and Network can show the past days and each app's averages. macOS will tell you that Lintless added a background item.").foregroundStyle(.secondary)
                 }
                 Section {
                     Toggle("Check App Store apps", isOn: $checkAppStore)

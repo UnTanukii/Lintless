@@ -13,8 +13,27 @@ nonisolated struct MemoryRow: Identifiable, Sendable {
 
 @Observable
 final class MemoryModel {
+    nonisolated enum Period: String, CaseIterable, Identifiable, Sendable {
+        case now, hour, today, week
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .now: String(localized: "Now")
+            case .hour: String(localized: "Last Hour")
+            case .today: String(localized: "Today")
+            case .week: String(localized: "7 Days")
+            }
+        }
+    }
+
+    var period: Period = .now {
+        didSet { if oldValue != period { Task { await refresh() } } }
+    }
     private(set) var stats: MemoryStats?
     private(set) var rows: [MemoryRow] = []
+    private(set) var historyRows: [MemoryRow] = []
+    var shownRows: [MemoryRow] { period == .now ? rows : historyRows }
     private(set) var bootDate = SystemStats.bootDate()
     private var live: Task<Void, Never>?
 
@@ -45,6 +64,22 @@ final class MemoryModel {
         self.stats = stats
         self.rows = rows
         bootDate = SystemStats.bootDate()
+        if period != .now {
+            let start: Date = switch period {
+            case .hour: Date().addingTimeInterval(-3600)
+            case .today: Calendar.current.startOfDay(for: Date())
+            default: Date().addingTimeInterval(-7 * 86_400)
+            }
+            historyRows = await Task.detached(priority: .utility) { () -> [MemoryRow] in
+                let history = UsageHistory.load()
+                return history.averageMemory(since: start).map { key, bytes in
+                    let identity = history.apps[key]
+                    return MemoryRow(id: key, name: identity?.name ?? (key as NSString).lastPathComponent,
+                                     appPath: identity?.appPath, memory: bytes, processes: 0)
+                }
+                .sorted { $0.memory > $1.memory }
+            }.value
+        }
     }
 
     func quit(_ row: MemoryRow) {
@@ -72,7 +107,7 @@ enum Uptime {
         let days = days(since: boot)
         if days >= 14 {
             return BatteryTip(id: "uptime-long", symbol: "arrow.clockwise.circle", title: String(localized: "Restart your Mac"),
-                              detail: String(localized: "It has been running for \(Int(days)) days. A restart frees memory held by long-running processes, installs pending updates and clears temporary files."), isWarning: true)
+                              detail: String(localized: "Your Mac has been running for \(Int(days)) days. A restart frees memory held by long-running processes, installs pending updates and clears temporary files."), isWarning: true)
         }
         if days >= 7 || (stats?.swapUsed ?? 0) > 4_000_000_000 {
             return BatteryTip(id: "uptime", symbol: "arrow.clockwise.circle", title: String(localized: "A restart would help"),
@@ -84,6 +119,7 @@ enum Uptime {
 
 struct MemoryView: View {
     @Bindable var model: MemoryModel
+    @AppStorage("memoryShowsShare") private var showsShare = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -92,7 +128,25 @@ struct MemoryView: View {
             table
         }
         .navigationTitle(SidebarItem.memory.title)
-        .navigationSubtitle(String(localized: "Updated every 3 seconds"))
+        .navigationSubtitle(model.period == .now ? String(localized: "Updated every 3 seconds") : String(localized: "Average memory while each app runs"))
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Picker("Period", selection: $model.period) {
+                    ForEach(MemoryModel.Period.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .fixedSize()
+            }
+            ToolbarItem {
+                Picker("Show", selection: $showsShare) {
+                    Text("Bytes").tag(false)
+                    Text("% of Memory").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .fixedSize()
+                .help("Show each app's memory, or its share of this Mac's memory")
+            }
+        }
         .onAppear { model.start() }
         .onDisappear { model.stop() }
     }
@@ -129,8 +183,10 @@ struct MemoryView: View {
     }
 
     private var table: some View {
-        let maximum = model.rows.first?.memory ?? 1
-        return Table(Array(model.rows.prefix(80))) {
+        let rows = model.shownRows
+        let maximum = rows.first?.memory ?? 1
+        let total = model.stats?.total ?? Double(ProcessInfo.processInfo.physicalMemory)
+        return Table(Array(rows.prefix(80))) {
             TableColumn("App") { row in
                 HStack(spacing: 8) {
                     UsageIcon(row: UsageRow(id: row.id, name: row.name, appPath: row.appPath, counters: .zero))
@@ -146,21 +202,39 @@ struct MemoryView: View {
                 }
                 .help(row.appPath ?? row.id)
             }
-            TableColumn("Memory") { row in
+            TableColumn(model.period == .now ? String(localized: "Memory") : String(localized: "Average Memory")) { row in
                 HStack(spacing: 8) {
-                    Text(Format.bytes(row.memory)).monospacedDigit().frame(width: 84, alignment: .trailing)
+                    Text(showsShare ? "\((row.memory / max(total, 1) * 100).formatted(.number.precision(.fractionLength(1)))) %" : Format.bytes(row.memory))
+                        .monospacedDigit().frame(width: 84, alignment: .trailing)
                     UsageBar(fraction: maximum > 0 ? row.memory / maximum : 0)
                 }
             }
             .width(min: 180, ideal: 260)
+            TableColumn("Level") { row in
+                LevelBadge(level: UsageLevel.memory(row.memory, total: total))
+                    .help(String(localized: "\(Int((row.memory / max(total, 1) * 100).rounded())) % of this Mac's memory"))
+            }
+            .width(min: 70, ideal: 80)
             TableColumn("") { row in
-                if row.appPath != nil {
+                if row.appPath != nil && model.period == .now {
                     Button("Quit") { model.quit(row) }.controlSize(.small)
                 }
             }
             .width(60)
         }
-        .overlay { if model.rows.isEmpty { ProgressView() } }
+        .overlay {
+            if rows.isEmpty {
+                if model.period == .now {
+                    ProgressView()
+                } else if !UserDefaults.standard.bool(forKey: SharedSettings.historyEnabled) {
+                    ContentUnavailableView("History Is Off", systemImage: "clock.badge.xmark",
+                                           description: Text("Turn on history in Settings › Activity to see memory over hours and days."))
+                } else {
+                    ContentUnavailableView("No Data Yet", systemImage: "memorychip",
+                                           description: Text("The agent records memory every few minutes. Come back a little later."))
+                }
+            }
+        }
     }
 
     private func pressureTitle(_ pressure: MemoryStats.Pressure) -> String {

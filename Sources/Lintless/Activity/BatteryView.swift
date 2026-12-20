@@ -75,7 +75,7 @@ struct BatteryView: View {
                     Text(limitText(status.chargeLimit)).foregroundStyle(.secondary)
                 }
             } header: {
-                Text("Charging")
+                Text("Charging Options")
             } footer: {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Only you can change these, in System Settings › Battery › Charging.")
@@ -185,7 +185,7 @@ enum BatteryAdvice {
         }
         if status.optimizedCharging == false {
             tips.append(BatteryTip(id: "optimized", symbol: "leaf", title: String(localized: "Turn on Optimized Battery Charging"),
-                                   detail: String(localized: "macOS learns when you unplug and waits past 80 % until shortly before. In Battery settings, click the info button next to Battery Health.")))
+                                   detail: String(localized: "macOS learns when you usually unplug and holds the charge at 80 % until shortly before. In Battery settings, click the info button next to Battery Health.")))
         }
         if let limit = status.chargeLimit, limit >= 100 {
             tips.append(BatteryTip(id: "limit", symbol: "gauge.with.dots.needle.67percent", title: String(localized: "Set a charge limit if you stay plugged in"),

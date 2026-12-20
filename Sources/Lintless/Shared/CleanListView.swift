@@ -383,7 +383,9 @@ struct ScanPrompt: View {
                     Label(accessNote, systemImage: "lock")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .frame(maxWidth: 380)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: 420)
                 }
             }
         }

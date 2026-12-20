@@ -41,4 +41,5 @@ SIGN="${IDENTITY:--}"
 codesign --force --options runtime --sign "$SIGN" --identifier com.lintless.agent "$APP/Contents/MacOS/LintlessAgent"
 codesign --force --options runtime --sign "$SIGN" "$APP"
 echo "Signed with: ${IDENTITY:-ad-hoc}"
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP" >/dev/null 2>&1 || true
 echo "Built $APP ($(du -sh "$APP" | cut -f1))"

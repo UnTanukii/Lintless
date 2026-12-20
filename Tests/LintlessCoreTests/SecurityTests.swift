@@ -201,3 +201,25 @@ import Testing
         #expect(AppInventory.filterSpotlightApps(paths, home: home) == ["/Users/me/Development/TrimShot/build/TrimShot.app"])
     }
 }
+
+@Suite struct SystemUpdatesTests {
+    @Test func parsesSoftwareUpdateList() {
+        let output = """
+        Software Update Tool
+
+        Finding available software
+        Software Update found the following new or updated software:
+        * Label: Command Line Tools for Xcode 27.3-27.3
+        \tTitle: Command Line Tools for Xcode 27.3, Version: 27.3, Size: 525423KiB, Recommended: YES,\u{20}
+        * Label: macOS 27.3-26C62
+        \tTitle: macOS 27.3, Version: 27.3, Size: 7197086KiB, Recommended: YES, Action: restart,\u{20}
+        """
+        let updates = SystemUpdates.parse(output)
+        #expect(updates.count == 2)
+        #expect(updates[1].isMacOS)
+        #expect(updates[1].needsRestart)
+        #expect(updates[1].version == "27.3")
+        #expect(updates[0].size == 525_423 * 1024)
+        #expect(SystemUpdates.parse("Software Update Tool\n\nNo new software available.").isEmpty)
+    }
+}

@@ -2,6 +2,26 @@
   "sourceLanguage": "en",
   "strings": {
     "": {},
+    "% of Memory": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "% de la mémoire"
+          }
+        }
+      }
+    },
+    "% of Total": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "% du total"
+          }
+        }
+      }
+    },
     "%@\n%@": {
       "localizations": {
         "en": {
@@ -110,6 +130,26 @@
         }
       }
     },
+    "%@ is available": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est disponible"
+          }
+        }
+      }
+    },
+    "%@ of what all apps used": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de ce qu’ont utilisé toutes les apps"
+          }
+        }
+      }
+    },
     "%@ ready in %@": {
       "localizations": {
         "en": {
@@ -122,23 +162,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ prêts dans %2$@"
-          }
-        }
-      }
-    },
-    "%@ to %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@ to %2$@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ vers %2$@"
           }
         }
       }
@@ -267,19 +290,12 @@
         }
       }
     },
-    "%lld apps, %@": {
-      "extractionState": "stale",
+    "%lld %% of this Mac's memory": {
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$lld apps, %2$@"
-          }
-        },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld apps, %2$@"
+            "value": "%lld %% de la mémoire de ce Mac"
           }
         }
       }
@@ -864,13 +880,12 @@
         }
       }
     },
-    "A small background agent checks your caches and build folders, then sends a notification. Nothing is removed without you. Turn this off to scan only when you open Lintless.": {
-      "extractionState": "stale",
+    "A small agent takes a measure every 5 minutes, in a fraction of a second, so Energy, Memory and Network can show the past days and each app's averages. macOS will tell you that Lintless added a background item.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un petit agent en arrière-plan mesure vos caches et dossiers de build, puis envoie une notification. Rien n’est supprimé sans vous. Désactivez cette option pour n’analyser qu’à l’ouverture de Lintless."
+            "value": "Un petit agent prend une mesure toutes les 5 minutes, en une fraction de seconde, pour qu’Énergie, Mémoire et Réseau affichent les jours passés et les moyennes de chaque app. macOS vous indiquera que Lintless a ajouté un élément en arrière-plan."
           }
         }
       }
@@ -881,27 +896,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un petit agent en arrière-plan mesure vos caches et dossiers de build, puis envoie une notification. Rien n’est supprimé sans vous. Activer cette option demande à macOS l’autorisation d’afficher des notifications. Désactivez-la pour n’analyser qu’à l’ouverture de Lintless."
-          }
-        }
-      }
-    },
-    "A tiny agent measures every 5 minutes for a fraction of a second, so Energy and Network can show the past days.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un petit agent mesure toutes les 5 minutes, pendant une fraction de seconde, pour qu’Énergie et Réseau montrent les jours passés."
-          }
-        }
-      }
-    },
-    "A tiny agent measures every 5 minutes for a fraction of a second, so Energy and Network can show the past days. macOS will show a notice that Lintless added a background item.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un petit agent mesure toutes les 5 minutes, pendant une fraction de seconde, pour qu’Énergie et Réseau montrent les jours passés. macOS affichera un avis indiquant que Lintless a ajouté un élément en arrière-plan."
           }
         }
       }
@@ -966,28 +960,6 @@
         }
       }
     },
-    "All the time": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En permanence"
-          }
-        }
-      }
-    },
-    "All users": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tous les utilisateurs"
-          }
-        }
-      }
-    },
     "Allow %@ in the background": {
       "localizations": {
         "fr": {
@@ -1004,17 +976,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autoriser dans Ouverture…"
-          }
-        }
-      }
-    },
-    "Allow in the Background": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autoriser en arrière-plan"
           }
         }
       }
@@ -1109,17 +1070,6 @@
         }
       }
     },
-    "App Store updates need the mas command line tool. Apps that update themselves are checked through the update feed they declare, one request per app.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les mises à jour App Store passent par l’outil en ligne de commande mas. Les apps qui se mettent à jour seules sont vérifiées via le flux qu’elles déclarent, une requête par app."
-          }
-        }
-      }
-    },
     "App Store versions come from Apple's public catalog. Apps that update themselves are checked through the update feed they declare. One request per app, nothing about you is sent.": {
       "localizations": {
         "fr": {
@@ -1170,23 +1120,22 @@
         }
       }
     },
-    "Apps and Activity": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps et activité"
-          }
-        }
-      }
-    },
     "apps installed, %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "apps installées, %@"
+          }
+        }
+      }
+    },
+    "apps installed, measuring sizes…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "apps installées, mesure des tailles…"
           }
         }
       }
@@ -1207,17 +1156,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les apps ralentissent quand macOS doit compresser et utiliser le swap. Quittez celles qui utilisent le plus de mémoire."
-          }
-        }
-      }
-    },
-    "Apps that open by themselves when you log in. macOS lets only you change this list, in System Settings › General › Login Items.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les apps qui s’ouvrent seules à l’ouverture de session. Seul vous pouvez modifier cette liste, dans Réglages Système › Général › Ouverture."
           }
         }
       }
@@ -1282,17 +1220,6 @@
         }
       }
     },
-    "At login": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À l’ouverture de session"
-          }
-        }
-      }
-    },
     "Audio": {
       "localizations": {
         "fr": {
@@ -1339,6 +1266,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mémoire moyenne"
+          }
+        }
+      }
+    },
+    "Average Memory": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mémoire moyenne"
+          }
+        }
+      }
+    },
+    "Average memory while each app runs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mémoire moyenne de chaque app quand elle tourne"
           }
         }
       }
@@ -1399,17 +1346,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Téléchargements en arrière-plan"
-          }
-        }
-      }
-    },
-    "Background Items": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Éléments en arrière-plan"
           }
         }
       }
@@ -1554,6 +1490,16 @@
         }
       }
     },
+    "Bytes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Octets"
+          }
+        }
+      }
+    },
     "Caches and logs grow back as apps run. Cleaning them once a month is plenty. Quit big apps like browsers first, they rebuild their cache faster when closed.": {
       "localizations": {
         "fr": {
@@ -1624,17 +1570,6 @@
         }
       }
     },
-    "Change in System Settings…": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modifier dans Réglages Système…"
-          }
-        }
-      }
-    },
     "Charge cycles": {
       "localizations": {
         "fr": {
@@ -1675,13 +1610,12 @@
         }
       }
     },
-    "Check Again": {
-      "extractionState": "stale",
+    "Charging Options": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vérifier à nouveau"
+            "value": "Recharge"
           }
         }
       }
@@ -1722,17 +1656,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechercher des mises à jour de Lintless…"
-          }
-        }
-      }
-    },
-    "Check for Updates": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher des mises à jour"
           }
         }
       }
@@ -1793,6 +1716,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vérification de Homebrew…"
+          }
+        }
+      }
+    },
+    "Checking macOS…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification de macOS…"
           }
         }
       }
@@ -1917,12 +1850,12 @@
         }
       }
     },
-    "Clear the energy and network history?": {
+    "Clear the energy, memory and network history?": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Effacer l’historique d’énergie et de réseau ?"
+            "value": "Effacer l’historique d’énergie, de mémoire et de réseau ?"
           }
         }
       }
@@ -2273,27 +2206,6 @@
         }
       }
     },
-    "Empty the Trash to get %@ back": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Videz la Corbeille pour récupérer %@"
-          }
-        }
-      }
-    },
-    "Enabled": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activé"
-          }
-        }
-      }
-    },
     "Energy": {
       "localizations": {
         "fr": {
@@ -2320,28 +2232,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impact énergétique"
-          }
-        }
-      }
-    },
-    "Energy per day": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Énergie par jour"
-          }
-        }
-      }
-    },
-    "Energy per Day": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Énergie par jour"
           }
         }
       }
@@ -2717,18 +2607,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La chaleur et la charge pleine usent la batterie"
-          }
-        }
-      }
-    },
-    "Hide This Tip": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Masquer ce conseil"
+            "value": "La chaleur et une charge à 100 % usent la batterie"
           }
         }
       }
@@ -2933,28 +2812,6 @@
         }
       }
     },
-    "Install mas": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Installer mas"
-          }
-        }
-      }
-    },
-    "Install mas with Homebrew to see updates for your %lld App Store apps here.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Installez mas avec Homebrew pour voir ici les mises à jour de vos %lld apps de l’App Store."
-          }
-        }
-      }
-    },
     "Installed Apps": {
       "localizations": {
         "fr": {
@@ -2971,17 +2828,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installée comme dépendance. Aucune formule que vous avez installée n’en a plus besoin."
-          }
-        }
-      }
-    },
-    "Installed for all users. Change it from the app that installed it or in System Settings.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Installé pour tous les utilisateurs. Modifiez-le depuis l’app qui l’a installé ou dans Réglages Système."
           }
         }
       }
@@ -3022,16 +2868,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installeur déjà utilisé. Homebrew le retélécharge si vous réinstallez."
-          }
-        }
-      }
-    },
-    "It has been running for %lld days. A restart frees memory held by long-running processes, installs pending updates and clears temporary files.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il tourne depuis %lld jours. Un redémarrage libère la mémoire gardée par les processus de longue durée, installe les mises à jour en attente et vide les fichiers temporaires."
           }
         }
       }
@@ -3196,23 +3032,12 @@
         }
       }
     },
-    "Its program is gone. The app was probably uninstalled.": {
-      "extractionState": "stale",
+    "Keep energy, memory and network history": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Son programme a disparu. L’app a sans doute été désinstallée."
-          }
-        }
-      }
-    },
-    "Keep energy and network history": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Garder l’historique d’énergie et de réseau"
+            "value": "Garder l’historique d’énergie, de mémoire et de réseau"
           }
         }
       }
@@ -3397,6 +3222,16 @@
         }
       }
     },
+    "Level": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau"
+          }
+        }
+      }
+    },
     "License": {
       "localizations": {
         "fr": {
@@ -3487,34 +3322,12 @@
         }
       }
     },
-    "Lintless needs mas, a small command line tool, to read updates for your %lld App Store apps. It installs with Homebrew in a few seconds.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lintless a besoin de mas, un petit outil en ligne de commande, pour lire les mises à jour de vos %lld apps de l’App Store. Il s’installe avec Homebrew en quelques secondes."
-          }
-        }
-      }
-    },
     "Lintless on GitHub": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lintless sur GitHub"
-          }
-        }
-      }
-    },
-    "Lintless quits the app first if it is open. You can put everything back from the Trash.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lintless quitte d’abord l’app si elle est ouverte. Vous pourrez tout récupérer dans la Corbeille."
           }
         }
       }
@@ -3569,17 +3382,6 @@
         }
       }
     },
-    "Loaded": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chargé"
-          }
-        }
-      }
-    },
     "Location": {
       "localizations": {
         "fr": {
@@ -3606,17 +3408,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Éléments d’ouverture"
-          }
-        }
-      }
-    },
-    "Login Items Settings…": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réglages Ouverture…"
           }
         }
       }
@@ -3671,6 +3462,16 @@
         }
       }
     },
+    "macOS": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        }
+      }
+    },
     "macOS did not record where it came from": {
       "localizations": {
         "fr": {
@@ -3701,17 +3502,6 @@
         }
       }
     },
-    "macOS keeps this list private. To read it, Lintless asks macOS once, and macOS asks for your password. Lintless only reads the list and remembers it.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS garde cette liste privée. Pour la lire, Lintless la demande une fois à macOS, qui vous demande votre mot de passe. Lintless se contente de lire la liste et la garde en mémoire."
-          }
-        }
-      }
-    },
     "macOS kernel": {
       "localizations": {
         "fr": {
@@ -3722,12 +3512,12 @@
         }
       }
     },
-    "macOS learns when you unplug and waits past 80 % until shortly before. In Battery settings, click the info button next to Battery Health.": {
+    "macOS learns when you usually unplug and holds the charge at 80 % until shortly before. In Battery settings, click the info button next to Battery Health.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS apprend quand vous débranchez votre Mac et attend ce moment pour dépasser 80 %. Dans les réglages Batterie, cliquez sur le bouton d’information à côté de Santé de la batterie."
+            "value": "macOS apprend quand vous débranchez d’habitude et garde la charge à 80 % jusqu’à peu avant. Dans les réglages Batterie, cliquez sur le bouton d’information à côté de Santé de la batterie."
           }
         }
       }
@@ -4018,39 +3808,22 @@
         }
       }
     },
-    "Most Data Today": {
+    "Most Data Used Today": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plus gros consommateurs de données aujourd’hui"
+            "value": "Les plus gourmandes en données aujourd’hui"
           }
         }
       }
     },
-    "Most Energy Today": {
+    "Most Energy Used Today": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plus gros consommateurs d’énergie aujourd’hui"
-          }
-        }
-      }
-    },
-    "Move %@ and %lld related items to the Trash?": {
-      "extractionState": "stale",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Move %1$@ and %2$lld related items to the Trash?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Placer %1$@ et %2$lld éléments liés dans la Corbeille ?"
+            "value": "Les plus gourmandes en énergie aujourd’hui"
           }
         }
       }
@@ -4111,17 +3884,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Placer dans la Corbeille…"
-          }
-        }
-      }
-    },
-    "mWh": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "mWh"
           }
         }
       }
@@ -4606,17 +4368,6 @@
         }
       }
     },
-    "Once a day, Lintless asks GitHub for its latest release. When there is one, it offers to open the release page.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une fois par jour, Lintless demande à GitHub sa dernière version. S’il y en a une, il propose d’ouvrir la page de la version."
-          }
-        }
-      }
-    },
     "Once a day, Lintless reads the version number on GitHub. When the code there is newer, it offers to open the repository so you can build the new version.": {
       "localizations": {
         "fr": {
@@ -4707,17 +4458,6 @@
         }
       }
     },
-    "Open App Store": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir l’App Store"
-          }
-        }
-      }
-    },
     "Open at Login": {
       "localizations": {
         "fr": {
@@ -4778,17 +4518,6 @@
         }
       }
     },
-    "Open Login Items in System Settings": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir Ouverture dans Réglages Système"
-          }
-        }
-      }
-    },
     "Open Login Items Settings…": {
       "localizations": {
         "fr": {
@@ -4819,13 +4548,12 @@
         }
       }
     },
-    "Open the release page on GitHub to download it.": {
-      "extractionState": "stale",
+    "Open Software Update": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez la page de la version sur GitHub pour la télécharger."
+            "value": "Ouvrir Mise à jour de logiciels"
           }
         }
       }
@@ -4836,6 +4564,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir la Corbeille"
+          }
+        }
+      }
+    },
+    "Opens Software Update in System Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre Mise à jour de logiciels dans Réglages Système."
           }
         }
       }
@@ -4986,17 +4724,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Branché, pas en charge"
-          }
-        }
-      }
-    },
-    "Power": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puissance"
           }
         }
       }
@@ -5211,17 +4938,6 @@
         }
       }
     },
-    "Reload": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recharger"
-          }
-        }
-      }
-    },
     "Remind me to clean up": {
       "localizations": {
         "fr": {
@@ -5264,17 +4980,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer %1$lld éléments (%2$@) ?"
-          }
-        }
-      }
-    },
-    "Remove apps with their support files.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimez des apps avec leurs fichiers de support."
           }
         }
       }
@@ -5385,17 +5090,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allumé depuis le dernier redémarrage"
-          }
-        }
-      }
-    },
-    "Runs": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lancement"
           }
         }
       }
@@ -5550,17 +5244,6 @@
         }
       }
     },
-    "Scope": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Portée"
-          }
-        }
-      }
-    },
     "Search Apps": {
       "localizations": {
         "fr": {
@@ -5577,17 +5260,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sections"
-          }
-        }
-      }
-    },
-    "See App Store updates here": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voir ici les mises à jour de l’App Store"
           }
         }
       }
@@ -5748,23 +5420,32 @@
         }
       }
     },
+    "Show each app's memory, or its share of this Mac's memory": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher la mémoire de chaque app, ou sa part de la mémoire de ce Mac"
+          }
+        }
+      }
+    },
+    "Show each app's value, or its share of what all apps used": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher la valeur de chaque app, ou sa part de ce qu’ont utilisé toutes les apps"
+          }
+        }
+      }
+    },
     "Show in Finder": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Afficher dans le Finder"
-          }
-        }
-      }
-    },
-    "Show Tips Again": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réafficher les conseils"
           }
         }
       }
@@ -5959,17 +5640,6 @@
         }
       }
     },
-    "Status": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "État"
-          }
-        }
-      }
-    },
     "Step %lld of %lld": {
       "localizations": {
         "en": {
@@ -6076,17 +5746,6 @@
         }
       }
     },
-    "System": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Système"
-          }
-        }
-      }
-    },
     "System folders, your documents, photos, keychains, mail and projects with history are never removed.": {
       "localizations": {
         "fr": {
@@ -6102,7 +5761,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fichiers système"
+            "value": "Fichiers inutiles"
           }
         }
       }
@@ -6113,6 +5772,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lanceur du système"
+          }
+        }
+      }
+    },
+    "System updates install from System Settings › General › Software Update. Save your work first, a macOS update restarts the Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mises à jour système s’installent depuis Réglages Système › Général › Mise à jour de logiciels. Enregistrez votre travail avant, une mise à jour de macOS redémarre le Mac."
           }
         }
       }
@@ -6153,6 +5822,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "L’agent enregistre une mesure toutes les quelques minutes. Revenez un peu plus tard."
+          }
+        }
+      }
+    },
+    "The agent records memory every few minutes. Come back a little later.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agent mesure la mémoire toutes les quelques minutes. Revenez un peu plus tard."
           }
         }
       }
@@ -6223,17 +5902,6 @@
         }
       }
     },
-    "The installation failed.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’installation a échoué."
-          }
-        }
-      }
-    },
     "The runtime for this simulator is no longer installed, so it can't start.": {
       "localizations": {
         "fr": {
@@ -6260,17 +5928,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "La Corbeille d’abord"
-          }
-        }
-      }
-    },
-    "The Trash holds %@": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La Corbeille contient %@"
           }
         }
       }
@@ -6401,17 +6058,6 @@
         }
       }
     },
-    "Tips Are Back": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conseils réaffichés"
-          }
-        }
-      }
-    },
     "Tips Marked as New": {
       "localizations": {
         "fr": {
@@ -6468,6 +6114,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activez-le dans Réglages › Activité pour voir quelles apps ont vidé la batterie dans la journée."
+          }
+        }
+      }
+    },
+    "Turn on history in Settings › Activity to see memory over hours and days.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez l’historique dans Réglages › Activité pour voir la mémoire sur plusieurs heures et jours."
           }
         }
       }
@@ -6568,17 +6224,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Désinstaller…"
-          }
-        }
-      }
-    },
-    "Uninstaller": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Désinstallation"
           }
         }
       }
@@ -6843,17 +6488,6 @@
         }
       }
     },
-    "Waiting": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En attente"
-          }
-        }
-      }
-    },
     "Waiting for your approval": {
       "localizations": {
         "fr": {
@@ -6924,16 +6558,6 @@
         }
       }
     },
-    "What Lintless removed waits in the Trash until you empty it in Finder. Without Full Disk Access, Lintless can't see what the Trash holds now.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ce que Lintless a supprimé attend dans la Corbeille jusqu’à ce que vous la vidiez dans le Finder. Sans l’accès complet au disque, Lintless ne voit pas ce qu’elle contient."
-          }
-        }
-      }
-    },
     "What starts with your Mac.": {
       "localizations": {
         "fr": {
@@ -6950,17 +6574,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que la désinstallation retire"
-          }
-        }
-      }
-    },
-    "When needed": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À la demande"
           }
         }
       }
@@ -7055,17 +6668,6 @@
         }
       }
     },
-    "You": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous"
-          }
-        }
-      }
-    },
     "You can put them back from the Trash until you empty it.": {
       "localizations": {
         "fr": {
@@ -7082,17 +6684,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vous avez la dernière version, %@."
-          }
-        }
-      }
-    },
-    "You have version %@. The release page on GitHub has the new version and what changed.": {
-      "extractionState": "stale",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous avez la version %@. La page de la version sur GitHub contient la nouvelle version et ses changements."
           }
         }
       }
@@ -7123,6 +6714,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre Mac"
+          }
+        }
+      }
+    },
+    "Your Mac has been running for %lld days. A restart frees memory held by long-running processes, installs pending updates and clears temporary files.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre Mac tourne depuis %lld jours. Un redémarrage libère la mémoire gardée par les processus de longue durée, installe les mises à jour en attente et vide les fichiers temporaires."
+          }
+        }
+      }
+    },
+    "Your Mac is not up to date. Install it from System Settings › General › Software Update.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre Mac n’est pas à jour. Installez-la depuis Réglages Système › Général › Mise à jour de logiciels."
+          }
+        }
+      }
+    },
+    "Your Mac is not up to date. System updates fix security issues and improve battery life. Save your work, the Mac restarts to install it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre Mac n’est pas à jour. Les mises à jour système corrigent des failles de sécurité et améliorent l’autonomie. Enregistrez votre travail, le Mac redémarre pour l’installer."
           }
         }
       }

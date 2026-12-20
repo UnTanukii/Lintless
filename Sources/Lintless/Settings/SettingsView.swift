@@ -216,7 +216,7 @@ private struct ActivitySettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Keep energy and network history", isOn: $historyEnabled)
+                Toggle("Keep energy, memory and network history", isOn: $historyEnabled)
                 Picker("Measure every", selection: $sampleMinutes) {
                     ForEach([5, 10, 15, 30], id: \.self) { Text("\($0) minutes").tag($0) }
                 }
@@ -246,7 +246,7 @@ private struct ActivitySettings: View {
             status = AgentService.status
         }
         .onAppear { status = AgentService.status }
-        .confirmationDialog("Clear the energy and network history?", isPresented: $confirmingClear) {
+        .confirmationDialog("Clear the energy, memory and network history?", isPresented: $confirmingClear) {
             Button("Clear History", role: .destructive) { AgentService.clearHistory() }
         } message: {
             Text("This can't be undone.")

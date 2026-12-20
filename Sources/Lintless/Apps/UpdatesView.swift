@@ -4,7 +4,7 @@ import Observation
 import SwiftUI
 
 nonisolated struct AvailableUpdate: Identifiable, Hashable, Sendable, Codable {
-    enum Source: Hashable, Codable { case formula, cask, appStore(id: String), sparkle }
+    enum Source: Hashable, Codable { case system, formula, cask, appStore(id: String), sparkle }
 
     let id: String
     let name: String
@@ -26,7 +26,7 @@ final class UpdatesModel {
 
     var count: Int { updates.count }
 
-    private struct Saved: Codable { let date: Date; let updates: [AvailableUpdate] }
+    private struct Saved: Codable { var format = 2; let date: Date; let updates: [AvailableUpdate] }
 
     private static var cacheURL: URL {
         URL(fileURLWithPath: FileScanner.home).appendingPathComponent("Library/Application Support/Lintless/Scans/updates.json")
@@ -34,7 +34,7 @@ final class UpdatesModel {
 
     init() {
         if let data = try? Data(contentsOf: Self.cacheURL), let saved = try? JSONDecoder().decode(Saved.self, from: data),
-           Date().timeIntervalSince(saved.date) < 3 * 86_400 {
+           saved.format == 2, Date().timeIntervalSince(saved.date) < 3 * 86_400 {
             updates = saved.updates
             checkedAt = saved.date
         }
@@ -57,6 +57,14 @@ final class UpdatesModel {
             var found: [AvailableUpdate] = []
             let apps = await AppInventory.installedApps()
             let byName = Dictionary(apps.map { ($0.name.lowercased(), $0) }, uniquingKeysWith: { a, _ in a })
+
+            status = String(localized: "Checking macOS…")
+            let current = ProcessInfo.processInfo.operatingSystemVersion
+            let macOSVersion = "\(current.majorVersion).\(current.minorVersion)" + (current.patchVersion > 0 ? ".\(current.patchVersion)" : "")
+            found += await SystemUpdates.available().map { update in
+                AvailableUpdate(id: "system:\(update.label)", name: update.title, installed: update.isMacOS ? macOSVersion : "",
+                                latest: update.version, source: .system, appPath: nil)
+            }
 
             if Homebrew.isInstalled {
                 if AppSettings.refreshHomebrew {
@@ -104,8 +112,17 @@ final class UpdatesModel {
         String(version.split(separator: ",").first ?? Substring(version))
     }
 
+    static func openSoftwareUpdate() {
+        for string in ["x-apple.systempreferences:com.apple.Software-Update-Settings.extension",
+                       "x-apple.systempreferences:com.apple.preferences.softwareupdate"] {
+            if let url = URL(string: string), NSWorkspace.shared.open(url) { return }
+        }
+    }
+
     func install(_ update: AvailableUpdate) {
         switch update.source {
+        case .system:
+            Self.openSoftwareUpdate()
         case .formula, .cask:
             guard let package = update.package else { return }
             run(update) { await Homebrew.upgrade(package) }
@@ -171,6 +188,9 @@ struct UpdatesView: View {
                 SectionHeader(value: "\(model.updates.count)", caption: String(localized: "updates available"),
                               detail: model.checkedAt.map { String(localized: "Scanned \(Format.relative($0))") }, padded: false)
             }
+            section(String(localized: "macOS"),
+                    footer: String(localized: "System updates install from System Settings › General › Software Update. Save your work first, a macOS update restarts the Mac."),
+                    model.updates.filter { $0.source == .system })
             section(String(localized: "Homebrew"),
                     footer: String(localized: "Update runs brew upgrade for that package only. Apps installed with Homebrew quit while they update."),
                     model.updates.filter { $0.source == .formula || $0.source == .cask })
@@ -212,6 +232,7 @@ struct UpdateRow: View {
 
     private var buttonTitle: String {
         switch update.source {
+        case .system: String(localized: "Open Software Update")
         case .sparkle: String(localized: "Open App")
         case .appStore: MacAppStore.mas == nil ? String(localized: "Open in App Store") : String(localized: "Update")
         default: String(localized: "Update")
@@ -220,6 +241,7 @@ struct UpdateRow: View {
 
     private var helpText: String {
         switch update.source {
+        case .system: String(localized: "Opens Software Update in System Settings.")
         case .sparkle: String(localized: "This app updates itself. Open it and use its Check for Updates command.")
         case .appStore: String(localized: "Updates from the App Store.")
         default: String(localized: "Runs brew upgrade for this package.")
@@ -230,6 +252,9 @@ struct UpdateRow: View {
         HStack(spacing: 10) {
             if let path = update.appPath {
                 FileIcon(path: path, size: 28)
+            } else if update.source == .system {
+                Image(systemName: update.name.hasPrefix("macOS") ? "apple.logo" : "gearshape")
+                    .font(.title3).frame(width: 28, height: 28).foregroundStyle(.secondary)
             } else {
                 Image(systemName: "terminal").frame(width: 28, height: 28).foregroundStyle(.secondary)
             }
@@ -241,8 +266,10 @@ struct UpdateRow: View {
                     }
                 }
                 HStack(spacing: 4) {
-                    Text(update.installed).foregroundStyle(.secondary)
-                    Image(systemName: "arrow.right").font(.caption2).foregroundStyle(.tertiary).accessibilityLabel(Text("to"))
+                    if !update.installed.isEmpty {
+                        Text(update.installed).foregroundStyle(.secondary)
+                        Image(systemName: "arrow.right").font(.caption2).foregroundStyle(.tertiary).accessibilityLabel(Text("to"))
+                    }
                     Text(update.latest).foregroundStyle(.tint)
                 }
                 .font(.caption)

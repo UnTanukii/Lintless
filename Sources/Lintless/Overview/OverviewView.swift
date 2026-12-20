@@ -34,7 +34,6 @@ struct OverviewView: View {
     @State private var usage: [UsageRow] = []
     @State private var trashSize: Int64 = 0
     @State private var trashCount = 0
-    @State private var trashReadable = true
     @State private var cleaned = CleanHistory.Summary()
 
     private var cleanModules: [(SidebarItem, CleanModel)] {
@@ -105,7 +104,7 @@ struct OverviewView: View {
                 Section {
                     TopUsageList(rows: usage, metric: .energy)
                 } header: {
-                    SectionLink(title: String(localized: "Most Energy Today"), target: .energy)
+                    SectionLink(title: String(localized: "Most Energy Used Today"), target: .energy)
                 }
             }
 
@@ -113,7 +112,7 @@ struct OverviewView: View {
                 Section {
                     TopUsageList(rows: usage, metric: .network)
                 } header: {
-                    SectionLink(title: String(localized: "Most Data Today"), target: .network)
+                    SectionLink(title: String(localized: "Most Data Used Today"), target: .network)
                 }
             }
 
@@ -214,6 +213,7 @@ struct OverviewView: View {
         cleaned = await Task.detached(priority: .utility) { CleanHistory.summary(CleanHistory.load()) }.value
         if model.isEnabled(.memory) { await model.memory.refresh() }
         if model.isEnabled(.loginItems) { model.loginItems.loadIfNeeded() }
+        if model.isEnabled(.updates) { model.updates.checkIfNeeded() }
         async let batteryStatus = Battery.read()
         let start = Calendar.current.startOfDay(for: Date())
         let rows = await Task.detached(priority: .utility) { () -> [UsageRow] in
@@ -232,7 +232,6 @@ struct OverviewView: View {
         usage = rows
         trashSize = trash.0
         trashCount = trash.1
-        trashReadable = trash.2
         battery = await batteryStatus
     }
 
@@ -270,6 +269,11 @@ struct OverviewView: View {
         for (item, module) in [(SidebarItem.junk, model.junk), (.developer, model.developer)] where module.selectedSize > 1_000_000_000 {
             insights.append(Insight(id: "clean-\(item.rawValue)", symbol: item.symbol, title: String(localized: "\(Format.bytes(module.selectedSize)) ready in \(item.title)"),
                                     detail: String(localized: "Review the selection and move it to the Trash."), target: item))
+        }
+        if let macOS = model.updates.updates.first(where: { $0.source == .system && $0.name.hasPrefix("macOS") }) {
+            insights.insert(Insight(id: "macos", symbol: "apple.logo", title: String(localized: "\(macOS.name) is available"),
+                                    detail: String(localized: "Your Mac is not up to date. System updates fix security issues and improve battery life. Save your work, the Mac restarts to install it."),
+                                    target: .updates, isWarning: true), at: 0)
         }
         if model.updates.count > 0 {
             insights.append(Insight(id: "updates", symbol: "arrow.down.app", title: String(localized: "\(model.updates.count) updates available"),
@@ -312,11 +316,6 @@ struct OverviewView: View {
             insights.append(Insight(id: "trash", symbol: "trash.circle",
                                     title: String(localized: "The Trash holds \(trashCount) items, \(Format.bytes(trashSize))"),
                                     detail: String(localized: "That space comes back only once you empty it in Finder. Check it first, Lintless never empties it for you."),
-                                    openTrash: true))
-        } else if !trashReadable, cleaned.freed > 0 {
-            insights.append(Insight(id: "trash", symbol: "trash.circle",
-                                    title: String(localized: "Empty the Trash to get \(Format.bytes(cleaned.freed)) back"),
-                                    detail: String(localized: "What Lintless removed waits in the Trash until you empty it in Finder. Without Full Disk Access, Lintless can't see what the Trash holds now."),
                                     openTrash: true))
         }
         if !UserDefaults.standard.bool(forKey: SharedSettings.historyEnabled), model.isEnabled(.energy) {

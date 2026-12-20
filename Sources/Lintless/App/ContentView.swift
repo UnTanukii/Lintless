@@ -49,6 +49,9 @@ struct ContentView: View {
                 try? await Task.sleep(for: .milliseconds(400))
                 model.showingSetup = true
             }
+            try? await Task.sleep(for: .seconds(1))
+            if model.isEnabled(.uninstaller) { model.uninstaller.loadIfNeeded() }
+            if model.isEnabled(.loginItems) { model.loginItems.loadIfNeeded() }
         }
         .quickLookPreview($model.quickLookURL)
         .alert(model.lintlessUpdate.map { String(localized: "Lintless \($0.version) is available") } ?? String(localized: "Lintless is up to date"),
