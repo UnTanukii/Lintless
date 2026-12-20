@@ -15,9 +15,15 @@ enum AgentService {
 
     private static let registeredPathKey = "agentRegisteredAppPath"
 
+    private static var buildIdentity: String {
+        let agent = Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/LintlessAgent").path
+        let modified = (try? FileManager.default.attributesOfItem(atPath: agent)[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0
+        return "\(Bundle.main.bundlePath)@\(Int(modified))"
+    }
+
     static func syncRegistration() {
         let store = UserDefaults.standard
-        let appPath = Bundle.main.bundlePath
+        let appPath = buildIdentity
         Task {
             do {
                 if isNeeded {
