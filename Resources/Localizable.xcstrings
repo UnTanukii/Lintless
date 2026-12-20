@@ -2512,16 +2512,6 @@
         }
       }
     },
-    "Force Quit…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Forcer à quitter…"
-          }
-        }
-      }
-    },
     "Force quitting stops it right away. Anything it hasn't saved is lost.": {
       "localizations": {
         "fr": {
@@ -5060,16 +5050,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitter %@ ?"
-          }
-        }
-      }
-    },
-    "Quit…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quitter…"
           }
         }
       }

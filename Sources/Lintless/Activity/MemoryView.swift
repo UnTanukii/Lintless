@@ -218,7 +218,7 @@ struct MemoryView: View {
             .width(min: 70, ideal: 80)
             TableColumn("") { row in
                 if row.appPath != nil && model.period == .now {
-                    Button("Quit…") { pendingQuit = row }.controlSize(.small)
+                    Button("Quit") { pendingQuit = row }.controlSize(.small)
                 }
             }
             .width(60)

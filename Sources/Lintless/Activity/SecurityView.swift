@@ -160,8 +160,8 @@ struct FindingRow: View {
                 Text(signingText).font(.caption).foregroundStyle(.secondary)
                 HStack(spacing: 8) {
                     if case .process = finding.kind {
-                        Button("Quit…") { pendingQuit = false }
-                        Button("Force Quit…") { pendingQuit = true }
+                        Button("Quit") { pendingQuit = false }
+                        Button("Force Quit") { pendingQuit = true }
                     }
                     if !finding.executable.isEmpty, FileScanner.exists(finding.executable) {
                         Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: finding.executable)]) }
