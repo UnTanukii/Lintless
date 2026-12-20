@@ -42,14 +42,26 @@ struct LaunchOwner {
 @Observable
 final class LoginItemsModel {
     private(set) var items: [LaunchItem] = []
-    private(set) var openAtLogin: [BackgroundItem] = LoginItemsModel.savedOpenAtLogin()
+    private var systemItems: [BackgroundItem] = LoginItemsModel.savedItems() {
+        didSet {
+            openAtLogin = BackgroundItems.openAtLogin(systemItems)
+            backgroundApps = BackgroundItems.backgroundApps(systemItems)
+        }
+    }
+    private(set) var openAtLogin: [BackgroundItem] = []
+    private(set) var backgroundApps: [BackgroundApp] = []
     private(set) var isReadingOpenAtLogin = false
-    var hasReadOpenAtLogin: Bool { UserDefaults.standard.data(forKey: Self.openAtLoginKey) != nil }
+    var hasReadOpenAtLogin: Bool { UserDefaults.standard.data(forKey: Self.itemsKey) != nil }
 
-    private static let openAtLoginKey = "openAtLoginItems"
+    private static let itemsKey = "systemBackgroundItems"
 
-    private static func savedOpenAtLogin() -> [BackgroundItem] {
-        guard let data = UserDefaults.standard.data(forKey: openAtLoginKey) else { return [] }
+    init() {
+        openAtLogin = BackgroundItems.openAtLogin(systemItems)
+        backgroundApps = BackgroundItems.backgroundApps(systemItems)
+    }
+
+    private static func savedItems() -> [BackgroundItem] {
+        guard let data = UserDefaults.standard.data(forKey: itemsKey) else { return [] }
         return (try? JSONDecoder().decode([BackgroundItem].self, from: data)) ?? []
     }
 
@@ -60,9 +72,9 @@ final class LoginItemsModel {
             let all = await BackgroundItems.list()
             isReadingOpenAtLogin = false
             guard !all.isEmpty else { return }
-            openAtLogin = BackgroundItems.openAtLogin(all)
-            if let data = try? JSONEncoder().encode(openAtLogin) {
-                UserDefaults.standard.set(data, forKey: Self.openAtLoginKey)
+            systemItems = all
+            if let data = try? JSONEncoder().encode(all) {
+                UserDefaults.standard.set(data, forKey: Self.itemsKey)
             }
         }
     }
@@ -83,6 +95,7 @@ final class LoginItemsModel {
         Task {
             _ = await LaunchItems.setEnabled(false, item: item)
             let report = await Remover.remove([CleanItem(path: item.path, size: 0)])
+            CleanHistory.record(report, source: "loginItems")
             error = report.failures.first?.reason
             items = await LaunchItems.list()
         }
@@ -120,7 +133,7 @@ struct LoginItemsView: View {
                     Section {
                         if !model.hasReadOpenAtLogin {
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("macOS keeps this list private. To read it, Lintless asks macOS once, and macOS asks for your password. Lintless only reads the list and remembers it.")
+                                Text("macOS keeps this list and the apps allowed in the background private. To read them, Lintless asks macOS once, and macOS asks for your password. Lintless only reads them and remembers them.")
                                     .font(.callout)
                                     .foregroundStyle(.secondary)
                                 Button(model.isReadingOpenAtLogin ? String(localized: "Reading…") : String(localized: "Show Apps That Open at Login")) { model.readOpenAtLogin() }
@@ -149,12 +162,32 @@ struct LoginItemsView: View {
                                 .controlSize(.small)
                         }
                     }
+                    if model.hasReadOpenAtLogin {
+                        Section {
+                            if model.backgroundApps.isEmpty {
+                                Text("No app runs in the background.").foregroundStyle(.secondary)
+                            }
+                            ForEach(model.backgroundApps) { app in
+                                BackgroundAppRow(app: app)
+                            }
+                        } header: {
+                            Text("Background App Activity")
+                        } footer: {
+                            HStack(alignment: .firstTextBaseline) {
+                                Text("These apps can run in the background to sync or check for updates. Only you can allow or block them, in System Settings.")
+                                    .foregroundStyle(.secondary)
+                                Spacer()
+                                Button("Open Login Items Settings…") { SMAppService.openSystemSettingsLoginItems() }
+                                    .controlSize(.small)
+                            }
+                        }
+                    }
                     Section {
                         ForEach(model.items) { item in
                             BackgroundRow(item: item, model: model) { pendingTrash = item }
                         }
                     } header: {
-                        Text("Allow in the Background")
+                        Text("Launch Agents")
                     } footer: {
                         Text("Turning an item off stops it from running. Nothing is deleted, and you can turn it back on here.")
                             .foregroundStyle(.secondary)
@@ -255,5 +288,52 @@ struct BackgroundRow: View {
         if item.keepsAlive { return String(localized: "Runs all the time") }
         if item.runsAtLoad { return String(localized: "Runs at login") }
         return String(localized: "Runs when an app needs it")
+    }
+}
+
+struct BackgroundAppRow: View {
+    let app: BackgroundApp
+
+    private var isRunning: Bool {
+        !app.bundleID.isEmpty && !NSRunningApplication.runningApplications(withBundleIdentifier: app.bundleID).isEmpty
+    }
+
+    private var iconPath: String? {
+        if !app.url.isEmpty, FileScanner.exists(app.url) { return app.url }
+        return NSWorkspace.shared.urlForApplication(withBundleIdentifier: app.bundleID)?.path
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            if let iconPath {
+                FileIcon(path: iconPath, size: 28)
+            } else {
+                Image(systemName: "app.dashed").font(.title2).frame(width: 28, height: 28).foregroundStyle(.secondary)
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                Text(app.name)
+                status.font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(app.allowed ? String(localized: "Allowed") : String(localized: "Blocked"))
+                .foregroundStyle(app.allowed ? AnyShapeStyle(.secondary) : AnyShapeStyle(.orange))
+        }
+        .contextMenu {
+            if let iconPath {
+                Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: iconPath)]) }
+            }
+            Button("Open Login Items Settings…") { SMAppService.openSystemSettingsLoginItems() }
+        }
+    }
+
+    @ViewBuilder
+    private var status: some View {
+        if isRunning && app.allowed {
+            Label { Text("Running in background") } icon: { Circle().fill(.green).frame(width: 7, height: 7) }
+        } else if let date = app.lastUse {
+            Text("Last ran in background \(Format.relative(date))")
+        } else {
+            Text("Not running in background")
+        }
     }
 }

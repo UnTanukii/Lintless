@@ -100,6 +100,7 @@ final class CleanModel {
         phase = .removing
         Task {
             let result = await Remover.remove(items)
+            CleanHistory.record(result, source: cacheName ?? "apps")
             let removed = Set(result.removed)
             groups = groups.compactMap { group in
                 var group = group

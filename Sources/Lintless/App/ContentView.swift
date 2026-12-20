@@ -31,12 +31,10 @@ struct ContentView: View {
             }
             .navigationSplitViewColumnWidth(min: 200, ideal: 220, max: 280)
         } detail: {
-            detail
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .safeAreaBar(edge: .top) {
-                    ModuleHintBar(item: model.section ?? .overview)
-                        .padding(.bottom, 8)
-                }
+            VStack(spacing: 0) {
+                ModuleHintBar(item: model.section ?? .overview)
+                detail.frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
         }
         .onChange(of: model.showingSetup) { _, show in
             guard show else { return }

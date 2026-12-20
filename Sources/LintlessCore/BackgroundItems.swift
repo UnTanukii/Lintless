@@ -12,6 +12,17 @@ public struct BackgroundItem: Identifiable, Hashable, Sendable, Codable {
     public let identifier: String
     public let bundleID: String
     public let url: String
+    public var parent: String = ""
+    public var lastUse: Date?
+}
+
+public struct BackgroundApp: Identifiable, Hashable, Sendable {
+    public var id: String { bundleID.isEmpty ? name : bundleID }
+    public let name: String
+    public let bundleID: String
+    public let url: String
+    public let allowed: Bool
+    public let lastUse: Date?
 }
 
 public enum BackgroundItems {
@@ -32,6 +43,29 @@ public enum BackgroundItems {
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
+    public static func backgroundApps(_ items: [BackgroundItem], home: String = FileScanner.home) -> [BackgroundApp] {
+        let children = Dictionary(grouping: items.filter { $0.kind != .app && !$0.parent.isEmpty }, by: \.parent)
+        var seen = Set<String>()
+        let uidPrefix = "/Users/\(getuid())/"
+        return items.filter { $0.kind == .app }
+            .compactMap { app -> BackgroundApp? in
+                let own = children[app.identifier] ?? []
+                guard !own.isEmpty, seen.insert(app.bundleID.isEmpty ? app.name : app.bundleID).inserted else { return nil }
+                let url = app.url.hasPrefix(uidPrefix) ? home + "/" + app.url.dropFirst(uidPrefix.count) : app.url
+                return BackgroundApp(name: app.name, bundleID: app.bundleID, url: url,
+                                     allowed: own.contains { $0.enabled && $0.allowed },
+                                     lastUse: own.compactMap(\.lastUse).max())
+            }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    static let lastUseFormat: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd HH:mm:ssZZZZZ"
+        return formatter
+    }()
+
     public static func parse(_ output: String) -> [BackgroundItem] {
         var items: [BackgroundItem] = []
         var fields: [String: String] = [:]
@@ -46,7 +80,9 @@ public enum BackgroundItems {
                 name: name, developer: fields["Developer Name"] ?? "", kind: kind,
                 enabled: disposition.contains("[enabled"), allowed: !disposition.contains("disallowed"),
                 identifier: fields["Identifier"] ?? "", bundleID: fields["Bundle Identifier"] ?? "",
-                url: (fields["URL"] ?? "").replacingOccurrences(of: "file://", with: "")
+                url: (fields["URL"] ?? "").replacingOccurrences(of: "file://", with: "").replacingOccurrences(of: "(null)", with: ""),
+                parent: fields["Parent Identifier"] ?? "",
+                lastUse: fields["Last Use"].flatMap { lastUseFormat.date(from: $0) }
             ))
             fields = [:]
         }
@@ -57,7 +93,7 @@ public enum BackgroundItems {
             guard let colon = line.firstIndex(of: ":") else { continue }
             let key = String(line[..<colon])
             let value = line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces)
-            if ["Name", "Developer Name", "Type", "Disposition", "Identifier", "Bundle Identifier", "URL"].contains(key), fields[key] == nil {
+            if ["Name", "Developer Name", "Type", "Disposition", "Identifier", "Bundle Identifier", "URL", "Parent Identifier", "Last Use"].contains(key), fields[key] == nil {
                 fields[key] = value
             }
         }

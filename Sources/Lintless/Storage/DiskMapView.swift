@@ -65,6 +65,10 @@ final class DiskMapModel {
         }
         do {
             try FileManager.default.trashItem(at: URL(fileURLWithPath: node.path), resultingItemURL: nil)
+            var report = RemovalReport()
+            report.freed = node.size
+            report.removed = [node.path]
+            CleanHistory.record(report, source: "diskMap")
             DiskTree.remove(node)
             removalError = nil
             current = current.map { $0 }

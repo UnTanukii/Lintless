@@ -68,6 +68,7 @@ final class SecurityModel {
             }
             let items = paths.filter { !$0.isEmpty && FileScanner.exists($0) }.map { CleanItem(path: $0, size: 0) }
             let report = await Remover.remove(items)
+            CleanHistory.record(report, source: "security")
             if let failure = report.failures.first {
                 message = String(localized: "Could not move \(Format.path(failure.path)) to the Trash: \(failure.reason)")
             } else {

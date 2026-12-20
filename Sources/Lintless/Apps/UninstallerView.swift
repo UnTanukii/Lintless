@@ -14,6 +14,9 @@ nonisolated struct AppRow: Identifiable, Hashable, Sendable {
     var source: Source = .unknown
     var energyPerDay: Double?
     var dataPerDay: Double?
+    var memoryAverage: Double?
+    var energyShare: Double?
+    var dataShare: Double?
     var id: String { app.id }
 }
 
@@ -55,12 +58,18 @@ final class UninstallerModel {
                 let history = UsageHistory.load()
                 let days = max(1, Double(Set(history.hours.keys.compactMap { Int($0).map { $0 / 24 } }).count))
                 let totals = history.totals(since: .distantPast)
+                let memory = history.averageMemory(since: .distantPast)
+                let allEnergy = totals.values.reduce(0) { $0 + Format.impactScore(energy: $1.energy, cpu: $1.cpu, seconds: 1) }
+                let allData = totals.values.reduce(0) { $0 + $1.received + $1.sent }
                 return installed.map { app in
                     let usage = totals[app.path]
                     return AppRow(app: app, lastOpened: UninstallerModel.lastOpened(app.path),
                                   source: UninstallerModel.source(of: app, casks: casks),
                                   energyPerDay: usage.map { Format.impactScore(energy: $0.energy, cpu: $0.cpu, seconds: days * 86_400) },
-                                  dataPerDay: usage.map { ($0.received + $0.sent) / days })
+                                  dataPerDay: usage.map { ($0.received + $0.sent) / days },
+                                  memoryAverage: memory[app.path],
+                                  energyShare: usage.flatMap { allEnergy > 0 ? Format.impactScore(energy: $0.energy, cpu: $0.cpu, seconds: 1) / allEnergy : nil },
+                                  dataShare: usage.flatMap { allData > 0 ? ($0.received + $0.sent) / allData : nil })
                 }
             }.value
             isLoading = false
@@ -192,6 +201,12 @@ struct UninstallerView: View {
             }
         }
         .navigationTitle(SidebarItem.uninstaller.title)
+        .inspector(isPresented: Binding(get: { model.mode == .apps && model.selectedApp != nil }, set: { if !$0 { model.select(nil) } })) {
+            if let row = model.apps.first(where: { $0.id == model.selectedID }) {
+                AppDetail(row: row, update: update(for: row), model: model.detail) { confirming = true }
+                    .inspectorColumnWidth(min: 320, ideal: 360, max: 460)
+            }
+        }
         .toolbar {
             if model.mode == .apps { RescanButton(isBusy: model.isLoading) { model.load() } }
         }
@@ -234,18 +249,16 @@ struct UninstallerView: View {
                 Text(row.energyPerDay.map { Format.impact($0) } ?? "").monospacedDigit().foregroundStyle(.secondary)
             }
             .width(min: 80, ideal: 100)
+            TableColumn("Memory", value: \.memorySort) { row in
+                Text(row.memoryAverage.map { Format.bytes($0) } ?? "").monospacedDigit().foregroundStyle(.secondary)
+            }
+            .width(min: 70, ideal: 90)
             TableColumn("Last Opened", value: \.lastOpenedSort) { row in
                 Text(row.lastOpened.map { $0.formatted(date: .abbreviated, time: .omitted) } ?? String(localized: "Never")).foregroundStyle(.secondary)
             }
             .width(min: 80, ideal: 110)
         }
         .overlay { if model.isLoading { ProgressView() } }
-        .inspector(isPresented: .constant(model.selectedApp != nil)) {
-            if let row = model.apps.first(where: { $0.id == model.selectedID }) {
-                AppDetail(row: row, update: update(for: row), model: model.detail) { confirming = true }
-                    .inspectorColumnWidth(min: 320, ideal: 360, max: 460)
-            }
-        }
         .confirmationDialog("Uninstall \(model.selectedApp?.name ?? "")?", isPresented: $confirming) {
             Button("Move to Trash", role: .destructive) { model.removeSelectedApp() }
         } message: {
@@ -259,6 +272,7 @@ struct UninstallerView: View {
 extension AppRow {
     var sizeSort: Int64 { size ?? 0 }
     var energySort: Double { energyPerDay ?? 0 }
+    var memorySort: Double { memoryAverage ?? 0 }
     var lastOpenedSort: Date { lastOpened ?? .distantPast }
 }
 
@@ -307,11 +321,26 @@ struct AppDetail: View {
                         .buttonStyle(.link)
                     }
                 }
-                Section("Usage") {
+                Section {
+                    UsageLine(title: String(localized: "Average memory"),
+                              value: row.memoryAverage.map { Format.bytes($0) },
+                              level: row.memoryAverage.map { UsageLevel.memory($0, total: Double(ProcessInfo.processInfo.physicalMemory)) },
+                              help: String(localized: "Average RAM while it runs. Compared with the memory of this Mac."))
+                    UsageLine(title: String(localized: "Average energy impact"),
+                              value: row.energyPerDay.map { Format.impact($0) },
+                              level: row.energyShare.map(UsageLevel.share),
+                              help: row.energyShare.map { String(localized: "\(Int(($0 * 100).rounded())) % of the energy used by all apps.") } ?? "")
+                    UsageLine(title: String(localized: "Data per day"),
+                              value: row.dataPerDay.map { Format.bytes($0) },
+                              level: row.dataShare.map(UsageLevel.share),
+                              help: row.dataShare.map { String(localized: "\(Int(($0 * 100).rounded())) % of the data used by all apps.") } ?? "")
                     LabeledContent("App size") { Text(row.size.map(Format.bytes) ?? "").monospacedDigit() }
-                    LabeledContent("Average energy impact") { Text(row.energyPerDay.map { Format.impact($0) } ?? String(localized: "No data")).monospacedDigit() }
-                    LabeledContent("Data per day") { Text(row.dataPerDay.map { Format.bytes($0) } ?? String(localized: "No data")).monospacedDigit() }
                     LabeledContent("Last opened") { Text(row.lastOpened.map { Format.relative($0) } ?? String(localized: "Never")) }
+                } header: {
+                    Text("Usage")
+                } footer: {
+                    Text("Averages over the history Lintless keeps. Low, moderate and high compare this app with your Mac and your other apps.")
+                        .foregroundStyle(.secondary)
                 }
                 Section {
                     if model.groups.isEmpty {
@@ -354,5 +383,43 @@ struct AppDetail: View {
         case .unsigned: String(localized: "Not signed")
         case .invalid: String(localized: "Broken signature")
         }
+    }
+}
+
+struct UsageLine: View {
+    let title: String
+    let value: String?
+    let level: UsageLevel?
+    let help: String
+
+    var body: some View {
+        LabeledContent(title) {
+            HStack(spacing: 8) {
+                Text(value ?? String(localized: "No data")).monospacedDigit()
+                if let level { LevelBadge(level: level) }
+            }
+        }
+        .help(help)
+    }
+}
+
+struct LevelBadge: View {
+    let level: UsageLevel
+
+    private var color: Color {
+        switch level {
+        case .low: .green
+        case .moderate: .orange
+        case .high: .red
+        }
+    }
+
+    var body: some View {
+        Text(level.title)
+            .font(.caption.weight(.medium))
+            .foregroundStyle(color)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 1)
+            .background(color.opacity(0.15), in: Capsule())
     }
 }

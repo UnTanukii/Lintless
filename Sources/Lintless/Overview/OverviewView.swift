@@ -32,6 +32,7 @@ struct OverviewView: View {
     @State private var battery: BatteryStatus?
     @State private var usage: [UsageRow] = []
     @State private var trashSize: Int64 = 0
+    @State private var cleaned = CleanHistory.Summary()
 
     private var cleanModules: [(SidebarItem, CleanModel)] {
         [(.junk, model.junk), (.developer, model.developer), (.largeFiles, model.largeFiles), (.duplicates, model.duplicates)]
@@ -78,6 +79,23 @@ struct OverviewView: View {
                         ModuleRow(item: item, value: summary(module))
                     }
                 }
+            }
+
+            Section {
+                if cleaned.cleanups == 0 {
+                    Text("Nothing cleaned yet. What you remove with Lintless adds up here.").foregroundStyle(.secondary)
+                } else {
+                    SectionHeader(value: Format.bytes(cleaned.freed),
+                                  caption: String(localized: "freed in \(cleaned.cleanups) cleanups, \(cleaned.items) items"),
+                                  detail: cleaned.last.map { String(localized: "Last cleanup \(Format.relative($0))") }, padded: false)
+                    ForEach(cleaned.bySource.sorted { $0.value > $1.value }, id: \.key) { source, freed in
+                        LabeledContent(CleanedSource.title(source)) {
+                            Text(Format.bytes(freed)).monospacedDigit().foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            } header: {
+                Text("Cleaned with Lintless")
             }
 
             if model.isEnabled(.energy) {
@@ -169,6 +187,11 @@ struct OverviewView: View {
                 .disabled(isScanning)
                 .padding(.top, 8)
                 Text("Reads only. Nothing is removed until you choose.").font(.caption).foregroundStyle(.secondary)
+                if cleaned.freed > 0 {
+                    Label("\(Format.bytes(cleaned.freed)) freed with Lintless so far", systemImage: "sparkles")
+                        .font(.caption)
+                        .foregroundStyle(.tint)
+                }
             }
             Spacer(minLength: 0)
         }
@@ -185,6 +208,7 @@ struct OverviewView: View {
 
     private func refresh() async {
         disk = DiskSpace.current()
+        cleaned = await Task.detached(priority: .utility) { CleanHistory.summary(CleanHistory.load()) }.value
         if model.isEnabled(.memory) { await model.memory.refresh() }
         if model.isEnabled(.loginItems) { model.loginItems.loadIfNeeded() }
         async let batteryStatus = Battery.read()
@@ -488,5 +512,21 @@ enum ProcessNames {
             words.append(char)
         }
         return words.isEmpty ? name : words
+    }
+}
+
+enum CleanedSource {
+    static func title(_ source: String) -> String {
+        switch source {
+        case "junk": SidebarItem.junk.title
+        case "developer": SidebarItem.developer.title
+        case "large-files": SidebarItem.largeFiles.title
+        case "duplicates": SidebarItem.duplicates.title
+        case "apps", "leftovers": SidebarItem.uninstaller.title
+        case "security": SidebarItem.security.title
+        case "loginItems": SidebarItem.loginItems.title
+        case "diskMap": SidebarItem.diskMap.title
+        default: String(localized: "Other")
+        }
     }
 }

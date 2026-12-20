@@ -118,7 +118,7 @@ struct ModuleHintBar: View {
 
     var body: some View {
         if let hint = ModuleHint.view(for: item) {
-            hint.padding(.horizontal, 20).padding(.top, 12)
+            hint.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 4)
         }
     }
 }

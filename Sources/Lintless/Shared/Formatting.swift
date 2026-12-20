@@ -99,3 +99,25 @@ extension CleanKind {
         }
     }
 }
+
+nonisolated enum UsageLevel: Sendable {
+    case low, moderate, high
+
+    static func share(_ fraction: Double) -> UsageLevel {
+        fraction >= 0.15 ? .high : fraction >= 0.03 ? .moderate : .low
+    }
+
+    static func memory(_ bytes: Double, total: Double) -> UsageLevel {
+        guard total > 0 else { return .low }
+        let fraction = bytes / total
+        return fraction >= 0.08 ? .high : fraction >= 0.02 ? .moderate : .low
+    }
+
+    var title: String {
+        switch self {
+        case .low: String(localized: "Low")
+        case .moderate: String(localized: "Moderate")
+        case .high: String(localized: "High")
+        }
+    }
+}

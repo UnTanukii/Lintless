@@ -121,3 +121,68 @@ import Testing
         #expect(SelfUpdate.parse(Data("not a plist".utf8)) == nil)
     }
 }
+
+@Suite struct BackgroundAppsTests {
+    @Test func groupsBackgroundTasksUnderTheirApp() {
+        let output = """
+         #1:
+                         Name: Notion
+                         Type: app (0x2)
+                  Disposition: [disabled, allowed, not notified] (0x2)
+                   Identifier: 2.notion.id
+                          URL: /Applications/Notion.app
+            Bundle Identifier: notion.id
+         #2:
+                         Name: Notion - background tasks
+                         Type: background tasks (0x2000)
+                  Disposition: [enabled, disallowed, notified] (0x9)
+                   Identifier: 8192.notion.id
+                     Last Use: 2026-12-11 16:16:03+01:00
+            Parent Identifier: 2.notion.id
+         #3:
+                         Name: Swish
+                         Type: app (0x2)
+                  Disposition: [enabled, allowed, notified] (0xb)
+                   Identifier: 2.co.swish
+         #4:
+                         Name: Swish - background tasks
+                         Type: background tasks (0x2000)
+                  Disposition: [enabled, allowed, notified] (0xb)
+                   Identifier: 8192.co.swish
+            Parent Identifier: 2.co.swish
+        """
+        let apps = BackgroundItems.backgroundApps(BackgroundItems.parse(output))
+        #expect(apps.map(\.name) == ["Notion", "Swish"])
+        #expect(apps[0].allowed == false)
+        #expect(apps[0].lastUse != nil)
+        #expect(apps[1].allowed)
+    }
+
+    @Test func averagesMemoryPerApp() {
+        var history = UsageHistory()
+        let sample = ProcessSample(id: "1", startedAt: .distantPast, key: "/A.app", name: "A", appPath: "/A.app", counters: .zero, memory: 100)
+        history.record([sample], at: Date())
+        var second = sample
+        second.memory = 300
+        history.record([second], at: Date())
+        #expect(history.averageMemory(since: .distantPast)["/A.app"] == 200)
+    }
+}
+
+@Suite struct CleanHistoryTests {
+    @Test func addsUpEveryCleanup() {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("lintless-history-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: url) }
+        var report = RemovalReport()
+        report.freed = 1_000
+        report.removed = ["/a", "/b"]
+        CleanHistory.record(report, source: "junk", at: url)
+        CleanHistory.record(report, source: "developer", at: url)
+        CleanHistory.record(RemovalReport(), source: "junk", at: url)
+        let summary = CleanHistory.summary(CleanHistory.load(from: url))
+        #expect(summary.freed == 2_000)
+        #expect(summary.items == 4)
+        #expect(summary.cleanups == 2)
+        #expect(summary.bySource["junk"] == 1_000)
+    }
+}

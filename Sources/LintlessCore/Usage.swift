@@ -111,7 +111,13 @@ public enum ProcessSampler {
     }
 }
 
+public struct MemoryStat: Codable, Sendable, Equatable {
+    public var total: Double
+    public var samples: Int
+}
+
 public struct UsageHistory: Codable, Sendable {
+    public var memory: [String: [String: MemoryStat]]?
     public var lastSample: Date?
     public var snapshot: [String: ProcessCounters] = [:]
     public var hours: [String: [String: ProcessCounters]] = [:]
@@ -157,15 +163,39 @@ public struct UsageHistory: Codable, Sendable {
         for (key, delta) in totals {
             hours[hour, default: [:]][key, default: .zero] = hours[hour, default: [:]][key, default: .zero] + delta
         }
-        for sample in samples where totals[sample.key] != nil {
+        var footprints: [String: Double] = [:]
+        for sample in samples where sample.memory > 0 { footprints[sample.key, default: 0] += sample.memory }
+        var memoryHours = memory ?? [:]
+        for (key, bytes) in footprints {
+            var stat = memoryHours[hour, default: [:]][key] ?? MemoryStat(total: 0, samples: 0)
+            stat.total += bytes
+            stat.samples += 1
+            memoryHours[hour, default: [:]][key] = stat
+        }
+        for sample in samples where totals[sample.key] != nil || footprints[sample.key] != nil {
             apps[sample.key] = AppIdentity(name: sample.name, appPath: sample.appPath)
         }
         snapshot = Dictionary(samples.map { ($0.id, $0.counters) }, uniquingKeysWith: { a, _ in a })
         lastSample = date
         let oldest = Int(date.timeIntervalSince1970 / 3600) - retentionDays * 24
         hours = hours.filter { (Int($0.key) ?? 0) > oldest }
-        let used = Set(hours.values.flatMap(\.keys))
+        memory = memoryHours.filter { (Int($0.key) ?? 0) > oldest }
+        let used = Set(hours.values.flatMap(\.keys)).union((memory ?? [:]).values.flatMap(\.keys))
         apps = apps.filter { used.contains($0.key) }
+    }
+
+    public func averageMemory(since start: Date) -> [String: Double] {
+        let first = Int(start.timeIntervalSince1970 / 3600)
+        var sums: [String: MemoryStat] = [:]
+        for (hour, apps) in memory ?? [:] where (Int(hour) ?? 0) >= first {
+            for (key, stat) in apps {
+                var total = sums[key] ?? MemoryStat(total: 0, samples: 0)
+                total.total += stat.total
+                total.samples += stat.samples
+                sums[key] = total
+            }
+        }
+        return sums.compactMapValues { $0.samples > 0 ? $0.total / Double($0.samples) : nil }
     }
 
     public func totals(since start: Date) -> [String: ProcessCounters] {

@@ -67,12 +67,22 @@ struct BatteryView: View {
                 }
             }
 
-            Section("Charging") {
+            Section {
                 LabeledContent("Optimized Battery Charging") {
                     Text(onOff(status.optimizedCharging)).foregroundStyle(.secondary)
                 }
                 LabeledContent("Charge limit") {
                     Text(limitText(status.chargeLimit)).foregroundStyle(.secondary)
+                }
+            } header: {
+                Text("Charging")
+            } footer: {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Only you can change these, in System Settings › Battery › Charging.")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Open Battery Settings…") { BatterySettings.open() }
+                        .controlSize(.small)
                 }
             }
 
@@ -197,5 +207,15 @@ enum BatteryAdvice {
         tips.append(BatteryTip(id: "updates", symbol: "arrow.down.circle", title: String(localized: "Keep macOS up to date"),
                                detail: String(localized: "Updates often improve how macOS charges and manages the battery.")))
         return tips
+    }
+}
+
+enum BatterySettings {
+    static func open() {
+        let urls = ["x-apple.systempreferences:com.apple.Battery-Settings.extension",
+                    "x-apple.systempreferences:com.apple.preference.battery"]
+        for string in urls {
+            if let url = URL(string: string), NSWorkspace.shared.open(url) { return }
+        }
     }
 }
